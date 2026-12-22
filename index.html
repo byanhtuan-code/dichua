@@ -16,12 +16,10 @@ html.rotate-phone #rotate { display: flex; position: fixed; inset: 0; z-index: 2
 </style>
 <script>
 window.PT_CHECK_ORIENTATION = function () {
-  var phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
-  var portrait = phone && innerHeight > innerWidth && !(window.PT_MENU_PORTRAIT && window.PT_MENU_PORTRAIT());
-  document.documentElement.classList.toggle('rotate-phone', portrait);
+  document.documentElement.classList.remove('rotate-phone');
   var gate = document.getElementById('rotate');
-  if (gate) gate.classList.toggle('hidden', !portrait);
-  return portrait;
+  if (gate) gate.classList.add('hidden');
+  return false;
 };
 PT_CHECK_ORIENTATION();
 addEventListener('resize', PT_CHECK_ORIENTATION);
@@ -70,8 +68,6 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <meta name="theme-color" content="#0a1430">
 
 
-<link rel="preload" href="assets/fonts/PixelifyPS-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="assets/fonts/PixelifyPS-700.ttf" as="font" type="font/ttf" crossorigin>
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/notice-kit.css">
@@ -124,6 +120,13 @@ if (screen.orientation && screen.orientation.addEventListener) screen.orientatio
 <link rel="preload" as="image" href="assets/clan-emblems/emblem-06-crown.png">
 <link rel="stylesheet" href="css/mega-pack2.css">
 <link rel="stylesheet" href="css/ui-v2.css">
+<!-- VI_FONT_START -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/vi-polish.css">
+<script src="js/core/vi-font-patch.js"></script>
+<!-- VI_FONT_END -->
 </head>
 <body>
 

@@ -1,0 +1,88 @@
+/* === VI_POLISH: Bo gioi han xoay ngang + Font Be Vietnam Pro toi uu chu nho === */
+:root {
+  --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important;
+  --hub-font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important;
+}
+
+/* Tat hoan toan man hinh bat xoay ngang */
+#rotate { display: none !important; }
+html.rotate-phone, html.rotate-phone body {
+  overflow: auto !important;
+  overscroll-behavior: auto !important;
+}
+
+/* Ap dung font Be Vietnam Pro toan game va khu rang cua cho chu Viet */
+html, body, button, input, select, textarea, dialog,
+.gift-title, .mega-discover-hint, .xb-reveal, .gc-ncard-n, #gift-plaque,
+#scr-menu.hub-v4, #scr-menu.hub-v4 .logo .t1, #scr-menu.hub-v4 #menu-partner-name,
+#scr-menu.hub-v4 .hub-title, #scr-menu.hub-v4 :is(.menu-item, summary) {
+  font-family: var(--font) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Can deu so lieu (HP, vang, thoi gian, DPS, cap do) */
+body {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.38;
+}
+
+/* Loai bo letter-spacing am gay dinh dau tieng Viet */
+#scr-menu.hub-v4 .logo .t1,
+#scr-menu.hub-v4 #menu-partner-name,
+#scr-menu.hub-v4 .hub-title,
+#scr-menu.hub-v4 :is(.menu-item, summary) {
+  letter-spacing: -0.01em !important;
+}
+
+/* Toi uu chu nho: net chu ro, bong nhe khong nhoe dau, gian dong thoang de khong cat dau mu/nang */
+small, .sub, .ds, .note, .st, .lv, .eff, .mx, .lbl,
+.chip, .type, .tag-chip, .pc-mastery, .pc-tag, .pc-panel-note,
+.mm-header p, .mm-help, .mm-row-copy span, .mm-row-state,
+.rs-table, .rs-table th, .rs-table td, .rs-cell span,
+.menu-group .menu-item small, .mg-sub, .dg-cap,
+.card .ds, .card .deltas, .card .delta, .card .stk,
+.lab-row .sub, .lab-row .eff, .lab-item .ds,
+.oe-mon, .oe-moves, .oe-line, .pi-row .ds {
+  line-height: 1.35 !important;
+  letter-spacing: 0.005em !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78) !important;
+}
+
+/* Tang nhe do dam va kich thuoc toi thieu cho chu qua nho tren nen toi */
+small, .sub, .ds, .note, .lab-row .sub, .lab-row .eff, .lab-item .ds, .card .ds {
+  font-weight: 500;
+}
+
+.card .ds, .card .deltas, .card .delta {
+  font-size: max(12.5px, 0.84em) !important;
+}
+
+.lab-row .sub, .lab-row .eff, .lab-item .ds, .pi-row .ds, .pc-mastery, .mm-row-copy span {
+  font-size: max(12.5px, 0.85em) !important;
+}
+
+.rs-table, .rs-table td, .rs-table th {
+  font-size: max(11.5px, 0.8em);
+}
+
+.dg-cap, .rs-cell span, .gc-ncard-n {
+  font-weight: 700;
+}
+
+/* Giam bong tho tren nut va hop thoai de chu tieng Viet sac net hon */
+.box, .btn {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+.btn.gold, .btn.primary {
+  text-shadow: none;
+}
+
+/* Bao dam khung game chiem tron man hinh khi choi doc tren dien thoai */
+@media (orientation: portrait) and (max-width: 760px) {
+  #game {
+    width: 100vw;
+    height: 100dvh;
+  }
+}

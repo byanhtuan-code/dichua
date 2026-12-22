@@ -1,3 +1,4 @@
+// vi-build: 202612222203
 /* Installable app service worker. Game code uses network-first with cached fallback. Sprites, icons and fonts are cached on demand. External services and /api/ requests bypass this cache. */
 const CODE = 'poketide-proto0-code-v1', ART = 'poketide-proto0-art-v1';
 

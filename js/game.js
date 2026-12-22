@@ -86,7 +86,7 @@ G.Game = (() => {
     el.classList.toggle('hidden', !portrait);
     if (portrait && !document.getElementById('rotate-ico').innerHTML) document.getElementById('rotate-ico').innerHTML = G.Icons.html('phone', 48);
     if (portrait) autoPause();
-    else G.TG?.lockLandscape();
+    // Cho phep choi ca doc lan ngang
   }
 
   const syncPause = (source = 'game') => {
