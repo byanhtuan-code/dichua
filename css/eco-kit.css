@@ -1,0 +1,15 @@
+/* Economy / Lab / research kit tokens, loaded after css/eco.css (kept for an old cached tab). Only literal colours that equal a kit token (#9fb1c9 --r1, #4fb4ff --r3,
+   #ffcb3d --r5) or are the kit's green role (#7dffb0 -> --green) are swapped; the violet dust colours have no kit token and stay in eco.css. No geometry change. */
+.lab-item { border-left-color: var(--rc, var(--r1)); }
+.research-tile.r4 { border-color: var(--r3); }
+.research-tile.r5 { border-color: var(--r5); }
+.research-bar i { background: var(--green); }
+.egg-research, .map-pick { color: var(--green); }
+
+#research-body > .research-grid > .research-tile:not(.own),
+#research-body > #research-card {
+  background: linear-gradient(180deg, var(--box1), var(--box2));
+  box-shadow: inset 0 0 0 1px var(--edge-in);
+}
+
+#research-body > #research-card { border-color: var(--edge); }

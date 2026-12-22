@@ -1,0 +1,3 @@
+/* Egg slots on the kit .panel (js/ui/eggs-ui.js:22, class "panel egg-slot"). css/style.css:944-947 keeps the geometry (3-column grid, padding, centred text, egg art, progress accent);
+   only the card box paint is restated from the kit here: fill, 2 px border, 10 px radius. Paint only: no hatch, step, reward or layout logic. Loaded after css/style.css. */
+.egg-slot.panel { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.2); border-radius: 10px; }

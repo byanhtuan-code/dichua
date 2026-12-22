@@ -1,0 +1,14 @@
+/* Collection (PC) kit layer, loaded after css/pc.css. pc.css is frozen by the composition gates, and its `#scr-pc button` rules (id specificity) outrank
+   the kit .btn, so the kit button look is restated here at #scr-pc specificity. The values are the css/style.css .btn / .btn.gold (as .primary) / .btn.ghost / .btn.small
+   declarations; tests/pc-kit-buttons.node.mjs fails if they drift. Layout (flex, sizes inside the cards) stays in pc.css. */
+#scr-pc button.btn {
+  min-height: 0; padding: 10px 20px; border: 3px solid var(--edge); border-radius: 9px;
+  background: linear-gradient(180deg, #3d67c0, #26468f);
+  box-shadow: 0 0 0 2px var(--edge-out), 0 4px 0 var(--edge-out);
+  font-size: 17px; font-weight: 700; text-shadow: 2px 2px 0 var(--shadow);
+}
+#scr-pc button.btn.small { padding: 6px 12px; font-size: 14px; }
+#scr-pc button.btn.primary { background: linear-gradient(180deg, #ffe37a, #f0a31e); color: #3a2300; text-shadow: 1px 1px 0 rgba(255,255,255,.4); border-color: #fff7d6; }
+#scr-pc button.btn.ghost { background: transparent; box-shadow: none; border-color: rgba(244,248,255,.35); color: inherit; }
+#scr-pc button.btn:hover:enabled { filter: brightness(1.15); }
+#scr-pc button.btn:disabled { opacity: 1; filter: grayscale(.8) brightness(.7); cursor: not-allowed; }

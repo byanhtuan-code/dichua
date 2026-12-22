@@ -1,0 +1,4 @@
+/* Mail window cards on the kit .panel (js/ui/online-ui.js gift cards and the trade note, js/systems/region-rewards.js region cards, js/ui/friends-ui.js friend requests: "on-gift panel").
+   css/style.css:1359 keeps the layout (flex row, gap, padding, bottom margin, caption sizes); only the box paint is restated from the kit here (kit .panel: fill, 2 px border, 10 px radius).
+   Loaded after css/style.css. */
+.on-gift.panel { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.2); border-radius: 10px; }

@@ -1,0 +1,7 @@
+/* Notebook / Collectibles frame tiles on the kit .cell (js/ui/online-ui.js openNotebook, class "on-frame cell"). css/style.css keeps the geometry (grid, padding, avatar and caption sizes);
+   only the tile paint is restated from the kit here. Locked frames keep their dimmed state (opacity .45, not clickable) and the selected frame uses the kit gold .cell.on look.
+   The profile avatar grid (".on-frame on-cell-art", no .cell) is not touched. Loaded after css/style.css. */
+.on-frames .on-frame.cell { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.18); border-radius: 10px; color: inherit; }
+.on-frames .on-frame.cell:hover { border-color: var(--edge); background: rgba(255,255,255,.08); transform: none; }
+.on-frames .on-frame.cell.on { border-color: var(--gold); background: rgba(255,210,63,.14); }
+.on-frames .on-frame.cell.locked, .on-frames .on-frame.cell.locked:hover { opacity: .45; cursor: default; transform: none; border-color: rgba(244,248,255,.18); background: rgba(0,0,0,.2); }

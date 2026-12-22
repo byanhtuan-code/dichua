@@ -1,0 +1,121 @@
+{
+ "schema": 1,
+ "origin": "project art, extraction-ex-full-001 artifact folder artist/assets (owner-run local build, 09.11, intact); every file verified byte-for-byte (sha256 and size) against the route table (js/ext/src/modules/implementation/extraction-interface-part5-20261109/phase-assets.mjs, urls artist/assets/<sha16>-<name>)",
+ "note": "Content-addressed runtime copies fetched by the Extraction phase scenes. 18 PNGs have the same bytes as tracked tiles-r2/ and balloon-r3/ files; CHARGING-LAUNCH.gif has no other copy in the tree.",
+ "files": [
+  {
+   "path": "artist/assets/19dff16e79113fde-dirt-a.png",
+   "sha256": "19dff16e79113fdef761541c4dc523c01deda3ccf574ddc4605d97609c02ebe7",
+   "bytes": 257,
+   "sameBytesAs": "tiles-r2/assets/amber/dirt-a.png"
+  },
+  {
+   "path": "artist/assets/24497501c6be1baa-embedded-a.png",
+   "sha256": "24497501c6be1baacb5409c3fed9bac228d479e6415aa9e36eae0512500a73d8",
+   "bytes": 231,
+   "sameBytesAs": "tiles-r2/assets/amber/embedded-a.png"
+  },
+  {
+   "path": "artist/assets/2a375cbd144f30b8-s.png",
+   "sha256": "2a375cbd144f30b8392bdc844794b9470054f110b2943ec8fa8a738a3dca1f52",
+   "bytes": 173,
+   "sameBytesAs": "tiles-r2/assets/flood/s.png"
+  },
+  {
+   "path": "artist/assets/5b65f8f3c4403cb9-cracked-a.png",
+   "sha256": "5b65f8f3c4403cb97ed3daacb2ff4dd249c073c25df169cb3f93d295e23554fc",
+   "bytes": 236,
+   "sameBytesAs": "tiles-r2/assets/amber/cracked-a.png"
+  },
+  {
+   "path": "artist/assets/6a7dc06c17d0023c-center.png",
+   "sha256": "6a7dc06c17d0023cf6e47e82a9028c4d47680c26d5c5b2f80de9cf2245721bcf",
+   "bytes": 96,
+   "sameBytesAs": "tiles-r2/assets/flood/center.png"
+  },
+  {
+   "path": "artist/assets/79b97c83d36289a7-nw.png",
+   "sha256": "79b97c83d36289a72b6f6b6f88fb76f70cae062de513db03f3a3e783204be92d",
+   "bytes": 180,
+   "sameBytesAs": "tiles-r2/assets/flood/nw.png"
+  },
+  {
+   "path": "artist/assets/88e8e02310cfdd54-n.png",
+   "sha256": "88e8e02310cfdd549853ac5effdf17efad7c89fe714e8e71bd7c5663a2653493",
+   "bytes": 184,
+   "sameBytesAs": "tiles-r2/assets/flood/n.png"
+  },
+  {
+   "path": "artist/assets/950854f141908b81-evac-ring.png",
+   "sha256": "950854f141908b818731a38510efdc84a7aef216c3ce303c3e574fb0c334dc55",
+   "bytes": 385,
+   "sameBytesAs": "tiles-r2/assets/decor/evac-ring.png"
+  },
+  {
+   "path": "artist/assets/9c739533b18081e9-se.png",
+   "sha256": "9c739533b18081e98030c349bbd1000b7b9c8161cfeff84d6bcd6221a6bf20a6",
+   "bytes": 187,
+   "sameBytesAs": "tiles-r2/assets/flood/se.png"
+  },
+  {
+   "path": "artist/assets/a7009435cb523c03-resin-stump.png",
+   "sha256": "a7009435cb523c03a919df96b135563981be3056f9770a213900794a66ff28a7",
+   "bytes": 240,
+   "sameBytesAs": "tiles-r2/assets/decor/resin-stump.png"
+  },
+  {
+   "path": "artist/assets/b6aa901e09c7aec8-ripple.png",
+   "sha256": "b6aa901e09c7aec8c58f2ab02be0d28df3f43b2b577aba82cc9194ee8100c045",
+   "bytes": 125,
+   "sameBytesAs": "tiles-r2/assets/flood/ripple.png"
+  },
+  {
+   "path": "artist/assets/b90a63ec7b671233-CHARGING-LAUNCH.gif",
+   "sha256": "b90a63ec7b671233e36487d3453f741d8c8d99f5c2b8b79b9121b367f40743f2",
+   "bytes": 440452,
+   "sameBytesAs": null
+  },
+  {
+   "path": "artist/assets/c1283d3d46d68e8d-ne.png",
+   "sha256": "c1283d3d46d68e8dcf35377f459261ea2149075d05d7e2d4097ed55345c21521",
+   "bytes": 187,
+   "sameBytesAs": "tiles-r2/assets/flood/ne.png"
+  },
+  {
+   "path": "artist/assets/c4a7c4c9bb6a547e-amber-rock.png",
+   "sha256": "c4a7c4c9bb6a547e3ec119ee00e1915b44a728e6a60bc2cd605efc85f85c078a",
+   "bytes": 228,
+   "sameBytesAs": "tiles-r2/assets/decor/amber-rock.png"
+  },
+  {
+   "path": "artist/assets/d8fbeefeb8fd74db-sw.png",
+   "sha256": "d8fbeefeb8fd74dba8a0b84a4b852e70928a08a1d7a07bd2eb3a1ca43443e2be",
+   "bytes": 180,
+   "sameBytesAs": "tiles-r2/assets/flood/sw.png"
+  },
+  {
+   "path": "artist/assets/e5c61dd9c4606083-balloon-idle.png",
+   "sha256": "e5c61dd9c460608358731bd7cd9596a446c239878e3e2534228ed71b6067fbf7",
+   "bytes": 2256,
+   "sameBytesAs": "balloon-r3/sprites/balloon-idle.png"
+  },
+  {
+   "path": "artist/assets/e93a971baf4ce9f0-embedded-b.png",
+   "sha256": "e93a971baf4ce9f0c02d759ac22fdd0325f2fded34601eeec6aa5bc73f3b218a",
+   "bytes": 239,
+   "sameBytesAs": "tiles-r2/assets/amber/embedded-b.png"
+  },
+  {
+   "path": "artist/assets/f0e234ace7ec6dd2-driftwood-reeds.png",
+   "sha256": "f0e234ace7ec6dd238d0880085220f3c5afb04f4dad4adcc1f1cccde7ab5899c",
+   "bytes": 237,
+   "sameBytesAs": "tiles-r2/assets/decor/driftwood-reeds.png"
+  },
+  {
+   "path": "artist/assets/fae96150159713ef-balloon-leave.png",
+   "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+   "bytes": 3756,
+   "sameBytesAs": "balloon-r3/sprites/balloon-leave.png"
+  }
+ ]
+}

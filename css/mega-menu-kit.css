@@ -1,0 +1,13 @@
+/* Mega collection kit layer, loaded after css/mega-menu.css (kept for an old cached tab). Same selectors, so paint only: literal golds, blues and panel fills become the kit
+   tokens and kit .panel/.cell/.cell.on paint from css/style.css. Geometry, grid, sizes, pixel icons and silhouette rules stay in mega-menu.css. */
+.mm-header h2, .mm-group, .mm-detail-name h3 { color: var(--gold); }
+.mm-header p, .mm-help, .mm-group small, .mm-row-copy span, .mm-row-state, .mm-footer small, .mm-preview-palettes, .mm-pill, .mm-model-state, .mm-stone-unavailable { color: var(--muted); }
+.mm-balance { border: 2px solid rgba(244,248,255,.2); border-radius: 10px; background: rgba(0,0,0,.2); }
+.mm-nav, .mm-footer { border-color: rgba(244,248,255,.2); }
+.mm-nav [aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+.mm-screen select { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.2); border-radius: 10px; }
+.mm-row, .mm-choice, .mm-version-choice { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.18); border-radius: 10px; }
+.mm-row.is-selected { outline: 0; border-color: var(--gold); background: rgba(255,210,63,.14); }
+.mm-choice[aria-pressed="true"], .mm-version-choice[aria-pressed="true"] { border: 2px solid var(--gold); background: rgba(255,210,63,.14); }
+.mm-detail { border: 2px solid rgba(244,248,255,.2); border-radius: 10px; background: rgba(0,0,0,.2); }
+.mm-screen :focus-visible { outline-color: var(--edge); }

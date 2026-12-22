@@ -1,0 +1,14 @@
+PokéTide — attribution and component notices
+
+PokéTide by Mnilax. Author: https://x.com/Mnilax. Original repository: https://github.com/Mnilax/poketide.
+Under LICENSE section 2, both links must appear in the README of every copy, fork or derived source tree and in an About or Credits screen of every build. Any breach ends the license for the breaching party.
+
+Sprites and portraits: by the SpriteCollab artists, licensed CC BY-NC 4.0 (noncommercial use only; credit the artists). Per-file artist credits: CREDITS.md.
+
+Copyright (c) 2026 PokéTide team
+
+Third-party code and asset notices: CREDITS.md and THIRD_PARTY/.
+
+Sprite and portrait attribution and terms vary by file, artist, action and revision. Preserve CREDITS.md and THIRD_PARTY/ including SpriteCollab CC BY-NC 4.0 and legacy grants. Respect noncommercial conditions and identify changes where required. Component notices control derived sheets and the adapted painter. See THIRD_PARTY/pixelfx/. Font licenses, modification records and notices are in assets/fonts/. Preserve the complete notices with redistributed components. Third-party notices take priority over LICENSE for the files they cover. Franchise artwork remains subject to its respective rights holders.
+
+public-flags.json lists the feature flags this export turns on and those that need a backend.

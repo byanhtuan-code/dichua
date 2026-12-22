@@ -1,0 +1,12 @@
+/* Mastery kit layer, loaded after css/mastery.css (kept as is for an old cached tab). Stars block, "Invest a copy" confirmation and the Collection -> Mastery
+   list cards are kit .panel; the progress bars use the kit .stat .bar paint; the gold literal is the kit --gold token. mastery.css keeps the geometry
+   (grid, gaps, font sizes); only paint is restated here from css/style.css (tests/mastery-kit.node.mjs fails if they drift). */
+.st-block.panel, .ms-item.panel { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.2); border-radius: 10px; }
+.st-block.panel { padding: 10px 12px; }
+.ms-item.panel { padding: 8px 10px; }
+.st-confirm.panel { background: rgba(255,210,63,.14); border: 2px solid var(--gold); border-radius: 10px; padding: 10px; }
+.st-confirm.panel .st-warn { color: var(--red); }
+.ms-detail .bar, .ms-item .bar { height: 8px; background: rgba(0,0,0,.35); border-radius: 6px; overflow: hidden; }
+.ms-detail .bar i, .ms-item .bar i { display: block; height: 100%; background: var(--gold); }
+.oe-mastery-new { color: var(--gold); }
+#dex-detail h3.name-gold { color: var(--gold); }

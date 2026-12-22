@@ -1,0 +1,74 @@
+/* Rarity choice presentation (prototype, flag OFF). Mobile first: 2 columns at 360 CSS px, 44 px targets, search and the confirm bar stay visible. */
+.rc-box { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: #10131c; color: #e8ecf5; --rc-col: #4fb4ff; }
+.rc-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 2px solid var(--rc-col); }
+.rc-title { margin: 0; font-size: 16px; flex: 1; }
+.rc-badge { padding: 2px 8px; border: 2px solid var(--rc-col); color: var(--rc-col); font-weight: 700; border-radius: 4px; }
+.rc-search { margin: 8px 12px; min-height: 44px; padding: 0 10px; font: inherit; color: inherit; background: #1a1f2c; border: 2px solid #343b50; }
+.rc-list { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 12px 8px; align-content: start; grid-auto-rows: min-content; }
+.rc-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px; padding: 6px 4px 8px; font: inherit; color: inherit; background: #1a1f2c; border: 2px solid var(--rc-col); border-radius: 6px; cursor: pointer; }
+.rc-card.sel { background: #262d42; box-shadow: 0 0 0 2px var(--rc-col); }
+.rc-card > * { flex-shrink: 0; }
+.rc-card:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.rc-sprite { display: block; height: 80px; }
+.rc-name { text-align: center; line-height: 1.15; max-height: 2.3em; overflow: hidden; overflow-wrap: anywhere; }
+.rc-gen { opacity: .75; }
+.rc-own { position: static; padding: 0 6px; border-radius: 3px; background: #2b3550; font-size: 11px; }
+.rc-card.new .rc-own { background: #3a2f12; }
+.rc-check { position: absolute; top: 4px; right: 6px; font-weight: 700; color: var(--rc-col); }
+.rc-empty { padding: 16px; text-align: center; opacity: .8; }
+.rc-bar { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 8px; align-items: center; padding: 8px 12px; background: #0c0f16; border-top: 2px solid #343b50; }
+.rc-summary { margin: 0; grid-column: 1 / -1; font-weight: 700; }
+.rc-note { margin: 0; opacity: .8; }
+.rc-back, .rc-confirm { min-height: 44px; min-width: 88px; font: inherit; font-weight: 700; color: inherit; background: #2a3050; border: 2px solid #3b4270; border-radius: 6px; cursor: pointer; }
+.rc-confirm { background: var(--rc-col); color: #10131c; border-color: var(--rc-col); }
+.rc-confirm:disabled { opacity: .45; cursor: not-allowed; }
+@media (min-width: 900px) { .rc-list { grid-template-columns: repeat(6, 1fr); } }
+
+.rc-box[role="dialog"] {
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--box1), var(--box2));
+  box-shadow: inset 0 0 0 2px var(--edge), inset 0 0 0 4px var(--edge-in);
+}
+.rc-box[role="dialog"] > .rc-head,
+.rc-box[role="dialog"] > .rc-bar {
+  background: var(--box2);
+  border-color: var(--edge-in);
+}
+.rc-box[role="dialog"] > .rc-head > .rc-badge {
+  border-radius: 999px;
+  background: var(--edge-out);
+}
+.rc-box[role="dialog"] > .rc-search {
+  background: var(--edge-out);
+  border-color: var(--edge-in);
+  border-radius: 6px;
+}
+.rc-box[role="dialog"] > .rc-search::placeholder { color: var(--muted); }
+.rc-box[role="dialog"] > .rc-list > .rc-card {
+  background: var(--box2);
+  box-shadow: inset 0 0 0 1px var(--edge-in);
+}
+.rc-box[role="dialog"] > .rc-list > .rc-card.sel {
+  background: var(--box1);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.rc-box[role="dialog"] > .rc-list > .rc-card > .rc-own {
+  border-radius: 999px;
+  background: var(--edge-out);
+  color: var(--muted);
+}
+.rc-box[role="dialog"] > .rc-list > .rc-card.new > .rc-own {
+  background: var(--gold);
+  color: var(--edge-out);
+}
+.rc-box[role="dialog"] > .rc-bar > .rc-back {
+  background: linear-gradient(180deg, var(--box1), var(--box2));
+  border-color: var(--edge-in);
+  box-shadow: 0 2px var(--shadow);
+}
+.rc-box[role="dialog"] > .rc-bar > .rc-confirm {
+  color: var(--edge-out);
+  background: linear-gradient(180deg, var(--gold), var(--gold2));
+  border-color: var(--gold);
+  box-shadow: 0 2px var(--shadow);
+}

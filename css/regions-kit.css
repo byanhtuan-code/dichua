@@ -1,0 +1,15 @@
+/* Regions screen cards on the kit .cell (js/ui/regions-ui.js:19, class "region-card cell"). css/style.css:981-995 keeps the geometry (3-column grid, padding, left text, art and legendary layout, the gold
+   caption colour); only the card box paint is restated from the kit here: fill, 2 px border, 10 px radius, hover, and the selected card = the kit gold .cell.on look. Locked cards keep their dimmed state
+   (opacity .65, not clickable). Loaded after css/style.css. */
+.region-card.cell { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.18); border-radius: 10px; }
+.region-card.cell:hover:not(.locked) { border-color: var(--edge); background: rgba(255,255,255,.08); transform: none; }
+.region-card.cell.selected, .region-card.cell.selected:hover { border-color: var(--gold); background: rgba(255,210,63,.14); transform: none; }
+.region-card.cell.locked, .region-card.cell.locked:hover { transform: none; border-color: rgba(244,248,255,.18); background: rgba(0,0,0,.2); }
+
+/* The region name is a <b> inside .cell, and style.css .cell b ellipsizes; restore the original wrapping for the region card only. */
+.region-card .rc-name b { white-space: normal; overflow: visible; text-overflow: clip; }
+/* T040: regional final-boss win mark (server-confirmed) and its unconfirmed state with a retry; the run-end line. */
+.region-card .rc-final-mark{display:inline-block;font-size:12px;margin:6px 0 0;padding:2px 8px;border-radius:9px;border:1px solid var(--green);background:rgba(0,0,0,.3);color:var(--green)}
+.region-card .rc-final-mark.pending{border-color:var(--gold);color:var(--gold);cursor:pointer;text-decoration:underline}
+.rf-over-mark{font-size:14px;color:var(--muted)}
+.rf-over-mark .btn{margin-left:6px}

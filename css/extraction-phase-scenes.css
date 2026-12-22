@@ -1,0 +1,16 @@
+/* OFF art presentation; native-world capabilities are intentionally absent. */
+.extraction-phase-panel{box-sizing:border-box;max-width:1280px;width:100%;margin:12px auto;padding:12px;overflow:visible}
+.extraction-phase-toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.extraction-phase-button{box-sizing:border-box;min-width:44px;min-height:44px;white-space:normal;overflow-wrap:normal;word-break:normal}
+.extraction-phase-button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+/* Back is the kit ghost button; on the dark panel it gets a faint fill and a clear edge so it reads as a button next to the blue ones. */
+.extraction-phase-button.is-back{background:rgba(244,248,255,.08);border-color:rgba(244,248,255,.5)}
+.extraction-phase-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.extraction-phase-copy{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 0;line-height:1.35}
+.extraction-phase-copy p{margin:0;max-width:100%;overflow-wrap:anywhere}
+.extraction-phase-art{position:relative;width:100%;overflow:hidden;background:transparent;isolation:isolate}
+.extraction-phase-sprite{position:absolute;overflow:hidden;pointer-events:none}
+.extraction-phase-sprite img{position:absolute;max-width:none;image-rendering:pixelated}
+.extraction-phase-sequence{margin:12px 0;max-width:100%}
+.extraction-phase-sequence img{width:192px;max-width:100%;height:auto;image-rendering:pixelated}
+@media(max-width:600px){.extraction-phase-panel{padding:8px}.extraction-phase-toolbar{gap:6px}.extraction-phase-copy{display:grid;grid-template-columns:minmax(0,1fr)}}

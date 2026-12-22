@@ -1,0 +1,1175 @@
+{
+  "native_count": 57,
+  "png_count": 114,
+  "palette": [
+    "07041a",
+    "151028",
+    "20163d",
+    "30224f",
+    "3a2b72",
+    "514085",
+    "7260a5",
+    "9884c6",
+    "cbb9ff",
+    "e6dcff",
+    "f1eaff",
+    "fff9ff",
+    "10484f",
+    "197c82",
+    "26acae",
+    "30cfcc",
+    "9af1e7",
+    "59234e",
+    "953777",
+    "d657c4",
+    "ef9cde",
+    "765231",
+    "b3894d",
+    "d4bb80",
+    "ffe9a8",
+    "737d9b",
+    "abb7d1"
+  ],
+  "files": [
+    {
+      "path": "assets/event-fu26/ui/hud-fuse.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "d4d50f4872ad8a0b2e15ee31ead45fefa28d142af850bfd0238781af77eb5ee3",
+      "source_id": "hud",
+      "reference": "local-source-197bbf42f8ce6bf6603c"
+    },
+    {
+      "path": "assets/event-fu26/ui/hud-fuse@2x.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "79967e28465bd1354769c969f70e07af095d75749c8e9a8f250fd029b29fa66f",
+      "source_id": "hud",
+      "reference": "local-source-197bbf42f8ce6bf6603c"
+    },
+    {
+      "path": "assets/event-fu26/fusion-shard.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "d05419389f3954d91dd9017bdf188cc81cfbbb264f6eeea799b5f78e1449a50d",
+      "source_id": "shard",
+      "reference": "local-source-c2569528ed8474867172"
+    },
+    {
+      "path": "assets/event-fu26/fusion-shard@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "321a5853b2a74cb90221cf4d1e27b9648ff9c747919f9efc4db3c8be53100c1d",
+      "source_id": "shard",
+      "reference": "local-source-c2569528ed8474867172"
+    },
+    {
+      "path": "assets/event-fu26/map-shard.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c5475c4bc1b86fc60875989f6482668f2902a3c01b378304f707c8fc67b5c7e8",
+      "source_id": "map",
+      "reference": "local-source-e3ed0460210eda9ab8ae"
+    },
+    {
+      "path": "assets/event-fu26/map-shard@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "02975df0ce11f9178f03e3bb247ac6656f1122c5180bc624b67d5276e89dce6f",
+      "source_id": "map",
+      "reference": "local-source-e3ed0460210eda9ab8ae"
+    },
+    {
+      "path": "assets/event-fu26/hub-background.png",
+      "size": [
+        320,
+        180
+      ],
+      "sha256": "963da8ed30cd86dca541eb3516599a850fe811f5a0aec152fa39d5bff32a2af9",
+      "source_id": "background",
+      "reference": "local-source-8280ddd5871a52583a55"
+    },
+    {
+      "path": "assets/event-fu26/hub-background@2x.png",
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "0a8e5d4bd2b5deca8a18563fdfd098a2bdd52f01ccf2f35a7876797856ee4fb3",
+      "source_id": "background",
+      "reference": "local-source-8280ddd5871a52583a55"
+    },
+    {
+      "path": "assets/event-fu26/hub-card.png",
+      "size": [
+        160,
+        90
+      ],
+      "sha256": "afdca5bb8110ceea04100ac2a228f4ab6870ee1b24e8f8f05102f52494840752",
+      "source_id": "card",
+      "reference": "local-source-851a03988c86f1dadbb2"
+    },
+    {
+      "path": "assets/event-fu26/hub-card@2x.png",
+      "size": [
+        320,
+        180
+      ],
+      "sha256": "b2782ab2dacb59c8abdf93f03aaf99b6a707d8795f624e12f13d5b0a83f6f2dd",
+      "source_id": "card",
+      "reference": "local-source-851a03988c86f1dadbb2"
+    },
+    {
+      "path": "assets/event-fu26/menu-fusion-decor.png",
+      "size": [
+        320,
+        180
+      ],
+      "sha256": "99f26938f5309b56cd04c0e394c6ebca2d01d8eab380354e8fb7d8f78e1a49ec",
+      "source_id": "decor",
+      "reference": "local-source-33b28e1a4068c26209f0"
+    },
+    {
+      "path": "assets/event-fu26/menu-fusion-decor@2x.png",
+      "size": [
+        640,
+        360
+      ],
+      "sha256": "68948ed14d97a17c2d1ca8efe9f641d59bba1c05697a179fb90b0f04cc8f28a5",
+      "source_id": "decor",
+      "reference": "local-source-33b28e1a4068c26209f0"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-play.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "a7742a3907e8a8fbb0bc7e63ad6ff2260e3b76cea739058f5c3ba5ca3eb23408",
+      "source_id": "tab-play",
+      "reference": "local-source-8f705a5ac526659f8444"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-play@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "1ca7b4b7b401d7d4f3f9ce1d4f0e1e048fa54ed91e44a98fc6c82d13e3857e27",
+      "source_id": "tab-play",
+      "reference": "local-source-8f705a5ac526659f8444"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-ach.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "86204a1b4d39f2444c2735bb9edc73bdba5053879a37b38d884c21fb4e41932b",
+      "source_id": "tab-ach",
+      "reference": "local-source-404f12aae5486aa1e95d"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-ach@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "b8ad062a1db2b3bf7d63c974cea1d798c0d6d8da4859b00425f57c74adef2226",
+      "source_id": "tab-ach",
+      "reference": "local-source-404f12aae5486aa1e95d"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-board.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c89da2936a54dd226a5919efa4f97e1ad86651dbfbb91c50574ca123b63aef98",
+      "source_id": "tab-board",
+      "reference": "local-source-6d458ef300ddea6b6c8e"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-board@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "0d3c663f4fb7530ddf8b75e6651d26656e01e1794860db70cb79d2b59b416811",
+      "source_id": "tab-board",
+      "reference": "local-source-6d458ef300ddea6b6c8e"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-book.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "f6f116e66ec10d420c2f13b7699a5787f6b3b214da248b532661859987103822",
+      "source_id": "tab-book",
+      "reference": "local-source-607a27c45ce6ffe53eb8"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-book@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "f9aec7b8188675a2ba2ed415fc9c8b2e79be89ed58cd0ce0748012bdfb6c6a3b",
+      "source_id": "tab-book",
+      "reference": "local-source-607a27c45ce6ffe53eb8"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-stages.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "3a5f98301207e0aac6aeddd5582a6b8114a3a1985427d19ff42b0ab2ae049632",
+      "source_id": "tab-stages",
+      "reference": "local-source-e35e2d22e3aef9aaeb60"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-stages@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "d9a0b2126abd41f0740e91b4b200412289248d72a0aadab03efab48f1eaf48c5",
+      "source_id": "tab-stages",
+      "reference": "local-source-e35e2d22e3aef9aaeb60"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-prizes.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "551fdec8b73a0bf3d06528aaa9c5a86574472abe63614bbe8032b0a7c8abff0d",
+      "source_id": "tab-prizes",
+      "reference": "local-source-36eb611d250fc06f37d4"
+    },
+    {
+      "path": "assets/event-fu26/ui/hub-tab-prizes@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "f01ad389dfb78d1a6c80c5a37811f465022d933b28665517c12f61472b9bf07b",
+      "source_id": "tab-prizes",
+      "reference": "local-source-36eb611d250fc06f37d4"
+    },
+    {
+      "path": "assets/event-fu26/ui/stage-card.png",
+      "size": [
+        96,
+        128
+      ],
+      "sha256": "107f0c01461837a0c90365ce367fc28935396877b6f6c3cbe59bbf769b25fefc",
+      "source_id": "stage-normal",
+      "reference": "local-source-3ca806aae935263b66ea"
+    },
+    {
+      "path": "assets/event-fu26/ui/stage-card@2x.png",
+      "size": [
+        192,
+        256
+      ],
+      "sha256": "dd51447bf69c7bba3c882a08193db04c503d15fef48e3f47ee12cc5af857d445",
+      "source_id": "stage-normal",
+      "reference": "local-source-3ca806aae935263b66ea"
+    },
+    {
+      "path": "assets/event-fu26/ui/stage-card-open.png",
+      "size": [
+        96,
+        128
+      ],
+      "sha256": "4d1b673f89650fb7af71654c9c135c1f23f0db0d6f8022dbf5269321e0b2878d",
+      "source_id": "stage-open",
+      "reference": "local-source-2721e71705b1e792df7e"
+    },
+    {
+      "path": "assets/event-fu26/ui/stage-card-open@2x.png",
+      "size": [
+        192,
+        256
+      ],
+      "sha256": "6535ad94cff4cf784808a0fd0adf6113989b7d5a270d091cba55c175f5c7fbc0",
+      "source_id": "stage-open",
+      "reference": "local-source-2721e71705b1e792df7e"
+    },
+    {
+      "path": "assets/event-fu26/ui/stage-card-locked.png",
+      "size": [
+        96,
+        128
+      ],
+      "sha256": "8a5bff0442c8c236b3e0da29c52545962ca6e0c539eec17e8a9322284c0a1f71",
+      "source_id": "stage-locked",
+      "reference": "local-source-e97b111fe6b136522183"
+    },
+    {
+      "path": "assets/event-fu26/ui/stage-card-locked@2x.png",
+      "size": [
+        192,
+        256
+      ],
+      "sha256": "43afe1b7381719d569933d93bf62fd4b3e42892a2295a28b53293de063b6d4a5",
+      "source_id": "stage-locked",
+      "reference": "local-source-e97b111fe6b136522183"
+    },
+    {
+      "path": "assets/event-fu26/ui/stage-card-claimed.png",
+      "size": [
+        96,
+        128
+      ],
+      "sha256": "8453ffc6df0537e30603d82cfb0bb7ae3e0fe05d95810e995c061d7d37dc7127",
+      "source_id": "stage-claimed",
+      "reference": "local-source-c6d620c23c919915ac9b"
+    },
+    {
+      "path": "assets/event-fu26/ui/stage-card-claimed@2x.png",
+      "size": [
+        192,
+        256
+      ],
+      "sha256": "0008cf54b25e7b8dd782792c631e053e0fa00c798e0e11d79a08cda65f222e39",
+      "source_id": "stage-claimed",
+      "reference": "local-source-c6d620c23c919915ac9b"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-fuse10.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "4445d0eabaffad9c4f44840d3a4ff80c53b515e958d6011f0126f8cdc422384e",
+      "source_id": "ach-fuse10",
+      "reference": "local-source-924bda0cbe7256499942"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-fuse10@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "2f4264d920f5fed5cbc7297bb455c596c69bfe5b4ea6513f74d5e18999f829db",
+      "source_id": "ach-fuse10",
+      "reference": "local-source-924bda0cbe7256499942"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-fuse100.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c17f417bb0ce2a81d7acff3d4c0cd39788fe8b74d6d4eb1ddf0eb75076bcf84f",
+      "source_id": "ach-fuse100",
+      "reference": "local-source-fc52c1dcfa06d87df55d"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-fuse100@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "8ad885f83202678db8d1529e190512ca0f086d3f64f23e5fc39b04e979b500ec",
+      "source_id": "ach-fuse100",
+      "reference": "local-source-fc52c1dcfa06d87df55d"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-shards500.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "810f4a9e8c2cf959b8f5d7e4a126266fe2f7093f87cbece92c020801fee94737",
+      "source_id": "ach-shards500",
+      "reference": "local-source-ee20b5ab7504d2f961e1"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-shards500@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "890de440e3849c34e69cb62e30abc5d1f2218d65da75bca5a96b0a8eadff3cff",
+      "source_id": "ach-shards500",
+      "reference": "local-source-ee20b5ab7504d2f961e1"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-shards3000.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "ab91d97d09889c3910ee8fc15ca331aa06ef917bd428d8e287642f35acdffbed",
+      "source_id": "ach-shards3000",
+      "reference": "local-source-70d4c0d83257b373a6b2"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-shards3000@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "e102cf95451aaa573ca069901702a0a66c0dfe0991056200293325c676fc7049",
+      "source_id": "ach-shards3000",
+      "reference": "local-source-70d4c0d83257b373a6b2"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-floor3.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "398b69a82f20b42f60c9dfefc4a05bc870e63291ffbd73406871871ca9a69e14",
+      "source_id": "ach-floor3",
+      "reference": "local-source-4dea8121f9f119a5d1e7"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-floor3@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "ab0d51bc412487d69e007499e5419d5741aefd3409a13e82e1de0bc1fd605abf",
+      "source_id": "ach-floor3",
+      "reference": "local-source-4dea8121f9f119a5d1e7"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-floor10.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "94d95a17004484f0019a6e604a5032ddad90ebd09e514683ddfabed6c2f097fd",
+      "source_id": "ach-floor10",
+      "reference": "local-source-d01d15fff277f1e35eb4"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-floor10@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "e6e3e782ac551d7b02b063a3aa6bbcd3c0ca3409ec1b86a980f16d96fe85041c",
+      "source_id": "ach-floor10",
+      "reference": "local-source-d01d15fff277f1e35eb4"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-floor15.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "5289a7696becf0c6607ee063a9013750c67cb67d7e5cc4870b8cc2d3737160c5",
+      "source_id": "ach-floor15",
+      "reference": "local-source-58455f26e28694b9da13"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-floor15@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "4b0df3e119b7808b3609dcc6a9404796d0cb434dc97827ee1e4af654a93ae6b9",
+      "source_id": "ach-floor15",
+      "reference": "local-source-58455f26e28694b9da13"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-floor25.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "ddc7fdf03da98a0aa1120b66615969931aeda50cc4c17136d27482f8142e845e",
+      "source_id": "ach-floor25",
+      "reference": "local-source-c7c3157ecbfe6dc88fdd"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-floor25@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "528672fb505c0426acfa3bf995328a23dfa1f4dbc6f97519694cc8a64a4cca35",
+      "source_id": "ach-floor25",
+      "reference": "local-source-c7c3157ecbfe6dc88fdd"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-floor40.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "771bbda5671f54db0751a793b5102d428fccd27d7f5460db575e255034be429c",
+      "source_id": "ach-floor40",
+      "reference": "local-source-e7c373b0e32e2c708b95"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-floor40@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "4c862a3ac7776075c06a9697c79c780a3de7e55895fa91c74673c1ff9c3275f1",
+      "source_id": "ach-floor40",
+      "reference": "local-source-e7c373b0e32e2c708b95"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-boss.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "d89c61fafe6a6d56e0c560d894f3318ec53aa4054c82e09ef3cc332c893179ba",
+      "source_id": "ach-boss",
+      "reference": "local-source-70de988b42b4cadcfa60"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-boss@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "aff9c61e60fef4e36ea4f4bd422650730d900e770f89c69615e8ef0ac020fc1e",
+      "source_id": "ach-boss",
+      "reference": "local-source-70de988b42b4cadcfa60"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-boss10.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "51f3c679365a64da19f41dfef214e54c67bba0b345b9dd51b0c679dd880a1c91",
+      "source_id": "ach-boss10",
+      "reference": "local-source-57de7c7e2bd267c6cec5"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-boss10@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "042af4e85254f8f9a13aaa04cd352452cdd7ac964fa2a2c71deeb46bcd7c81de",
+      "source_id": "ach-boss10",
+      "reference": "local-source-57de7c7e2bd267c6cec5"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-noheal.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "dc019685010e81e5ad066f0b15a1176f48a8c3b383201fabe4b6ab1e9a3a4899",
+      "source_id": "ach-noheal",
+      "reference": "local-source-d1da00793b85517053e4"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-noheal@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "6cb6685f04a99f15f2e38a308e9fd6819df75b4af25c298d8c4bb4e0f8ea7098",
+      "source_id": "ach-noheal",
+      "reference": "local-source-d1da00793b85517053e4"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-noheal10.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "97ff4989c3e5c44f242cd2d85a6ba5195a3d07e5d0b5123fe4fe0f9c4580387c",
+      "source_id": "ach-noheal10",
+      "reference": "local-source-185ac612a88265a146b3"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-noheal10@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "2062a43f6795e0210b2b655891001728be6ae9aee53f04d4ae9a12b8462285da",
+      "source_id": "ach-noheal10",
+      "reference": "local-source-185ac612a88265a146b3"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-stages10.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "5b7da4b88e31e2e2613323489890be0bd98d446d88cf22acfd477d1bb3e33767",
+      "source_id": "ach-stages10",
+      "reference": "local-source-802c139dc4d2f39f0f61"
+    },
+    {
+      "path": "assets/event-fu26/ui/ach-stages10@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "965ed62309c56d110571a45f7ed80c17fd28dc3d6a0460f94fa86c20e3299b79",
+      "source_id": "ach-stages10",
+      "reference": "local-source-802c139dc4d2f39f0f61"
+    },
+    {
+      "path": "assets/event-fu26/ui/reward-avatar.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "716463792b5c8c5e21dbb98298c755286899647cdaa6e0bb611f2fa0b0c5c2cc",
+      "source_id": "reward-avatar",
+      "reference": "local-source-4a873889bdc352e6d580"
+    },
+    {
+      "path": "assets/event-fu26/ui/reward-avatar@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "36ad11202fe398f31b3dfbf8dc1e9f86bd66accf3c5a7b8485246d02190db84f",
+      "source_id": "reward-avatar",
+      "reference": "local-source-4a873889bdc352e6d580"
+    },
+    {
+      "path": "assets/event-fu26/ui/reward-shards.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "235224e9f2c3f18b0edcaae168391b7da9d4219a83adcede1447f7356de92d07",
+      "source_id": "reward-shards",
+      "reference": "local-source-3eeb0fa4230180709eae"
+    },
+    {
+      "path": "assets/event-fu26/ui/reward-shards@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "01a96f9dac68a2eb59b2df2922b78423e4c9d0c413d2f44a2ba6bbc0d0aa5ac2",
+      "source_id": "reward-shards",
+      "reference": "local-source-3eeb0fa4230180709eae"
+    },
+    {
+      "path": "assets/event-fu26/ui/reward-dust.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "dfa2a107b63abc2805231e22a421621c1ed0abf7db1098d6ae95e18f0da04345",
+      "source_id": "reward-dust",
+      "reference": "local-source-4d97e237fd2c5f4acdcc"
+    },
+    {
+      "path": "assets/event-fu26/ui/reward-dust@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "12c793fdb12dedc0459e92eb653dd2d1eb9fb859902079e6c0c8d9a8cc4e5be4",
+      "source_id": "reward-dust",
+      "reference": "local-source-4d97e237fd2c5f4acdcc"
+    },
+    {
+      "path": "assets/event-fu26/ui/reward-frame.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "64ba3150fac883c019f6aef2aaaa7dd9d7e194afce7e8d04587988005bbeb38b",
+      "source_id": "reward-frame",
+      "reference": "local-source-e5cc333af56beede75a5"
+    },
+    {
+      "path": "assets/event-fu26/ui/reward-frame@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "9d973aefd2f02a4763654d6c7d2a963a572508638c5a6f0706e251a53839ef96",
+      "source_id": "reward-frame",
+      "reference": "local-source-e5cc333af56beede75a5"
+    },
+    {
+      "path": "assets/event-fu26/ui/reward-title.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "9a38e3f97274625246ffaf6983894547453474dbaab87ea28cd1bbae02a17442",
+      "source_id": "reward-title",
+      "reference": "local-source-3356dcb82df5a1c1d8f5"
+    },
+    {
+      "path": "assets/event-fu26/ui/reward-title@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "6da775b2234cc36fadeaef431f304c3f2eb5d3a585a4f5cc9a1ad3911ca81c9c",
+      "source_id": "reward-title",
+      "reference": "local-source-3356dcb82df5a1c1d8f5"
+    },
+    {
+      "path": "assets/event-fu26/ui/place-1.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "f0310ce62989bac9b14348f48ebe65c644db5be579268ceff6e6a8335dd2756c",
+      "source_id": "place-1",
+      "reference": "local-source-9a66d86b52599d1a8158"
+    },
+    {
+      "path": "assets/event-fu26/ui/place-1@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "03835ddc21dd11ce30160105fcd661d8d4b24ce92483aa92474fcda0504f88a6",
+      "source_id": "place-1",
+      "reference": "local-source-9a66d86b52599d1a8158"
+    },
+    {
+      "path": "assets/event-fu26/ui/place-2-3.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "018daa1eac3a9aaa9e83307d7f18bef171a993200d2ede4c05956958a17446cf",
+      "source_id": "place-2-3",
+      "reference": "local-source-1476a094e474ecda361e"
+    },
+    {
+      "path": "assets/event-fu26/ui/place-2-3@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "a3d40b184e8ea682d46484cf14df3e029909e555731c2f9b10bab21329859882",
+      "source_id": "place-2-3",
+      "reference": "local-source-1476a094e474ecda361e"
+    },
+    {
+      "path": "assets/event-fu26/ui/place-4-10.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "5733e3d9b4c61ed24d3c2a4c7111b4ec49f159e22e416294b64d17557266e24b",
+      "source_id": "place-4-10",
+      "reference": "local-source-f8853eba651551ea13e4"
+    },
+    {
+      "path": "assets/event-fu26/ui/place-4-10@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "bc4c483f8095a54c79b2076a4b8bf685ee114337405229cc9d1fdb7d5f0826b3",
+      "source_id": "place-4-10",
+      "reference": "local-source-f8853eba651551ea13e4"
+    },
+    {
+      "path": "assets/event-fu26/ui/place-11-25.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "aee9c3ca0238f89c21eeb3e174f9f1b7fea37994fc43a62803e6a76339dd87a8",
+      "source_id": "place-11-25",
+      "reference": "local-source-2d85c50fb2efc362a066"
+    },
+    {
+      "path": "assets/event-fu26/ui/place-11-25@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "90fa24f238afab85d76cc5de2530f84004657c22c9772ccdb9e76c3a4e0fbacc",
+      "source_id": "place-11-25",
+      "reference": "local-source-2d85c50fb2efc362a066"
+    },
+    {
+      "path": "assets/event-fu26/ui/place-26-100.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "917cf6ff967a9eea1dead16256416d128a30ef71d37c272c4da38b6f15d5a9dc",
+      "source_id": "place-26-100",
+      "reference": "local-source-899261b582b69ed55b0c"
+    },
+    {
+      "path": "assets/event-fu26/ui/place-26-100@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "3bf533ec3b9f7e989cfb47220ca4c48ab304833492e7258f3cdff4d1085a5057",
+      "source_id": "place-26-100",
+      "reference": "local-source-899261b582b69ed55b0c"
+    },
+    {
+      "path": "assets/event-fu26/ui/badge-first-run.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "0312fd6e3865968638c7b135baa7246a2b85d7112d6af21b908763852ac76751",
+      "source_id": "first",
+      "reference": "local-source-31fb73731c34be8795e4"
+    },
+    {
+      "path": "assets/event-fu26/ui/badge-first-run@2x.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "6fa03682a328c54d8eb1316bcf25ee753eae97bb4e0adbe4402840ff324f78e8",
+      "source_id": "first",
+      "reference": "local-source-31fb73731c34be8795e4"
+    },
+    {
+      "path": "assets/event-fu26/ui/egg-fusion.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "1f5020f41760327d6596efa2c6860c9a7267f9a57e5a4b2a76e7cf262565b8d3",
+      "source_id": "egg",
+      "reference": "local-source-e8ebb032145da143469c"
+    },
+    {
+      "path": "assets/event-fu26/ui/egg-fusion@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "a48b6077d2ae4edc4d867dbe667f667027b47f38a3320e2d772ee8c39625b67a",
+      "source_id": "egg",
+      "reference": "local-source-e8ebb032145da143469c"
+    },
+    {
+      "path": "assets/event-fu26/ui/egg-fusion-shiny.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "af13ddc01525cc8c79306a9f978e689449736b4d31984bc05492cfbbf459823d",
+      "source_id": "egg-shiny",
+      "reference": "local-source-06601fab7e67eba06740"
+    },
+    {
+      "path": "assets/event-fu26/ui/egg-fusion-shiny@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "3e50950d9f1bc7cf0490619c1039331f1edf4ce6503db200c2869a9e9c9823de",
+      "source_id": "egg-shiny",
+      "reference": "local-source-06601fab7e67eba06740"
+    },
+    {
+      "path": "assets/event-fu26/ui/egg-fusion-incubator.png",
+      "size": [
+        38,
+        50
+      ],
+      "sha256": "1c00f69f37bcd8f17640610c06dd7446d60f3cc9919e4060126e2add4f40d0fe",
+      "source_id": "incubator",
+      "reference": "local-source-b0799b52cd86df710a28"
+    },
+    {
+      "path": "assets/event-fu26/ui/egg-fusion-incubator@2x.png",
+      "size": [
+        76,
+        100
+      ],
+      "sha256": "4144933484f8608e4a3e492a7fd66d428bdd3985da8f44af1df1785a683718c1",
+      "source_id": "incubator",
+      "reference": "local-source-b0799b52cd86df710a28"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "af21434ad975522590e15022265dec4536564cc962412ab6f51eaf70e12c0863",
+      "source_id": "avatar-normal",
+      "reference": "local-source-48c420527df78e62bc78"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26@2x.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "5796ece322f5a3a517a9e0510ab51fb90fbcb7bb1c042931167210c13b46c4f9",
+      "source_id": "avatar-normal",
+      "reference": "local-source-48c420527df78e62bc78"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "6a7910531b87aa4caf86dc6da53d45507b7c9376af4cbc1870aacc2cd540cb91",
+      "source_id": "avatar-normal",
+      "reference": "local-source-48c420527df78e62bc78"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26-32@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "8e5aee860d5e6ff2957114b0957fc82b59e509746c29a4de1eb6991602eb1e6d",
+      "source_id": "avatar-normal",
+      "reference": "local-source-48c420527df78e62bc78"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26-top10.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "07d83c0fd6870eeb248fca5a45c32082163d38edd04648972b1e26258c7a86ae",
+      "source_id": "avatar-top10",
+      "reference": "local-source-64c50249acf8106f1927"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26-top10@2x.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "48e36e61d026878537cab66abe7ce7600128a3ee5aa054da37391813ed2177f5",
+      "source_id": "avatar-top10",
+      "reference": "local-source-64c50249acf8106f1927"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26-top10-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "73718c8647e9afa2bc650d1df9974010496fd5395e7a35904964b682af76f635",
+      "source_id": "avatar-top10",
+      "reference": "local-source-64c50249acf8106f1927"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26-top10-32@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "6e157aa7cdc05073ec03f2409247d3ec44fc13be1cc5be4ca14e4cbbbbfff162",
+      "source_id": "avatar-top10",
+      "reference": "local-source-64c50249acf8106f1927"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26-champ.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "cee5e060c62f90d356887f01d158106523289e5793015bca2afed19ae38fbb12",
+      "source_id": "avatar-champ",
+      "reference": "local-source-93bfb12f6bd2cb9e5900"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26-champ@2x.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "61d68463c87b1daa12c4cb47109571c553eeb21ba136b482343dea715006a4be",
+      "source_id": "avatar-champ",
+      "reference": "local-source-93bfb12f6bd2cb9e5900"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26-champ-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "0f6c8cf905a4e5c059936bbf0a88d69f698afe15b5b5ab858b76b11f2c85be8e",
+      "source_id": "avatar-champ",
+      "reference": "local-source-93bfb12f6bd2cb9e5900"
+    },
+    {
+      "path": "assets/event-fu26/avatars/fu26-champ-32@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "22ae0e33b8de88dfe6c1bc8667210769c62e2e0b7b4d020acd973b9a11d0f994",
+      "source_id": "avatar-champ",
+      "reference": "local-source-93bfb12f6bd2cb9e5900"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26.png",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "c32efe0fe779c219985dec08f23c40a3894cafcf30aa2c7fa6543abe648f0204",
+      "source_id": "frame-normal",
+      "reference": "local-source-677f0b204e17ad66b1fd"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26@2x.png",
+      "size": [
+        96,
+        96
+      ],
+      "sha256": "ed57ea14acbd5b1c3848306de385fa6976a154a55568702f6f652c5e364ddfbd",
+      "source_id": "frame-normal",
+      "reference": "local-source-677f0b204e17ad66b1fd"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26-top100.png",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "88a6f249ae516f465d6090bf0e2b7a44407e29aba92f688788d95347c86e13a1",
+      "source_id": "frame-top100",
+      "reference": "local-source-d7f48f2da0c39bf5c237"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26-top100@2x.png",
+      "size": [
+        96,
+        96
+      ],
+      "sha256": "8393f84fbe710c9c12e1d8926c253c23ef8cdf8403594ff8371a44dd480f3027",
+      "source_id": "frame-top100",
+      "reference": "local-source-d7f48f2da0c39bf5c237"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26-top50.png",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "aacb471018d9f624718d1ae65f4ca20d7127e8a6a3750bbf4dc9451194a16533",
+      "source_id": "frame-top50",
+      "reference": "local-source-fbd18c2ed4660aca07a1"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26-top50@2x.png",
+      "size": [
+        96,
+        96
+      ],
+      "sha256": "48be79c4398a30ea9c230c629268bf2836cffa0bf292e494dcd756428e36b1bb",
+      "source_id": "frame-top50",
+      "reference": "local-source-fbd18c2ed4660aca07a1"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26-bronze.png",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "32dd034fc4cf07911d3c7f1207a1069879be1c881d029805bbd99cc54fe9b270",
+      "source_id": "frame-bronze",
+      "reference": "local-source-4df626096653869848d3"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26-bronze@2x.png",
+      "size": [
+        96,
+        96
+      ],
+      "sha256": "71c8a697d085eee9fc69993d66dc16d6cf55f6cab2ce09bdcbc1d39ffc8f602a",
+      "source_id": "frame-bronze",
+      "reference": "local-source-4df626096653869848d3"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26-silver.png",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "9d64c23c9ebd11578da1e09115017db171fdeadd63046b41f76162767a88f165",
+      "source_id": "frame-silver",
+      "reference": "local-source-65ab2b7fd09be2471e75"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26-silver@2x.png",
+      "size": [
+        96,
+        96
+      ],
+      "sha256": "1038b0aed22beb4ce11edc7b100be0bd6a0bb017d21ef88490058b84c2bd0db7",
+      "source_id": "frame-silver",
+      "reference": "local-source-65ab2b7fd09be2471e75"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26-gold.png",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "b4fa8a531ab5f827ecfac15ebe71c28054f45b6435ca98ef4ea34f0a12880abc",
+      "source_id": "frame-gold",
+      "reference": "local-source-4b744a09e70667c340a5"
+    },
+    {
+      "path": "assets/event-fu26/frames/fu26-gold@2x.png",
+      "size": [
+        96,
+        96
+      ],
+      "sha256": "1b050584933fec51e4870dcc9986a3e86f847c0d5bb522a6bc631c6ef2b846c3",
+      "source_id": "frame-gold",
+      "reference": "local-source-4b744a09e70667c340a5"
+    },
+    {
+      "path": "assets/event-fu26/hub-tab-play.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "a7742a3907e8a8fbb0bc7e63ad6ff2260e3b76cea739058f5c3ba5ca3eb23408",
+      "source_id": "tab-play",
+      "reference": "local-source-8f705a5ac526659f8444"
+    },
+    {
+      "path": "assets/event-fu26/hub-tab-play@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "1ca7b4b7b401d7d4f3f9ce1d4f0e1e048fa54ed91e44a98fc6c82d13e3857e27",
+      "source_id": "tab-play",
+      "reference": "local-source-8f705a5ac526659f8444"
+    }
+  ]
+}

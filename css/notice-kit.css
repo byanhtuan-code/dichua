@@ -1,0 +1,37 @@
+/* Shared notice placement (one policy for the achievement pop-up .ach-pop and the transient .toast), loaded after css/style.css. Capture finding (1x, 844x390, ext-next14):
+   the bottom-left pop-up covered the bottom controls of whichever window was open (Mega collection "Limited Mega", menu run-history button). Policy, for every screen:
+   - notices never take a tap (pointer-events: none) and keep inside the device safe area;
+   - on a short landscape screen (the phone), outside a run, both notices go to one top-centre slot below the top bar, the toast first and the pop-up under it when both show,
+     so no window's bottom controls or footer are covered; on taller screens the existing bottom positions stay (only the safe-area insets are added);
+   - in a run the existing in-run positions (middle of the left edge / below the HUD) are unchanged.
+   Content, the queue, grants and rewards are untouched (js/systems/progress.js, js/ui/ui.js). */
+:root { --notice-top: 44px; --notice-gap: 56px; }
+.ach-pop, .toast { pointer-events: none; }
+.ach-pop:not(.in-run) {
+  left: max(10px, env(safe-area-inset-left, 0px)); bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+  max-width: min(360px, calc(100vw - 20px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+}
+.toast:not(.in-run) { bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
+@media (max-height: 520px) {
+  .toast:not(.in-run), .ach-pop:not(.in-run) {
+    top: calc(var(--notice-top) + env(safe-area-inset-top, 0px)); bottom: auto; left: 50%; right: auto; transform: translateX(-50%);
+  }
+  .toast:not(.in-run) { max-width: min(560px, calc(100vw - 20px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))); text-align: center; }
+  .toast[style*="block"]:not(.in-run) ~ .ach-pop:not(.in-run):not(.hidden), body:has(.toast[style*="block"]:not(.in-run)) .ach-pop:not(.in-run):not(.hidden) { top: calc(var(--notice-top) + var(--notice-gap) + env(safe-area-inset-top, 0px)); }
+}
+
+/* Menu-only strip (team GO B): on the short-landscape MENU the achievement pop-up leaves the top slot (it covered the Play card) for the empty strip under the right column, bottom right.
+   "Menu only" = the menu is the current screen (#scr-menu visible) AND no known overlay is open. Guarded kinds, from the real markup: every ".scr" overlay (online/notebook/mail, Clans "scr dim clans-dialog"
+   clans-ui.js:158, Chat "pt-chat scr dim" chat-ui.js:94, Mega collection, contact, regions...), a modal <dialog> ("dialog[open]": Mega picker, PC dialogs) and the gift window (div#gift-modal.gift-overlay,
+   role=dialog, native hidden attribute, js/ui/gift-ui.js:116-118,150-155: it opens over the menu without hiding it and is neither .scr nor <dialog>), and the other non-.scr windows, each keyed on its REAL
+   open state: #pt-coop-update (coop-provider.js:2401-2415: mounted by showUpdateRequired with the native hidden attribute false, never hidden again), #duel-panel (duel-find.js:28,318,333: permanently mounted,
+   visible while the .hidden class is off), .trainer-card-overlay (trainer-card.js:19-22: exists only while open, removed on close), #limited-pack2-panel (limited-mega-pack2-ui.js:6-8,35: appended on open,
+   removed on close) and #gp-help (gamepad-ui.js:290-315: permanently mounted, visible while the .hidden class is off). A mounted-but-hidden panel therefore never moves the strip. Only the kinds listed here are
+   claimed; any other overlay added later must be added here. Gameplay (.in-run), the notice lifetime, pointer-events and the toast are untouched; max-width never goes below 180 px. Portrait and tall screens keep their existing positions. */
+@media (max-height: 520px) and (orientation: landscape) {
+  body:has(#scr-menu:not(.hidden)):not(:has(.scr:not(#scr-menu):not(.hidden), dialog[open], #gift-modal:not([hidden]), #pt-coop-update:not([hidden]), #duel-panel:not(.hidden), .trainer-card-overlay, #limited-pack2-panel, #gp-help:not(.hidden))) .ach-pop:not(.in-run) {
+    top: auto; left: auto; transform: none;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)); right: max(10px, env(safe-area-inset-right, 0px));
+    max-width: clamp(180px, calc(100vw - 280px), 360px);
+  }
+}

@@ -1,0 +1,116 @@
+/* Extraction pre-run flow (stand v2). Pixel font and palette follow the existing game UI; no assets. */
+/* Extraction pre-run: layout only. Shell is .scr.dim > .box; buttons are .btn / .btn.gold / .btn.small.ghost; partner cards are .cell. */
+.xp-overlay{z-index:900}
+.xp-panel{width:min(720px,96vw);max-height:94vh;display:flex;flex-direction:column;gap:10px}
+.xp-headrow{flex-wrap:nowrap;align-items:flex-start}
+.xp-titles{min-width:0}
+.xp-title{margin:0}
+.xp-step{margin:0}
+.xp-body{overflow:auto;min-height:120px}
+.xp-head{margin:4px 0 6px;font-size:20px}
+.xp-hint,.xp-draft{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.xp-draft{color:var(--gold2)}
+.xp-list{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
+.xp-bar{display:flex;gap:8px;justify-content:flex-end}
+.xp-btn:focus-visible{outline:3px solid #fff}
+@media (max-width:900px){.xp-panel{padding:10px;gap:6px}.xp-head{font-size:17px}.xp-list{font-size:13px}}
+/* The extraction frame (#extraction-full-runtime, z 1000) covers the ordinary level-up screen (z 20); lift the cards above it only while a run is mounted. */
+body:has(#extraction-full-runtime) #scr-levelup{z-index:1100}
+/* Rift intro (z 45) and the bond choice after a rift win (z 20) are opened inside the run by js/systems/rift.js; lift them above
+   the run frame the same way so the card is drawn and its buttons, not the game canvas, take the click or tap. */
+body:has(#extraction-full-runtime) #scr-rift-intro,body:has(#extraction-full-runtime) #scr-bond{z-index:1100}
+/* Backpack panel + loot reveal (stand v2 items 4 and 5). Above the extraction frame (z 1000), below the level-up cards (z 1100). */
+/* The Backpack button sits in the free top-right corner of the run frame (the toolbar row), not over the HUD plates on the left. */
+.xb-open{position:fixed;right:12px;top:10px;left:auto;z-index:1050}
+.xb-overlay{z-index:1060}
+.xb-panel{box-sizing:border-box;width:min(520px,94vw);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:14px;border:3px solid #d9a441;border-radius:6px;background:#141b2e}
+.xb-title{font-size:18px;color:#ffd23f}
+.xb-sub{font-size:13px;color:#9fd0ff}
+.xb-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.xb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px;border:2px solid #3a4666;border-radius:4px;background:#1c2540}
+.xb-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.xb-name{font-size:15px}.xb-meta{font-size:11px;opacity:.75}
+.xb-empty{padding:10px;font-size:13px;opacity:.8}
+.xb-hint{font-size:11px;opacity:.7}.xb-status{font-size:12px;color:#ffd23f}
+/* .xb-btn buttons are kit .btn.small (.gold / .danger); only the focus ring is local. */
+.xb-btn.go{align-self:flex-end}
+.xb-btn:focus-visible,.xb-open:focus-visible{outline:3px solid #fff}
+.xb-reveal{position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:1050;padding:8px 14px;border:2px solid #ffd23f;border-radius:5px;background:#141b2ef0;color:#f4ecd8;font-family:Pixelify,monospace;text-align:center;pointer-events:none}
+.xb-found{font-size:16px;color:#ffd23f}
+@media (max-width:900px){.xb-open{right:8px;top:8px}.xb-reveal{top:50%}}@media (max-height:520px){.xb-overlay{align-items:flex-end;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(6px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}.xb-panel{max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#ffd23f #0b1020}.xb-panel::-webkit-scrollbar{width:8px}.xb-panel::-webkit-scrollbar-track{background:#0b1020}.xb-panel::-webkit-scrollbar-thumb{background:#ffd23f;border-radius:4px}.xb-panel[data-more=down]::after,.xb-panel[data-more=both]::after{content:"\25BC";display:block;position:sticky;bottom:-14px;flex:none;margin:0 -14px -14px;height:34px;line-height:40px;text-align:center;font-size:16px;color:#ffd23f;background:linear-gradient(rgba(20,27,46,0),#141b2e 75%);pointer-events:none}.xb-panel[data-more=up]::before,.xb-panel[data-more=both]::before{content:"\25B2";display:block;position:sticky;top:-14px;z-index:3;flex:none;margin:-14px -14px -20px;height:26px;line-height:26px;text-align:right;padding-right:22px;box-sizing:border-box;font-size:16px;color:#ffd23f;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none}}.xb-panel .xb-status.top{position:sticky;top:-14px;z-index:2;margin:-14px -14px 0;padding:6px 14px;background:#141b2e;border-bottom:1px solid #d9a44166}
+
+/* Menu entries (stand v2): .menu-item is a two-cell grid (icon + label); our two bare-text buttons landed in the narrow icon cell and wrapped/clipped. */
+#extraction-native-entry,#extraction-full-start{grid-template-columns:1fr;text-align:left;white-space:nowrap}
+#extraction-native-entry small{white-space:normal}
+#extraction-full-start{grid-column:1/-1;width:100%;min-height:36px;justify-content:center;text-align:center;border:2px solid #d9a441;background:#fff3cf;color:#5a3a00;font-weight:700;font-size:13px}
+/* v26 B12: touch targets of the Backpack button and the panel buttons are at least 44 px on phones and coarse-pointer tablets. */
+@media (max-width: 1100px), (pointer: coarse) { .xb-open { min-height: 44px; padding-top: 0; padding-bottom: 0; } .xb-btn { min-height: 44px; min-width: 56px; } }
+
+/* v28 B11: artist inventory art. 44 px cells (art is the tap target), integer scale, content above the frame. */
+.xi-panel { width: min(360px, 94vw); border: 12px solid transparent; border-radius: 0; background: #141b2e; padding: 6px 8px 8px; image-rendering: pixelated; }
+.xi-head { position: sticky; top: -6px; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px -8px 0; padding: 6px 8px; background: #141b2e; }
+.xi-close { min-width: 56px; min-height: 44px; }
+.xi-top { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.xi-group { display: flex; flex-direction: column; gap: 2px; }
+.xi-cells, .xi-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+.xi-grid { display: grid; grid-template-columns: repeat(4, 44px); gap: 4px; width: 188px; max-width: 100%; }
+.xi-grid > .xi-cell { box-sizing: border-box; min-width: 44px; max-width: 44px; min-height: 44px; }
+.xi-cell { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background-color: transparent; background-repeat: no-repeat; image-rendering: pixelated; color: #f4ecd8; font: 700 12px Pixelify Sans, system-ui, sans-serif; cursor: pointer; }
+.xi-slot { background-size: 132px 44px; background-position: 0 0; }
+.xi-slot[data-state="filled"] { background-position: -44px 0; }
+.xi-slot[data-state="selected"] { background-position: -88px 0; }
+.xi-gear, .xi-pocket { background-size: 88px 44px; background-position: 0 0; }
+.xi-gear[data-state="filled"], .xi-pocket[data-state="filled"] { background-position: -44px 0; }
+.xi-cell:disabled, .xi-cell[data-readonly="1"] { cursor: default; opacity: 1; }
+.xi-glyph { position: absolute; left: 6px; top: 6px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 0 #000; }
+.xi-count { position: absolute; right: 3px; bottom: 2px; padding: 0 2px; font-size: 10px; background: #0b1020cc; border-radius: 2px; }
+.xi-sil { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 44px 44px; image-rendering: pixelated; pointer-events: none; }
+.xi-shield { position: absolute; right: 2px; top: 2px; image-rendering: pixelated; pointer-events: none; }
+.xi-detail { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 4px 6px; border: 1px solid #3a4666; background: #1c2540; }
+.xi-panel .xb-btn { min-height: 44px; }
+/* v30 B11: read-only cue and sticky detail strip. */
+.xi-cell[data-readonly="1"] { filter: saturate(.55) brightness(.82); }
+.xi-cell[data-readonly="1"]::after { content: ''; position: absolute; left: 4px; bottom: 4px; width: 9px; height: 7px; background: #d9a441; border: 1px solid #0a162e; border-radius: 1px; box-sizing: border-box; }
+.xi-cell[data-readonly="1"]::before { content: ''; position: absolute; left: 6px; bottom: 10px; width: 5px; height: 5px; border: 2px solid #d9a441; border-bottom: 0; border-radius: 3px 3px 0 0; box-sizing: border-box; z-index: 1; }
+.xi-icon { position: absolute; left: 6px; top: 6px; width: 32px; height: 32px; image-rendering: pixelated; pointer-events: none; }
+.xi-detail { position: sticky; bottom: -8px; z-index: 2; margin: 0 -8px -8px; padding: 6px 8px; border-left: 0; border-right: 0; background: #1c2540; box-shadow: 0 -6px 8px #141b2e; }
+.xp-overlay .xp-cancel, .xp-overlay .xp-btn { min-height: 44px; min-width: 44px; }
+.xp-overlay :focus-visible, .xb-overlay :focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.xi-panel { width: min(440px, 94vw); }
+#extraction-prerun[hidden] { display: none; }
+#scr-pc.pc-picker { z-index: 901; padding: 8px; }
+#scr-pc.pc-picker .pc-shell { width: 100%; height: calc(100dvh - 16px); max-height: 900px; }
+#scr-pc.pc-picker .pc-filters, #scr-pc.pc-picker .pc-actions, #scr-pc.pc-picker .pc-warning { display: none; }
+#scr-pc.pc-picker .pc-body { display: grid; grid-template-columns: minmax(180px, 25%) minmax(0, 1fr); flex: 1 1 0; overflow: hidden; }
+#scr-pc.pc-picker .pc-panel { display: flex; grid-area: 1 / 1; justify-content: center; }
+#scr-pc.pc-picker .pc-panel-head { flex-direction: column; align-items: center; text-align: center; }
+#scr-pc.pc-picker .pc-panel-tags { justify-content: center; }
+#scr-pc.pc-picker .pc-panel-sprite { width: min(176px, 100%); }
+#scr-pc.pc-picker .pc-panel-sprite canvas { max-width: 100%; height: auto; }
+#scr-pc.pc-picker .pc-grid { grid-area: 1 / 2; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); }
+#scr-pc.pc-picker .pc-card { position: relative; text-align: center; }
+#scr-pc.pc-picker .pc-card h3 { height: 24px; margin: 0; }
+#scr-pc.pc-picker .pc-card button.pc-open { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; min-height: 44px; padding: 0 4px 8px; display: flex; align-items: flex-end; justify-content: center; border: 0; border-radius: inherit; background: transparent; box-shadow: none; text-align: center; font-size: 14px; }
+#scr-pc.pc-picker .pc-card button.pc-open:focus-visible { outline-offset: -3px; }
+#scr-pc.pc-picker .pc-picker-actions { display: flex; justify-content: flex-end; }
+#scr-pc.pc-picker button.btn:not(.pc-open), #scr-pc.pc-picker .pc-tools > * { min-height: 44px; min-width: 44px; }
+#scr-pc.pc-picker #pc-picker-next { background: linear-gradient(180deg, #ffe37a, #f0a31e); color: #3a2300; text-shadow: none; }
+@media (max-height: 500px) and (min-width: 701px) {
+  #scr-pc.pc-picker .pc-tools { grid-template-columns: 2fr repeat(5, minmax(0, 1fr)); }
+  #scr-pc.pc-picker .pc-panel { padding: 6px; }
+  #scr-pc.pc-picker .pc-panel-head { gap: 0; min-height: 0; }
+  #scr-pc.pc-picker .pc-panel-sprite canvas { max-height: 108px; width: auto; }
+  #scr-pc.pc-picker .pc-panel-head h2 { margin: 1px 0 3px; }
+}
+@media (min-width: 1000px) {
+  .xi-grid { grid-template-columns: repeat(8, 44px); width: 380px; }
+}
+
+#scr-menu .mg-play-row:has(#extraction-full-start) { flex-wrap: wrap; }
+#extraction-full-start.play { flex: 1 0 100%; }
+.xp-gear { display:flex; align-items:center; justify-content:space-between; gap:1em; margin:4px 0; }
+.shore-landing { position:fixed; z-index:1002; top:max(4px,env(safe-area-inset-top)); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:.5em; padding:4px 8px; white-space:nowrap; }
+.shore-landing button[hidden] { display:none; }
+.shore-result { z-index:1200; }
+.shore-result .xp-panel { overflow:auto; }
+#scr-menu .mg-play-row:has(.shore-modes) [data-go=play] { display:none; }

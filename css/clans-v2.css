@@ -1,0 +1,38 @@
+/* Clans V2 block 1 in the Pokemon-screen style (screen owner U1, rule 26; the executor owns logic and markup). Linked from
+   dev.html so the Leaderboard window's Clans tab has it without the Clans window ever opening. Layout only; colours, frames
+   and fonts come from the kit (.box, .btn, .gen-tab, .chip, .panel, .fr-row, .on-table). */
+
+/* How clans work popup: a kit .scr dialog appended after the Clans window (#clans-dialog z 85, css/clans-kit.css); a plain
+   .scr is z 20, so the popup opened under the window and was never seen. It sits just above the window. */
+#clans-how { z-index: 86; }
+#clans-how .clans-box { width: min(620px, 100%); display: flex; flex-direction: column; overflow: hidden; }
+#clans-how .clans-header, #clans-how .clans-tabs { flex: none; }
+#clans-how .clans-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+#clans-how .clans-body h3 { margin: 12px 0 4px; color: var(--gold); font-size: 16px; }
+#clans-how .clans-body h3:first-child { margin-top: 0; }
+#clans-how .clans-body p { margin: 0 0 6px; line-height: 1.35; }
+
+/* Clans window: the tab row never shrinks (a long directory squashed the pills at 844x390, as on the 1.44 kit line). */
+.clans-tabs { flex: none; }
+
+/* Leaderboard window, Clans tab: emblem and name on one centre line; the own-clan / Find a clan bar like the kit rows. */
+.clans-board-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.clans-board-name img { flex: none; width: 24px; height: 24px; image-rendering: pixelated; }
+/* Names never break inside a word: at 390x844 'overflow-wrap: anywhere' broke them one letter per line; the table scrolls
+   sideways in its .clans-table-wrap instead. */
+.clans-board-name b { white-space: nowrap; }
+
+/* Directory cards: one kit .panel per clan; the inner row drops its own frame (no panel inside a panel), cards are spaced
+   like the Pokemon screen's grid, requirement chips sit on one wrapping line, and the Full mark is a chip, not a bar. */
+.clans-card { margin: 0 0 8px; padding: 10px 12px; }
+.clans-card > .fr-row.clans-invite { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.clans-card > .sub { margin: 6px 0 0; }
+.clans-card .clans-req { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.clans-card .fr-row > .chip { flex: none; }
+.clans-chips[role=radiogroup] { margin: 0 0 10px; }
+
+/* Leaderboard window tab row (MAIN visual gate 17.11): with the Clans tab the row holds 10 tabs; as a hidden-scrollbar
+   horizontal scroller (css/style.css .on-period-row .on-tabs) it overflowed at 1280x720 and the first tab read "eekly".
+   The row wraps instead (kit .gen-tab pills, 6 px gaps): every tab is fully visible, nothing scrolls, both ends are
+   always in view. At 844x390 it still fits on one line. Same selector as style.css, later in the cascade. */
+.on-period-row .on-tabs { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }

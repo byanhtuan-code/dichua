@@ -1,0 +1,453 @@
+{
+  "schema": 1,
+  "sourcePackage": "poketide-moves12-20261021",
+  "manifest_sha256": "e5eccaadee302fd7b8e07803dfe489e417106151357730fb6514942e50d4cf4b",
+  "contract_sha256": "cdae3ba9834bcfda6c7db8681c66abdaa02d0bb9b185e725ef478ab09f9cb484",
+  "verified_source_hashes": 104,
+  "tool": "built-in image_gen",
+  "files": [
+    {
+      "file": "icon-venoshock.png",
+      "sha256": "e50173ed9cbaa1ad473c9f5a76ad0b50c701537ac757fe990642acf7710424e3",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "poison",
+      "kind": "icon",
+      "source": "sources/icon-venoshock.png",
+      "source_sha256": "abddda5107d0f6c6519cbfccaf94c54e00e8b82bfd7bcd931a82d63112575eb5",
+      "prompt": "prompts/icon-venoshock.png.txt",
+      "prompt_sha256": "ec9451d767ae57111f26bc469a89af38bc88f06acbe9aa1c128bac3555d43005",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-metal-burst.png",
+      "sha256": "406fd462e1440c80429ad9121a2f50d61056218747b430ce44a22fc50a288d9e",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "steel",
+      "kind": "icon",
+      "source": "sources/icon-metal-burst.png",
+      "source_sha256": "0e0ae208456df72eaa7db70c84672ae5e3d8d575ba247807e51e8d80f1bad6ec",
+      "prompt": "prompts/icon-metal-burst.png.txt",
+      "prompt_sha256": "af861e617164e03000d5d5b8472dae7a2fd08d198f7b11f68a6da43e4dc810dc",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-avalanche.png",
+      "sha256": "a4e65321d50f52d2a5cb10f7c21ee0e87f64d76f3173f7e795ddfe18db4efe49",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "ice",
+      "kind": "icon",
+      "source": "sources/icon-avalanche.png",
+      "source_sha256": "25ffa1f9a32ae713d4fe6068c48ab6e6e93855a137e926309c055daae65ac941",
+      "prompt": "prompts/icon-avalanche.png.txt",
+      "prompt_sha256": "b7f8be6784fc10de344e6c2455aa2c57aad4cac1a0d755dc60d66aa4186cb456",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-phantom-force.png",
+      "sha256": "92f9b1bd1e54911bb40e781b6255b509754e9bd51769443e8aa5dc6079337898",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "ghost",
+      "kind": "icon",
+      "source": "sources/icon-phantom-force.png",
+      "source_sha256": "c390b7ce9ffd27b049d1fa439061cc0d19465fce05c7b67005b799cd7f947cfc",
+      "prompt": "prompts/icon-phantom-force.png.txt",
+      "prompt_sha256": "5b05773c55bbb53c60ebfa30def1769aec02fdcb40163860c2ea12d7604df21c",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-tailwind.png",
+      "sha256": "3b54d46f44c734199b362c94e1c2ce100139779f478d075ae9ddac5870d121ec",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "flying",
+      "kind": "icon",
+      "source": "sources/icon-tailwind.png",
+      "source_sha256": "92b3168c30d7f0a9c45da9049ed59f9db6393377eb86b08ecacb8014fd3fafdd",
+      "prompt": "prompts/icon-tailwind.png.txt",
+      "prompt_sha256": "30ab4e2e178f5aa5101707ab8163e70fd3b58a676152f7b45ebd504b738093cd",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-electroweb.png",
+      "sha256": "6a4f104b3c520d09170328d34363c6b53910b723e49e235642e12441ef2e10eb",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "electric",
+      "kind": "icon",
+      "source": "sources/icon-electroweb.png",
+      "source_sha256": "4032ac2abbdcc1c49e9ce69db31d7010809cf09670a4403d0f118209069af499",
+      "prompt": "prompts/icon-electroweb.png.txt",
+      "prompt_sha256": "01a15e3ee4b188750d24d25bf874a525f95096e8530d03b620ff3af1b5549e96",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-knock-off.png",
+      "sha256": "6f669e45f80bc84581d28bd8979cd7d3c3a30ea47c7a3246a80fb4b1769c90fb",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "dark",
+      "kind": "icon",
+      "source": "sources/icon-knock-off.png",
+      "source_sha256": "5a5f51955232f9ef3ae1a66c0e03b698208d595acbd9ce1d66c7865053103791",
+      "prompt": "prompts/icon-knock-off.png.txt",
+      "prompt_sha256": "504197048c1f41f00d7948f27e6a306d7e91a7f5957c1411dee025d2f266e0c8",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-attack-order.png",
+      "sha256": "514a113436d04af9fa22386be86e0268f966545e0f6f70462efda82c301f20b1",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "bug",
+      "kind": "icon",
+      "source": "sources/icon-attack-order.png",
+      "source_sha256": "a13c5999ff42e019106ba6db1bbe748dcd59682469543fd313417d9d36ab6ee2",
+      "prompt": "prompts/icon-attack-order.png.txt",
+      "prompt_sha256": "9fa9b8c47c74cb6d4635d45ba061352b3242477309f366917bff373b6d6825af",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-rollout.png",
+      "sha256": "8a6ca8a53b8059a62f6cc47a6167e62bc3add2e309a5e6fbdb2290ce04506aa0",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "rock",
+      "kind": "icon",
+      "source": "sources/icon-rollout.png",
+      "source_sha256": "dbda3df9c76fe6b3fe51c4ad47db24b3731ea82753a8cba5c080633fd9cacfb8",
+      "prompt": "prompts/icon-rollout.png.txt",
+      "prompt_sha256": "fa632c6bf732f42d3de63202e0a4c9aae67a536e9c46aaf00c44a5bcdca446b9",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-circle-throw.png",
+      "sha256": "392c06473a8ee2b52ad8118bb94a08c5a354bcded0814748dd1ff043a43d47c1",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "fighting",
+      "kind": "icon",
+      "source": "sources/icon-circle-throw.png",
+      "source_sha256": "296376ceaee846b8938a5542753cfe9b0919e7bbd673584f670b67e03e95b361",
+      "prompt": "prompts/icon-circle-throw.png.txt",
+      "prompt_sha256": "f3d23ed29b1cc1eb62ba0507809931486446549f21c444699d66dd6002283603",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-charm.png",
+      "sha256": "cd192ddf6de061517305987fe761294c7b349f792e4c015214544b85dba1bf9a",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "fairy",
+      "kind": "icon",
+      "source": "sources/icon-charm.png",
+      "source_sha256": "2c65ec98132f276c782a325987807c9b9ad6456e471f692401ae6e9e07106fa2",
+      "prompt": "prompts/icon-charm.png.txt",
+      "prompt_sha256": "36c64dab2ca9a6bdb62e8edde407f14f87f9a0947be4c06d59814a41486a4e6e",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "icon-scale-shot.png",
+      "sha256": "eec5bf62a5769cb2bf1029d006c3d5a5c34468a5de7bf6cb5df9ef9d685350c0",
+      "frame": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directed": false,
+      "type": "dragon",
+      "kind": "icon",
+      "source": "sources/icon-scale-shot.png",
+      "source_sha256": "36c4cd0b2e76b940e4276800db4b4ed61b2b01d3ea826b0ab4d2dbf1d616907a",
+      "prompt": "prompts/icon-scale-shot.png.txt",
+      "prompt_sha256": "c5af42c419a8289b649b5653e1cd867e0365f080701073c56305d150ea9d869b",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-venoshock-burst.png",
+      "sha256": "5b776ad0547c580423d8d0bdc1666302aff4cc74b6c3bb8db6c744525e4e61c1",
+      "frame": [
+        15,
+        15
+      ],
+      "frames": 3,
+      "directed": false,
+      "type": "poison",
+      "kind": "fx",
+      "source": "sources/fx-venoshock-burst.png",
+      "source_sha256": "7d63b75d9fee74eeabc0169103ed3e900f1720a878257a7a23cd7bd5c9b7e716",
+      "prompt": "prompts/fx-venoshock-burst.png.txt",
+      "prompt_sha256": "12e2d8f69f7c0ccfee017adeef659011cb2d9003462a1e130d0c5b8c13d73293",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-metal-burst-shards.png",
+      "sha256": "3d638897f5486c6dc46f425e999186173d1a409f22176854e29f2bff6f5cf929",
+      "frame": [
+        13,
+        9
+      ],
+      "frames": 2,
+      "directed": true,
+      "type": "steel",
+      "kind": "fx",
+      "source": "sources/fx-metal-burst-shards.png",
+      "source_sha256": "94300a968de420a8d39962c005ca22f3f3856544d985013e950743b6ff7fe48e",
+      "prompt": "prompts/fx-metal-burst-shards.png.txt",
+      "prompt_sha256": "ea0704f2476c7eb3475706af3f021266a7eb4a7c5b31b3ac806b843b7a1d7505",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-avalanche-block.png",
+      "sha256": "ecd08be0e18d49c5baa7cba024a2a72039904b235b1184adebf3ac438ef1665c",
+      "frame": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "directed": false,
+      "type": "ice",
+      "kind": "fx",
+      "source": "sources/fx-avalanche-block.png",
+      "source_sha256": "ab1bcee6d3fd5e9d03e2ecfa440d710557d9eb9aca1952032ac668a936c86dfd",
+      "prompt": "prompts/fx-avalanche-block.png.txt",
+      "prompt_sha256": "2820c7478d66dfe282785a0c4a4660d2047b20c601821272afab98a8930ee3bf",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-phantom-force-rift.png",
+      "sha256": "f5364f81d0ea4486f14983c16ea48b9eeb9ccf0c60d117b08e76f14efef7b7d9",
+      "frame": [
+        15,
+        15
+      ],
+      "frames": 3,
+      "directed": false,
+      "type": "ghost",
+      "kind": "fx",
+      "source": "sources/fx-phantom-force-rift.png",
+      "source_sha256": "5b2153a1c7d2c30539fdea3d00ccca4f9a93ba9f2c0c1001f1c9d28840526b0b",
+      "prompt": "prompts/fx-phantom-force-rift.png.txt",
+      "prompt_sha256": "725598f77d2e1643ec03068a691757572305880f321eedd38cb7d078f3b924a4",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-tailwind-gust.png",
+      "sha256": "518e3bf10ce277ea85dc5467118e938de533af6c3257662dc936430bd1520ab8",
+      "frame": [
+        16,
+        9
+      ],
+      "frames": 2,
+      "directed": true,
+      "type": "flying",
+      "kind": "fx",
+      "source": "sources/fx-tailwind-gust.png",
+      "source_sha256": "2f76b1127661b43347c319ce62100e40dbac5173d615ca65ac0942e592b1cd7a",
+      "prompt": "prompts/fx-tailwind-gust.png.txt",
+      "prompt_sha256": "04334ad6bee5849139982417baa4adee3ad370812b01dc48b9e84eb761064645",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-electroweb-node.png",
+      "sha256": "edc9af8ed13d00f39ac456bca5cf19a8ac055876679d8e6ee8de72830edf0025",
+      "frame": [
+        11,
+        11
+      ],
+      "frames": 2,
+      "directed": false,
+      "type": "electric",
+      "kind": "fx",
+      "source": "sources/fx-electroweb-node.png",
+      "source_sha256": "f30e72e0bb3f5b3aa8046d6e74766f3c793a7bc7b8e748c590e6bd9fa3d5fa75",
+      "prompt": "prompts/fx-electroweb-node.png.txt",
+      "prompt_sha256": "ee8aa203c1d107d5550ecb4bc95f86905e9df666a6a7b48a8f94a175292fba90",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-electroweb-thread.png",
+      "sha256": "28c6ab467e7970b0478ef2a3337c57f1eeced333fd425f4ab1fd78287aee1bf1",
+      "frame": [
+        16,
+        5
+      ],
+      "frames": 2,
+      "directed": true,
+      "type": "electric",
+      "kind": "fx",
+      "source": "sources/fx-electroweb-thread.png",
+      "source_sha256": "e78a35d35dcfc230dffcac36931910fd30e626cfb86375e8043c9bc538da0440",
+      "prompt": "prompts/fx-electroweb-thread.png.txt",
+      "prompt_sha256": "8d280893d20db9b7c2025dadfc8d44d496f7d38df95fc3efd4d11872d36e35e0",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-knock-off-claw.png",
+      "sha256": "c942f1511570a29345a05d80df431cbf67b00745c69dc27dcfe73c876d8f9ea8",
+      "frame": [
+        13,
+        13
+      ],
+      "frames": 2,
+      "directed": true,
+      "type": "dark",
+      "kind": "fx",
+      "source": "sources/fx-knock-off-claw.png",
+      "source_sha256": "458dfd8be11815fc5d575bec73e12772a1ecda000edfd7d172a2d1c7abb1700c",
+      "prompt": "prompts/fx-knock-off-claw.png.txt",
+      "prompt_sha256": "13415c75290099b51bfc8d3cc69f28998e265f2c4ef232369ac020d8340c8689",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-attack-order-bug.png",
+      "sha256": "cbf2849d5c59c00d768945b66d0db454eb17c1b82a5b5e4cfa3d85e3ed6c9eb0",
+      "frame": [
+        9,
+        9
+      ],
+      "frames": 2,
+      "directed": true,
+      "type": "bug",
+      "kind": "fx",
+      "source": "sources/fx-attack-order-bug.png",
+      "source_sha256": "5517a0474d701629612212af1009e046f20f87e75eb9ee558d69aa5f11a52309",
+      "prompt": "prompts/fx-attack-order-bug.png.txt",
+      "prompt_sha256": "1eea20f0ff4e364033e59d7884f21eebafd81c3565bdffdd0c6443c1ac94a341",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-rollout-boulder.png",
+      "sha256": "b06deaa8a5945b90930b6979e81a750199dae586411ba31f40de410052b8a9dd",
+      "frame": [
+        14,
+        14
+      ],
+      "frames": 4,
+      "directed": false,
+      "type": "rock",
+      "kind": "fx",
+      "source": "sources/fx-rollout-boulder.png",
+      "source_sha256": "6e2dce9190ed215a52fa72442c536f28d427504ed41f58ebf8a093b4b0429778",
+      "prompt": "prompts/fx-rollout-boulder.png.txt",
+      "prompt_sha256": "8ac10f5fc165cf826f04900ba1e01ede08307611b43ef3138d7f3498b520c0a4",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-circle-throw-trail.png",
+      "sha256": "735b9a031f7202915fac14fbdec1166e901ae6ba7625098144325262853dc4e0",
+      "frame": [
+        15,
+        7
+      ],
+      "frames": 2,
+      "directed": true,
+      "type": "fighting",
+      "kind": "fx",
+      "source": "sources/fx-circle-throw-trail.png",
+      "source_sha256": "39ee94bfe24b22a6deb258243c0d2eb236c7f030a7bc30366b3d5dcd14840ff8",
+      "prompt": "prompts/fx-circle-throw-trail.png.txt",
+      "prompt_sha256": "bda7aa53558440073b1a8ad518fc1efd4cc5bc249f8513cbb7a93c039006be72",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-circle-throw-dust.png",
+      "sha256": "231787b879d6c07f79c3c553e96094129c6c2b09e616a6186483a6da47f5f47f",
+      "frame": [
+        15,
+        11
+      ],
+      "frames": 3,
+      "directed": false,
+      "type": "fighting",
+      "kind": "fx",
+      "source": "sources/fx-circle-throw-dust.png",
+      "source_sha256": "558e845998f3abb7f44c173ad8ab58ca7e624fa53f84c42d2490f2a73b891a31",
+      "prompt": "prompts/fx-circle-throw-dust.png.txt",
+      "prompt_sha256": "262eb55f3cd94a29f12ea04a7314685df16ed635f3c248cd23fd8be20712c062",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-charm-heart.png",
+      "sha256": "24ff67f55cbf33a96f1730d8f17830422487a4faf37fcc976a362a8725875683",
+      "frame": [
+        7,
+        7
+      ],
+      "frames": 2,
+      "directed": false,
+      "type": "fairy",
+      "kind": "fx",
+      "source": "sources/fx-charm-heart.png",
+      "source_sha256": "6b8dfcd55e32e9c9cd8a4026c918f7f0a75d688acac48ec134f5f7c9ea4a715d",
+      "prompt": "prompts/fx-charm-heart.png.txt",
+      "prompt_sha256": "2d817334efcc526ea1794c94db0110c6cc9a6eb36d22391a2e6656897cf1374a",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    },
+    {
+      "file": "fx-scale-shot-scale.png",
+      "sha256": "c22ee1c25e67933d5efc377ff03dcedb0359edf24ad145f290d91aa04a4684f5",
+      "frame": [
+        9,
+        7
+      ],
+      "frames": 1,
+      "directed": true,
+      "type": "dragon",
+      "kind": "fx",
+      "source": "sources/fx-scale-shot-scale.png",
+      "source_sha256": "5cd47ef10d94ebe81ea6f1b05de357857b0e2c96b9fd0afc87384c71fbc47e93",
+      "prompt": "prompts/fx-scale-shot-scale.png.txt",
+      "prompt_sha256": "2c058101aeae8c680d7d545085320d4a2b74f8375ab1e3a90f4c4e9692eacc56",
+      "export_procedure": "qa-visual/export_art.py; alpha threshold128, nearest sampling and nearest RGB allowed palette; icons bbox fit24 into32; FX common union bbox and same transform for every phase; exact nearest8 export"
+    }
+  ],
+  "limits": "Derived native technical exports from generated sources. Source art review is not runtime, originality or rights proof."
+}

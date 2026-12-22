@@ -1,0 +1,22 @@
+{
+ "id": "mega-signature-362-v37",
+ "dex": 362,
+ "form": "362/f/0001",
+ "kind": "procedural-effect-baked-frames",
+ "look": "v37 (Controller v6 CLOSE ENOUGH TO PORT, 14.11.2026)",
+ "plate": "drawn live by js/entities/mega-362-fx.js (same source, part plate); the pack holds part detail",
+ "sources": {
+  "tools/mega-362-source/effect.mjs": "2a0e9c6683473d15845c83ff6656fab1182d1fdbcba53bc4124db3eb7f960aaa",
+  "tools/mega-362-source/soft-light-pass.mjs": "be9bef0f6e378fcb1f2fc2cf4122abb3a3965be8cc6c67d71300887a1475dd51"
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-362-v37-frames.json",
+  "indexSha256": "1311c797685b531bba27161ff97e019b8b4fd6a61336b28eeb9757bc749da629",
+  "bin": "assets/mega-signatures/signature-362-v37-frames.bin",
+  "binSha256": "494ecdf665ecdc34a57139e776d705138c0bcf97f0130f0088b419fcc7fea8e7",
+  "binBytes": 1350814,
+  "count": 76,
+  "fps": 30,
+  "colours": 48
+ }
+}

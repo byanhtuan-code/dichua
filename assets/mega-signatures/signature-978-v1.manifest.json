@@ -1,0 +1,29 @@
+{
+ "id": "mega-signature-978-v1",
+ "dex": 978,
+ "form": "978/f/0003",
+ "kind": "baked-procedural-effect-clips",
+ "look": "own PokeTide procedural effect (tools/mega-978-art/pile-crash.js, bumper.js and water-blow.js on the pixelfx core, MIT; fish, anger marks, pile mark and rush streaks drawn at run time), designed from the move description",
+ "params": {
+  "scale": 1,
+  "fps": 60,
+  "clips": 5,
+  "blowR": 105.8,
+  "pixelfxRevision": "5294518ce7c72e48b6100a744596e0acf57f2826"
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-978-v1-frames.json",
+  "indexSha256": "0bc83b6119149d3a1aff938b9b11acf9596873abcca979484c3430bf08363012",
+  "bin": "assets/mega-signatures/signature-978-v1-frames.bin",
+  "binSha256": "37f7f1507bd51b1d924709f533ce5c28a5da32cca1a9a3689e6323a037bd6281",
+  "binBytes": 492984,
+  "count": 122
+ },
+ "sources": {
+  "mega-978-art/pack.html": "bcf130f509dee4b4bac54fd975de4ef68b9090ef1783fde048fe0f35731c4981",
+  "mega-978-art/pile-crash.js": "d86e3f101e67aa20a91a66bc6dcf691d6c180914354be74b923b419a2efca8ba",
+  "mega-978-art/bumper.js": "76df86c5c715ee1bd58ab6a37f97ac06ad555e7ea695fb6bba45692c72ee6a1c",
+  "mega-978-art/water-blow.js": "eb99ea52bdc4c37f7fb4e6bf34986f77bd705731603dd73bf988e4a06b596cab"
+ },
+ "note": "every pack pixel is drawn by own code (pile-crash.js, bumper.js and water-blow.js rendered with the pixelfx core offline); no captured or third-party pixels and no pixelfx code are shipped"
+}

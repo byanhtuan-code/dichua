@@ -1,0 +1,27 @@
+/* T041 unified seasons: English source keys (js/ui/seasons-ui.js, the Season tab of the Leaderboard and season mail). */
+G.I18n.register('en', {
+  'seasons.header': 'Season {0} · ends in {1}',
+  'seasons.leftDays': '{0} d {1} h',
+  'seasons.leftHours': '{0} h {1} m',
+  'seasons.thisSeason': 'This season',
+  'seasons.finalTitle': 'Season {0} final',
+  'seasons.lastFinal': 'Last season',
+  'seasons.settling': 'Season {0} has ended · final results soon',
+  'seasons.colClan': 'Clan',
+  'seasons.colPoints': 'Points',
+  'seasons.empty': 'No results this season yet.',
+  'seasons.none': 'No season is running right now.',
+  'seasons.noFinal': 'No season has finished yet.',
+  'seasons.noRewardsSolo': 'No season rewards on solo boards',
+  'seasons.rewardsNote': 'Top places get a reward by mail when the season ends',
+  'seasons.me': 'Your place this season: #{0}',
+  'seasons.meFinal': 'Your final place: #{0}',
+  'seasons.meNone': 'You have no result this season yet.',
+  'seasons.meNoneFinal': 'You had no result in that season.',
+  'seasons.rewardMailed': 'reward sent to Mail: {0}',
+  'seasons.rewardPending': 'reward on its way: {0}',
+  'seasons.boardSubWeek': 'This week',
+  'seasons.mail.clans': 'Season reward: your clan finished in the top places.',
+  'seasons.mail.coop': 'Season reward: your team finished in the top places.',
+  'seasons.mail.duel': 'Season reward: you finished in the top places of the Duel.'
+});

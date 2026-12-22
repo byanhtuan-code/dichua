@@ -1,0 +1,47 @@
+{
+ "id": "mega-signature-229-v42",
+ "dex": 229,
+ "form": "229/f/0001",
+ "kind": "baked-pixelfx-effect-frames",
+ "look": "composite v42 (stand), Controller v5 PASS_WITH_NOTES on all 8 rows, no MATCH claimed",
+ "params": {
+  "scale": 3.2,
+  "frames": 80,
+  "fps": 60,
+  "heroArt": [
+   200,
+   103
+  ],
+  "crop": [
+   467,
+   138,
+   842,
+   800
+  ]
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-229-v42-frames.json",
+  "indexSha256": "aa1c29a4770cf18f944f56c6e06a209a9c7fa98108a84a829ecf85476f28042c",
+  "bin": "assets/mega-signatures/signature-229-v42-frames.bin",
+  "binSha256": "3808e7ef57309a6fb2faf061926eb76747fba7ec776b61d717ffdd37bc7d6943",
+  "binBytes": 1029361,
+  "count": 80
+ },
+ "sources": {
+  "mf229-bake-v48.html": "cf170ab464bab7df9e68422e081981134aa20918a5e904b748b4cd3d9898f335",
+  "modules/implementation/mega9c-author5-native-r5-20261110/renderers.mjs.mjs": "1778466839b8faeb280b272a405ca08a2658ec80c42be8528b73c0505a38be2c",
+  "modules/implementation/mega9c-author5-native-r5-20261110/assets/229.mjs.mjs": "5a0629181ec4b0c3b2391613de5b546dfef8c459db795538b8a0d232dbed0ae1",
+  "modules/implementation/mega9c-author5-native-r5-20261110/assets/6.mjs.mjs": "37ea8bfebed5b6c1e04d84b5d22ce2b6c4727370090ca69c2dd7494adf548a6d",
+  "modules/implementation/mega9c-author5-native-r5-20261110/assets/248.mjs.mjs": "5f7d7a2e726c3e1fc4a123207af67595f9d3f9f02e7e7fa8b12b24a3ec98f28d",
+  "modules/implementation/mega9c-pixelfx-author5-r5-20261110/boost.mjs.mjs": "75280a21cdf9737b039d4e6e420c741ba9a81a029c76ac1ee797dc5cd033ac28",
+  "modules/implementation/mega25-native-effect-binding-proposal-20261109/vendor/actor.js.mjs": "88e588961cbf81a5d1275d7b894ec464bb0d7e4077fc17918a2fc4bf62a32fd0",
+  "modules/implementation/mega25-native-effect-binding-proposal-20261109/vendor/color.js.mjs": "8583382651a6a58ae843373b18495b7badb9674f93b00da1ebb61b1a435c997b",
+  "modules/implementation/mega25-native-effect-binding-proposal-20261109/vendor/font.js.mjs": "c094f1d3a9f94478a255f1cc81aa7ccd2c2ba7a97fc1227a29d268acc1f2ec7c",
+  "modules/implementation/mega25-native-effect-binding-proposal-20261109/vendor/fx.js.mjs": "ab631cc25312dd8911606c8590212eac04ffe703e0717ad45c4d2f398cca8c99",
+  "modules/implementation/mega25-native-effect-binding-proposal-20261109/vendor/math.js.mjs": "da45e1ed43f7d119dd80fbe97c7de2b35b4ea95dea8781671c296ee5942ac0bc",
+  "modules/implementation/mega25-native-effect-binding-proposal-20261109/vendor/painter.js.mjs": "3bbb65bacc5fcde989a27564054c8a180bd3a5497227f84005d086fd5e7aa934",
+  "v5-targets.json": "d2dd51510feaa4c0cc067954dfa56c2be54b13eae4c2a5f29842da01a7aa4201"
+ },
+ "duration": 1.3333333333333333,
+ "note": "targets file = per-frame reference-measurement points used only to place overlay layers; no reference pixels are shipped"
+}

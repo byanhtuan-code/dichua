@@ -1,0 +1,446 @@
+{
+  "frames": [
+    {
+      "filename": "signature-150 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 1",
+      "frame": {
+        "x": 34,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 2",
+      "frame": {
+        "x": 68,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 3",
+      "frame": {
+        "x": 102,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 4",
+      "frame": {
+        "x": 136,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 5",
+      "frame": {
+        "x": 0,
+        "y": 44,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 6",
+      "frame": {
+        "x": 34,
+        "y": 44,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 7",
+      "frame": {
+        "x": 68,
+        "y": 44,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 8",
+      "frame": {
+        "x": 102,
+        "y": 44,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 9",
+      "frame": {
+        "x": 136,
+        "y": 44,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 10",
+      "frame": {
+        "x": 0,
+        "y": 88,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 11",
+      "frame": {
+        "x": 34,
+        "y": 88,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 12",
+      "frame": {
+        "x": 68,
+        "y": 88,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 13",
+      "frame": {
+        "x": 102,
+        "y": 88,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-150 14",
+      "frame": {
+        "x": 136,
+        "y": 88,
+        "w": 34,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 44
+      },
+      "duration": 33
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "signature-150.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 170,
+      "h": 132
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "signature-150",
+        "from": 0,
+        "to": 14,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "mega-signatures-r3/signature-150-selected",
+      "name": "Mewtwo Y signature draft b",
+      "fps": 30,
+      "loop": false,
+      "frames": 15,
+      "frameSize": [
+        34,
+        44
+      ],
+      "pivot": [
+        0,
+        50
+      ],
+      "columns": 5,
+      "act": {
+        "windup": 0.18,
+        "recovery": 0,
+        "onBody": false,
+        "targets": [
+          84
+        ],
+        "hits": [
+          {
+            "t": 0.06,
+            "freeze": 0.035,
+            "shake": 0,
+            "amp": 0,
+            "push": 0
+          }
+        ],
+        "poses": [
+          {
+            "t": -0.18,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7,
+              "x": -3,
+              "lean": -3
+            }
+          },
+          {
+            "t": 0,
+            "how": "snap",
+            "pose": {
+              "crouch": 3,
+              "fx": 17,
+              "fy": -24,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7,
+              "x": 1,
+              "lean": 3
+            }
+          },
+          {
+            "t": 0.12,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7,
+              "x": 1,
+              "lean": 2
+            }
+          },
+          {
+            "t": 0.46,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7
+            }
+          }
+        ]
+      }
+    }
+  }
+}

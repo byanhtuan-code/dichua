@@ -1,0 +1,1515 @@
+{
+  "base": "e3cae8cf9e7cb7b5b46c221a5531d87a9eb89f6e",
+  "sources": {
+    "js/data/pokedex.js": "93fd6047a7e7b2224e4e626c2bddf6dd7d3bc17adb073f19ec57c91599d77202",
+    "js/data/sprites-meta.js": "58182a5e2703e13eb8036c331dbe5119c86d8f4de8bf4330bf8c94cad943451d"
+  },
+  "species": [
+    {
+      "dex": 1,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 2,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 3,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 4,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 5,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 6,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 7,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 8,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 9,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 10,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 11,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 12,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 13,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 14,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 15,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 16,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 17,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 18,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 19,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 20,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 21,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 22,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 23,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 24,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 25,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 26,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 27,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 28,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 29,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 30,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 31,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 32,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 33,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 34,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 35,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 36,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 37,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 38,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 39,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 40,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 41,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 42,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 43,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 44,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 45,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 46,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 47,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 48,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 49,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 50,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 51,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 52,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 53,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 54,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 55,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 56,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 57,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 58,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 59,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 60,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 61,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 62,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 63,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 64,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 65,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 66,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 67,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 68,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 69,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 70,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 71,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 72,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 73,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 74,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 75,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 76,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 77,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 78,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 79,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 80,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 81,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 82,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 83,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 84,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 85,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 86,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 87,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 88,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 89,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 90,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 91,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 92,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 93,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 94,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 95,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 96,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 97,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 98,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 99,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 100,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 101,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 102,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 103,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 104,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 105,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 106,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 107,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 108,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 109,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 110,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 111,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 112,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 113,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 114,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 115,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 116,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 117,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 118,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 119,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 120,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 121,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 122,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 123,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 124,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 125,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 126,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 127,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 128,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 129,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 130,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 131,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 132,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 133,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 134,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 135,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 136,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 137,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 138,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 139,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 140,
+      "gen": 1,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 141,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 142,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 143,
+      "gen": 1,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 144,
+      "gen": 1,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 145,
+      "gen": 1,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 146,
+      "gen": 1,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 147,
+      "gen": 1,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 148,
+      "gen": 1,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 149,
+      "gen": 1,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 150,
+      "gen": 1,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 151,
+      "gen": 1,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 152,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 153,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 154,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 155,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 156,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 157,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 158,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 159,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 160,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 161,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 162,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 163,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 164,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 165,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 166,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 167,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 168,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 169,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 170,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 171,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 172,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 173,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 174,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 175,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 176,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 177,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 178,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 179,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 180,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 181,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 182,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 183,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 184,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 185,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 186,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 187,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 188,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 189,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 190,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 191,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 192,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 193,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 194,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 195,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 196,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 197,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 198,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 199,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 200,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 201,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 202,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 203,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 204,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 205,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 206,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 207,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 208,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 209,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 210,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 211,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 212,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 213,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 214,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 215,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 216,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 217,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 218,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 219,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 220,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 221,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 222,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 223,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 224,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 225,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 226,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 227,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 228,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 229,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 230,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 231,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 232,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 233,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 234,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 235,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 236,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 237,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 238,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 239,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 240,
+      "gen": 2,
+      "rarity": 2,
+      "shiny": true
+    },
+    {
+      "dex": 241,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 242,
+      "gen": 2,
+      "rarity": 4,
+      "shiny": true
+    },
+    {
+      "dex": 243,
+      "gen": 2,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 244,
+      "gen": 2,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 245,
+      "gen": 2,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 246,
+      "gen": 2,
+      "rarity": 1,
+      "shiny": true
+    },
+    {
+      "dex": 247,
+      "gen": 2,
+      "rarity": 3,
+      "shiny": true
+    },
+    {
+      "dex": 248,
+      "gen": 2,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 249,
+      "gen": 2,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 250,
+      "gen": 2,
+      "rarity": 5,
+      "shiny": true
+    },
+    {
+      "dex": 251,
+      "gen": 2,
+      "rarity": 5,
+      "shiny": true
+    }
+  ]
+}

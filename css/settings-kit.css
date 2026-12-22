@@ -1,0 +1,7 @@
+/* Settings > Account "kept copies" restore rows (js/ui/settings-ui.js renderCloud, row class "row wrap panel set-backup"). The row used inline geometry (gap 8 px, 6 px bottom margin, centred, the label
+   taking the free width); that geometry moves here unchanged and the row gets the kit .panel paint (fill, 2 px border, 10 px radius). A compact padding replaces the kit 14 px so the row keeps its height
+   near the old one. Loaded after css/style.css. */
+.set-backup.panel { gap: 8px; margin-bottom: 6px; align-items: center; padding: 8px 10px; background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.2); border-radius: 10px; }
+.set-backup > .sub { flex: 1; }
+/* T134: the interface switch is at least 44 px on touch screens in both looks; .scr is zoomed by --ui-scale, so the size is divided back. */
+@media (pointer: coarse) { #set-body #set-ui-v2 { --t134-target: calc(44px / min(1, var(--ui-scale, 1))); min-height: var(--t134-target); min-width: max(58px, var(--t134-target)); } }

@@ -1,0 +1,33 @@
+{
+ "frame": [
+  72,
+  64
+ ],
+ "anchor": [
+  35.5,
+  35.5
+ ],
+ "spin": {
+  "frames": 5,
+  "ticks60": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "note": "symmetric Down-facing loop, mirror/rotate by the engine"
+ },
+ "dive": {
+  "frames": 3,
+  "ticks60": [
+   3,
+   3,
+   6
+  ],
+  "note": "diveR tilts clockwise (drills forward-down-right); diveL is the mirror"
+ },
+ "paletteColours": 13,
+ "allInGamePalette": true,
+ "offPalette": []
+}

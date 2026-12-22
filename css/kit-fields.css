@@ -1,0 +1,17 @@
+/* Kit form-field fixes that live outside css/style.css (that file is hash-pinned by the license gate and stays untouched).
+   A textarea does not inherit the page font, so textarea.field fell back to the system font; select.field already uses var(--font) in style.css. */
+textarea.field { font-family: var(--font); }
+
+/* Favorite picker (js/ui/goals-ui.js): visible Normal/Shiny word, kit focus ring, 44 px targets, long names wrap at 360 px. */
+.fav-slot, .fav-cell { min-width: 44px; min-height: 44px; box-sizing: border-box; overflow-wrap: anywhere; }
+.fav-slot:focus-visible, .fav-cell:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.fav-variant { display: block; font-size: 12px; opacity: .9; }
+.fav-slot { max-width: 100%; }
+
+#scr-login .tab {
+  border-radius: 9px;
+  border-color: rgba(244,248,255,.22);
+  background: rgba(0,0,0,.25);
+}
+#scr-login .tab:hover { border-color: var(--edge); }
+#scr-login .tab.on { border-color: var(--gold); background: rgba(255,210,63,.14); color: var(--gold); }

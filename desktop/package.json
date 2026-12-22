@@ -1,0 +1,92 @@
+{
+  "name": "poketide-desktop",
+  "productName": "PokéTide",
+  "version": "1.0.1",
+  "description": "PokéTide desktop app: the online game in its own window, Auto keeps running in the background.",
+  "author": "PokéTide",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "poketide": {
+    "updateUrl": "https://poketide.com/desktop/"
+  },
+  "scripts": {
+    "start": "electron .",
+    "icon": "node tools/make-ico.cjs",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.poketide.desktop",
+    "productName": "PokéTide",
+    "copyright": "PokéTide",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asar": true,
+    "electronLanguages": [
+      "en-US",
+      "ru"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "PokeTide",
+      "artifactName": "PokeTide-Setup-${version}.${ext}",
+      "signAndEditExecutable": true,
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "PokéTide",
+      "uninstallDisplayName": "PokéTide",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://poketide.com/desktop/"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    }
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "allowScripts": {
+    "electron@45.5.0": true,
+    "electron-winstaller": false
+  }
+}

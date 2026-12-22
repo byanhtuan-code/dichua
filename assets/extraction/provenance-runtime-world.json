@@ -1,0 +1,242 @@
+{
+ "schema": 1,
+ "purpose": "Extraction runtime world assets restored from the owner-run artifact extraction-ex-full-001-full-local-20261109 so the Extraction build needs no external folder. Byte-equal to the files the local Extraction run requested over the real stand.",
+ "source": "project art, extraction-ex-full-001 artifact (tilesManifestSha256 297bb404de4c4e7e8bbcc3d67bd0080a554ccb9039e2551ddb07862b8f7832d5, balloonManifestSha256 af620ef5c4579b1f7564d23745eaa482f7c109729b5996432b87ce743b55c113)",
+ "count": 39,
+ "files": [
+  {
+   "path": "balloon-battle/idle-00.png",
+   "sha256": "a94f5443760a845be5d283d6463ddba87848e3f138772b7a7c68e79ac03a365a",
+   "bytes": 984,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/idle-01.png",
+   "sha256": "cd437323420c61c06829ad87d1202f65c8ab16509c5589b5f4590d9a38fba9f0",
+   "bytes": 987,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/idle-02.png",
+   "sha256": "0a9cece9116252526b4e1bbd5a7bfdebb730a2171c7e648d9900c4cd3067cb8d",
+   "bytes": 989,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/idle-03.png",
+   "sha256": "8953b6c2fd827da9230db29fc3928fe6b7e96b324b896d6e1c63b9013b364a45",
+   "bytes": 984,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/idle-04.png",
+   "sha256": "2856024b41f027466f5276c2f065e5d82229efa387e1bd1256ba6829930700ff",
+   "bytes": 927,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/idle-05.png",
+   "sha256": "242c144b605b051e109af544b11b2bfc933e93ae97a9ac9b633f9b0e0ccad2b6",
+   "bytes": 983,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-00.png",
+   "sha256": "a94f5443760a845be5d283d6463ddba87848e3f138772b7a7c68e79ac03a365a",
+   "bytes": 984,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-01.png",
+   "sha256": "cd437323420c61c06829ad87d1202f65c8ab16509c5589b5f4590d9a38fba9f0",
+   "bytes": 987,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-02.png",
+   "sha256": "0a9cece9116252526b4e1bbd5a7bfdebb730a2171c7e648d9900c4cd3067cb8d",
+   "bytes": 989,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-03.png",
+   "sha256": "8953b6c2fd827da9230db29fc3928fe6b7e96b324b896d6e1c63b9013b364a45",
+   "bytes": 984,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-04.png",
+   "sha256": "78006b5a99b122dde268ef1a69afbfab43e092496cdb0e199af8d959688e5d08",
+   "bytes": 988,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-05.png",
+   "sha256": "e8c5dfa72025c2a4a7d2d4687e8c59a2a045e7041dae7a4c191ec84be02ca01a",
+   "bytes": 988,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-06.png",
+   "sha256": "24d5974ece05a5377cf1cfda87ab741ad31db55f581c53e49b7d1e779b894bb8",
+   "bytes": 989,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-07.png",
+   "sha256": "ca79a7c10938727e8caf254c11b9161e231f0c4526fa429980dc224b6e1caa53",
+   "bytes": 988,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-08.png",
+   "sha256": "ac4c9748f62e2043b089317356b8e63bb2fc4eb8dc191ce73bb9dd44da6e3c38",
+   "bytes": 989,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-09.png",
+   "sha256": "fe8dcd50e3d7262ae882be3127a9c4fa817c4e0ffe460480f8ab82f03b725e1e",
+   "bytes": 999,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-10.png",
+   "sha256": "f6a577629ad909f932c4ae24a472ef2b5e60307982d793e2a0e5ab522122c59e",
+   "bytes": 994,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-battle/leave-11.png",
+   "sha256": "096b3650c437aa549146eabeb9b70d73c5602007e0e291b41c455b5757be11ce",
+   "bytes": 995,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-r3/sprites/balloon-arrive.png",
+   "sha256": "44780f18613c6324f5332337e7367c5f8e5fdb6d0ff61441b83997051cc50701",
+   "bytes": 3918,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-r3/sprites/balloon-idle.png",
+   "sha256": "e5c61dd9c460608358731bd7cd9596a446c239878e3e2534228ed71b6067fbf7",
+   "bytes": 2256,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "balloon-r3/sprites/balloon-leave.png",
+   "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+   "bytes": 3756,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "native/balloon-clips.json",
+   "sha256": "b99814839c69338b41ad93e30fb18f47cb4cfe04b5498f10d16df1ce6feb60f7",
+   "bytes": 26982,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "native/manifest.json",
+   "sha256": "88f7d4d2c1e49ab37a4c67eee262a1e3299f0287608d592951fb1d5e9b41461d",
+   "bytes": 5871,
+   "evidence": "COMPLIANCE-EXTRACTION-G2-R3-20261109.md; Rule22 rows12 removes unused artist packet pointer and paired hash only"
+  },
+  {
+   "path": "tiles-r2/assets/amber/cracked-a.png",
+   "sha256": "5b65f8f3c4403cb97ed3daacb2ff4dd249c073c25df169cb3f93d295e23554fc",
+   "bytes": 236,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/amber/dirt-a.png",
+   "sha256": "19dff16e79113fdef761541c4dc523c01deda3ccf574ddc4605d97609c02ebe7",
+   "bytes": 257,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/amber/embedded-a.png",
+   "sha256": "24497501c6be1baacb5409c3fed9bac228d479e6415aa9e36eae0512500a73d8",
+   "bytes": 231,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/amber/embedded-b.png",
+   "sha256": "e93a971baf4ce9f0c02d759ac22fdd0325f2fded34601eeec6aa5bc73f3b218a",
+   "bytes": 239,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/decor/amber-rock.png",
+   "sha256": "c4a7c4c9bb6a547e3ec119ee00e1915b44a728e6a60bc2cd605efc85f85c078a",
+   "bytes": 228,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/decor/driftwood-reeds.png",
+   "sha256": "f0e234ace7ec6dd238d0880085220f3c5afb04f4dad4adcc1f1cccde7ab5899c",
+   "bytes": 237,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/decor/evac-ring.png",
+   "sha256": "950854f141908b818731a38510efdc84a7aef216c3ce303c3e574fb0c334dc55",
+   "bytes": 385,
+   "evidence": "hash recorded in COMPLIANCE-EXTRACTION-EVAC-RING-G3-85930135-20261108.md"
+  },
+  {
+   "path": "tiles-r2/assets/decor/resin-stump.png",
+   "sha256": "a7009435cb523c03a919df96b135563981be3056f9770a213900794a66ff28a7",
+   "bytes": 240,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/flood/center.png",
+   "sha256": "6a7dc06c17d0023cf6e47e82a9028c4d47680c26d5c5b2f80de9cf2245721bcf",
+   "bytes": 96,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/flood/n.png",
+   "sha256": "88e8e02310cfdd549853ac5effdf17efad7c89fe714e8e71bd7c5663a2653493",
+   "bytes": 184,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/flood/ne.png",
+   "sha256": "c1283d3d46d68e8dcf35377f459261ea2149075d05d7e2d4097ed55345c21521",
+   "bytes": 187,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/flood/nw.png",
+   "sha256": "79b97c83d36289a72b6f6b6f88fb76f70cae062de513db03f3a3e783204be92d",
+   "bytes": 180,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/flood/ripple.png",
+   "sha256": "b6aa901e09c7aec8c58f2ab02be0d28df3f43b2b577aba82cc9194ee8100c045",
+   "bytes": 125,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/flood/s.png",
+   "sha256": "2a375cbd144f30b8392bdc844794b9470054f110b2943ec8fa8a738a3dca1f52",
+   "bytes": 173,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/flood/se.png",
+   "sha256": "9c739533b18081e98030c349bbd1000b7b9c8161cfeff84d6bcd6221a6bf20a6",
+   "bytes": 187,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  },
+  {
+   "path": "tiles-r2/assets/flood/sw.png",
+   "sha256": "d8fbeefeb8fd74dba8a0b84a4b852e70928a08a1d7a07bd2eb3a1ca43443e2be",
+   "bytes": 180,
+   "evidence": "hash recorded in PORTABLE-MANIFEST.json"
+  }
+ ]
+}

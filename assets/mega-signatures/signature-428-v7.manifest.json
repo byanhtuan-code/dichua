@@ -1,0 +1,76 @@
+{
+ "id": "mega-signature-428-v7",
+ "dex": 428,
+ "form": "428/f/0001",
+ "kind": "baked-procedural-effect-frames",
+ "look": "procedural Mega Bounce recipe (tools/mega-428-reference/recipe.js), reference-recipe port; no MATCH claimed",
+ "params": {
+  "scale": 1,
+  "frames": 135,
+  "fps": 30,
+  "recipe": {
+   "hops": [
+    {
+     "t0": 0,
+     "gx": 2.6,
+     "gy": 107.2,
+     "R": 49.5,
+     "last": false,
+     "sx": 0,
+     "sy": 0
+    },
+    {
+     "t0": 0.94,
+     "gx": 118.1,
+     "gy": -11.2,
+     "R": 49.5,
+     "last": false,
+     "sx": 2.5575641740709614,
+     "sy": 107.18002925775946
+    },
+    {
+     "t0": 1.88,
+     "gx": 92,
+     "gy": -6,
+     "R": 49.5,
+     "last": false,
+     "sx": 118.09156417407095,
+     "sy": -11.159970742240546
+    },
+    {
+     "t0": 2.82,
+     "gx": 58,
+     "gy": -60,
+     "R": 66.8,
+     "last": true,
+     "sx": 92,
+     "sy": -6
+    }
+   ],
+   "fillK": 0,
+   "ringK": 0.75,
+   "single": true,
+   "one": true
+  },
+  "crop": [
+   582,
+   231,
+   819,
+   545
+  ]
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-428-v7-frames.json",
+  "indexSha256": "3da74c2386aceecf701ebd1f751a84ba8591c4dc4bd71e17110295d7da29aa86",
+  "bin": "assets/mega-signatures/signature-428-v7-frames.bin",
+  "binSha256": "4745a6c123ded5c75a47c5a79df3f1be408b4b11769a73ca10ab85c077f1d201",
+  "binBytes": 70031,
+  "count": 135
+ },
+ "sources": {
+  "mega-428-reference/pack.html": "48ac0bcd4b4afb2b3cef91c5867b08936e1a2838bbc059fe2f1d4e1eade7db4c",
+  "mega-428-reference/recipe.js": "9ff256771732af88b6356aa207a5e26f2ab58196a1d8b2525cea7984f6d2d126"
+ },
+ "duration": 4.5,
+ "note": "every pixel is drawn by tools/mega-428-reference/recipe.js (own code); no captured reference pixels are shipped"
+}

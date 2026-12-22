@@ -1,0 +1,12 @@
+/* PKG-B5: raise the game's own full-map screen above the extraction runtime layer (z-index 1000) while it is open. */
+#scr-map:not(.hidden) { z-index: 1100; }
+/* v26 B12: the map Close button is at least 44 px high on phones and coarse-pointer tablets (it is 32 px in the game). */
+@media (max-width: 1100px), (pointer: coarse) { #scr-map #map-close { min-height: 44px; min-width: 64px; margin: -6px 0; } /* v32: negative margin keeps the title row at its native height (the 44 px Close had shrunk the map by 12 px at 844) */ }
+/* v27: artist frame + compass plates around the native map canvas (pointer-events none, drawn above the canvas edge only). */
+#scr-map .map-stage { position: relative; }
+.xb5-decor { position: absolute; pointer-events: none; z-index: 2; image-rendering: pixelated; }
+.xb5-frame { position: absolute; inset: 0; box-sizing: border-box; border-style: solid; border-color: transparent; image-rendering: pixelated; }
+.xb5-plate { position: absolute; display: block; text-align: center; color: #fff; font-family: Pixelify Sans, system-ui, sans-serif; font-weight: 700; image-rendering: pixelated; background-repeat: no-repeat; }
+/* v32: the native map keeps its native size (no margin on the stage). The frame sits outside the canvas; on phones the two hint lines move down 12 px so the S plate does not cover them (there is room inside the dialog, which ends at y 384 of 390). Desktop: the two hint lines move down 28 / 20 px (the frame bottom and the S plate reach y 691 at 1366x768). */
+@media (max-width: 1000px) { #scr-map .map-hint, #scr-map .map-pick { position: relative; top: 12px; } }
+@media (min-width: 1001px) { #scr-map .map-hint { position: relative; top: 28px; } #scr-map .map-pick { position: relative; top: 20px; } }

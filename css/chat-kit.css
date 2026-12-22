@@ -1,0 +1,288 @@
+/* Chat v1 panel. A fixed overlay above the online windows (55) and Settings (60), below the boot screen. The phone
+   layout is a full-height sheet; the desktop layout is a centred window. Shell, buttons and text use the shared
+   blue-white tokens; status, unread and error colours stay semantic. No game element is restyled from here. */
+/* Shell and dim backdrop come from .scr.dim; this rule only places the layer above the online windows. */
+.pt-chat {
+  z-index: 78;
+  padding: 12px;
+}
+.pt-chat.hidden { display: none; }
+.pt-chat-box {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 94vw);   /* 1.45b: a bit wider, mostly taller (owner preprod feedback 18.11) */
+  max-height: min(900px, calc(100dvh / var(--ui-scale, 1) - 24px));
+  /* Never taller than the screen minus the shell padding: on short landscape screens (640x360, 568x320) a fixed 380 px
+     pushed the header and the compose row off the edges. .scr is zoomed by --ui-scale, so the height is divided back by it. */
+  min-height: min(620px, calc(100dvh / var(--ui-scale, 1) - 24px));
+  padding: 0;
+  overflow: hidden;
+}
+.pt-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  flex-wrap: nowrap;
+}
+.pt-chat-head h2 { margin: 0; font-size: 20px; line-height: 1.2; flex: 1; }
+.pt-chat-head-actions { display: flex; gap: 6px; align-items: center; }
+.pt-chat-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pt-chat-tabs::-webkit-scrollbar { display: none; }
+/* Tabs are .gen-tab; only the unread dot is chat-specific. */
+.pt-chat-tab .pt-chat-dot {
+  display: inline-block;
+  min-width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--red);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+.pt-chat-status {
+  min-height: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--gold);
+}
+.pt-chat-status:empty { display: none; }
+.pt-chat-status.err { color: var(--red); }
+.pt-chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overscroll-behavior: contain;
+}
+.pt-chat-empty { margin: auto; text-align: center; color: var(--muted); font-size: 14px; padding: 20px; }
+.pt-chat-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 100%;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.2);
+  border-left: 3px solid var(--edge-in);
+}
+.pt-chat-msg.mine { border-left-color: var(--gold); }
+.pt-chat-msg.pt-chat-msg-with-avatar { flex-direction: row; align-items: flex-start; gap: 8px; }
+.pt-chat-msg-content { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 3px; }
+.pt-chat-avatar { flex: 0 0 40px; width: 40px; height: 40px; display: grid; place-items: center; }
+.pt-chat.docked .pt-chat-avatar { flex-basis: 30px; width: 30px; height: 30px; }
+.pt-chat.docked .pt-chat-avatar > .on-av { transform: scale(.75); }
+.pt-chat-msg-head { display: flex; align-items: baseline; gap: 8px; }
+.pt-chat-nick {
+  font-weight: 700;
+  color: var(--gold);
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pt-chat-time { margin-left: auto; font-size: 11px; color: var(--muted); }
+.pt-chat-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.35;
+}
+/* Report and hide-player buttons are kit buttons (.btn.small.ghost); only their size inside the message head is set here. */
+.pt-chat-rep { padding: 0 8px; min-width: 28px; font-size: 13px; line-height: 1.5; box-shadow: none; }
+.pt-chat-moment {
+  border-left-color: var(--pt-wave);
+  background: linear-gradient(90deg, var(--box1), var(--box2) 70%);
+}
+.pt-chat-moment-text { font-size: 15px; line-height: 1.35; }
+.pt-chat-moment-foot { display: flex; align-items: center; gap: 8px; }
+/* GG is a kit button (.btn.small.ghost): only its size in the moment footer, the moment accent on its border and the
+   kit "selected" gold once this player gave it (same marking as .chip.on). */
+.btn.pt-chat-gg { padding: 2px 10px; font-size: 13px; box-shadow: none; border-color: var(--pt-wave); }
+.btn.pt-chat-gg.on { border-color: var(--gold); color: var(--gold); }
+.pt-chat-compose {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 2px solid var(--edge-in);
+}
+.pt-chat-input {
+  font-family: var(--font);   /* textarea does not inherit the page font; style.css (hash-pinned by the license gate) is left untouched */
+  width: auto;   /* .field is width 100%; in the flex row the input takes the rest instead */
+  flex: 1;
+  min-height: 38px;
+  max-height: 96px;
+  resize: none;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.pt-chat-count { font-size: 11px; color: var(--muted); min-width: 48px; text-align: right; }
+.pt-chat-note { padding: 8px 12px; font-size: 13px; color: var(--muted); border-top: 2px solid var(--edge-in); }
+.pt-chat-note.hidden, .pt-chat-compose.hidden { display: none; }
+.pt-chat-rules, .pt-chat-report {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(11, 24, 56, 0.82);
+}
+.pt-chat-rules.hidden, .pt-chat-report.hidden { display: none; }
+/* Rules and Report cards are the kit window (.box: gradient, frame, radius); only their width and padding are set here. */
+.pt-chat-card {
+  width: min(440px, 94%);
+  padding: 14px;
+}
+.pt-chat-card h3 { margin: 0 0 8px; font-size: 18px; }
+.pt-chat-card ul { margin: 0 0 10px; padding-left: 18px; }
+.pt-chat-card li { margin: 6px 0; font-size: 14px; line-height: 1.35; }
+.pt-chat-card .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pt-chat-report button { width: 100%; margin: 4px 0; }
+.pt-chat-settings { margin-top: 10px; }
+.pt-chat-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.pt-chat-settings-row > span { min-width: 110px; }
+/* The sound level selector is the kit .seg; only its margin inside the row is reset. */
+.pt-chat-settings-row .seg { margin: 0; }
+.pt-chat-settings small { color: var(--muted); }
+
+@media (max-width: 600px) {
+  .pt-chat { padding: 0; align-items: stretch; }
+  .pt-chat-box {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-chat-head { padding: 8px 10px; }
+  .pt-chat-head h2 { font-size: 18px; }
+  .pt-chat-list { padding: 6px 8px 10px; gap: 8px; }
+  .pt-chat-text, .pt-chat-moment-text { font-size: 14px; }
+  .pt-chat-compose { padding: 6px 8px; gap: 6px; }
+  .pt-chat-count { display: none; }
+}
+
+/* Online counter in the panel header: a green dot and the number text from the dictionary. */
+.pt-chat-online { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.pt-chat-online::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.pt-chat-online.hidden { display: none; }
+.pt-chat-hide-nick { font-size: 12px; }
+.pt-chat-hidden-row { align-items: center; justify-content: space-between; }
+
+/* Docked panel (opened during a run from the HUD dock): no backdrop, bottom-left on desktop, the right half on a phone in
+   landscape (the left half is the joystick zone), full width at the bottom in portrait. --pt-vv-* come from
+   visualViewport (js/ui/chat-ui.js fitToViewport) so the soft keyboard never covers the panel. */
+/* .scr scales by --ui-scale; the docked panel is placed in raw HUD pixels (placeDocked), so it opts out of the zoom. */
+.pt-chat.docked { zoom: 1; background: transparent; padding: 0; pointer-events: none; align-items: flex-end; justify-content: flex-start; }
+.pt-chat.docked .pt-chat-box {
+  pointer-events: auto;
+  width: min(340px, 92vw);
+  height: auto;
+  min-height: 0;
+  max-height: min(calc(var(--pt-vv-h, 100vh) - 24px), 320px);
+  margin: 0 0 calc(12px + var(--pt-vv-bottom, 0px)) 10px;
+  border-width: 2px;
+  box-shadow: none;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.pt-chat.docked .pt-chat-tabs { display: none; }
+.pt-chat.docked .pt-chat-head { padding: 4px 8px; }
+.pt-chat.docked .pt-chat-head h2 { font-size: 14px; flex: 0 1 auto; }
+.pt-chat.docked .pt-chat-online { margin-left: auto; margin-right: 6px; }
+.pt-chat.docked .pt-chat-list { min-height: 52px; padding: 4px 8px; gap: 4px; }
+.pt-chat.docked .pt-chat-empty { padding: 2px 4px; font-size: 12px; }   /* the short phone panel must show the whole empty-state line */
+.pt-chat.docked .pt-chat-text, .pt-chat.docked .pt-chat-moment-text { font-size: 12px; }
+.pt-chat.docked .pt-chat-input { font-size: 16px; }  /* 16 px keeps iOS from zooming the page on focus */
+@media (max-width: 760px) and (orientation: landscape), (max-height: 520px) {
+  .pt-chat.docked .pt-chat-box { margin-left: var(--pt-dock-left, calc(50vw + 44px)); width: var(--pt-dock-width, min(250px, calc(50vw - 56px))); max-height: min(var(--pt-dock-max-h, 190px), calc(var(--pt-vv-h, 100vh) - 24px)); margin-bottom: calc(var(--pt-dock-bottom, 24px) + var(--pt-vv-bottom, 0px)); }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .pt-chat.docked .pt-chat-box { margin-left: 8px; margin-right: 8px; width: calc(100vw - 16px); margin-bottom: calc(8px + var(--pt-vv-bottom, 0px)); }
+}
+/* Docked panel: only the close button stays in the header (rules and "hide chat" live in the menu panel and Settings);
+   the compose row is compact so the input keeps its width and the panel stays the size of the approved mockup. */
+.pt-chat.docked #pt-chat-rules-btn, .pt-chat.docked #pt-chat-hide-btn { display: none; }
+.pt-chat.docked .pt-chat-head .btn { padding: 2px 8px; font-size: 14px; min-height: 0; }
+.pt-chat.docked .pt-chat-compose { padding: 4px 6px; gap: 6px; align-items: center; }
+.pt-chat.docked .pt-chat-input { flex: 1 1 auto; min-width: 0; padding: 4px 6px; }
+.pt-chat.docked .pt-chat-count { display: none; }
+.pt-chat.docked #pt-chat-send { padding: 4px 10px; font-size: 13px; min-height: 0; }
+/* Narrowest phone landscape (568 wide, panel 150 px): a tighter compose row so the placeholder is not cut. */
+@media (max-width: 600px) and (orientation: landscape) {
+  .pt-chat.docked .pt-chat-compose { padding: 4px; gap: 4px; }
+  .pt-chat.docked .pt-chat-input { padding: 4px 4px; }
+  .pt-chat.docked .pt-chat-list { min-height: 40px; }   /* the panel starts below the run banner: keep the compose row whole */
+  .pt-chat.docked #pt-chat-send { padding: 4px 6px; font-size: 12px; }
+}
+
+/* Menu chat window in the reference style (owner verdict 17.11: the Pokemon screen). The window keeps the .box padding,
+   a 26 px title like every .box h2, a .dex-mode-like tab row, the message list as one kit .panel, messages as kit cards
+   (border, radius, fill of .research-tile) and no ruled bands between header, list and compose. The docked in-run panel
+   keeps its own compact look (all rules below are scoped to :not(.docked)). */
+.pt-chat:not(.docked) .pt-chat-box { padding: 22px 24px 18px; }
+.pt-chat:not(.docked) .pt-chat-head { padding: 0 0 6px; }
+.pt-chat:not(.docked) .pt-chat-head h2 { font-size: 26px; }
+.pt-chat:not(.docked) .pt-chat-tabs { padding: 4px 0 8px; margin: 0; gap: 6px; }
+.pt-chat:not(.docked) .pt-chat-status { padding: 4px 0; }
+.pt-chat:not(.docked) .pt-chat-list { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.2); border-radius: 10px; padding: 10px; }
+.pt-chat:not(.docked) .pt-chat-msg { border: 2px solid rgba(244,248,255,.18); border-radius: 9px; background: rgba(0,0,0,.25); padding: 6px 10px; }
+.pt-chat:not(.docked) .pt-chat-msg.mine { border-color: var(--gold); }
+.pt-chat:not(.docked) .pt-chat-moment { border-color: var(--pt-wave); }
+.pt-chat:not(.docked) .pt-chat-compose { border-top: 0; padding: 10px 0 0; align-items: center; }
+.pt-chat:not(.docked) .pt-chat-note { border-top: 0; padding: 8px 0 0; }
+@media (max-width: 600px) {
+  .pt-chat:not(.docked) .pt-chat-box { padding: 10px 12px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .pt-chat:not(.docked) .pt-chat-head h2 { font-size: 20px; }
+}
+@media (max-height: 520px) {
+  .pt-chat:not(.docked) .pt-chat-box { padding: 10px 14px; }
+  .pt-chat:not(.docked) .pt-chat-head h2 { font-size: 20px; }
+  .pt-chat:not(.docked) .pt-chat-tabs { padding: 2px 0 4px; }
+}
+/* Header and tab row never shrink: on a short screen (844x390) a full list squashed the tab pills into the list edge. */
+.pt-chat:not(.docked) .pt-chat-head, .pt-chat:not(.docked) .pt-chat-tabs { flex: none; }
+/* Report / Hide player icon buttons: the 14 px pixel icon centred in the small ghost button. */
+.pt-chat-rep.pt-chat-ico { display: inline-flex; align-items: center; justify-content: center; padding: 2px 6px; }
+.pt-chat-rep.pt-chat-ico img { display: block; }   /* size from G.Icons.html (whole-pixel snap), never stretched */
+/* 1.45b: top-left menu chat widget (js/ui/chat-ui.js updateWidget). */
+.pt-chat-widget { position: absolute; top: 14px; left: 16px; z-index: 24; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 30px; background: rgba(10,20,50,.85); border: 2px solid var(--edge); box-shadow: 0 0 0 2px var(--edge-out); color: inherit; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
+.pt-chat-widget[hidden] { display: none; }
+.pt-chat-widget-ico { display: flex; position: relative; }
+.pt-chat-widget.unread .pt-chat-widget-ico::after { content: ''; position: absolute; top: -2px; right: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold, #ffd34d); }
+.pt-chat-widget-online { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.pt-chat-widget-online::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.pt-chat-widget-online[hidden] { display: none; }
+.pt-chat-widget-label { font-size: 16px; line-height: 1.2; white-space: nowrap; }
+@media (max-width: 650px) and (orientation: portrait) {
+  #scr-menu:has(> .pt-chat-widget:not([hidden])) {
+    --chat-widget-top: max(14px, calc(var(--topbar-bottom, 74px) / var(--ui-scale, 1) + 6px));
+  }
+  #scr-menu > .pt-chat-widget { top: var(--chat-widget-top, 14px); }
+  #scr-menu:has(> .pt-chat-widget:not([hidden])) .menu-left {
+    padding-top: max(70px, calc(var(--chat-widget-top) + 52px));
+  }
+}

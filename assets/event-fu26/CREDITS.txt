@@ -1,0 +1,3 @@
+Fusion (fu26) original event art: OpenAI image_gen (AI-generated).
+Art direction: Mnimiy. Asset preparation and export: Codex.
+HW26 supplied game assets used as style/dimension references only; no reference pixels or existing character sprites copied into new assets.

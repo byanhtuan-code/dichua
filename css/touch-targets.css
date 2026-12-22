@@ -1,0 +1,10 @@
+/* Phone audit 16.11: tap targets of at least 40 px on touch screens. Measured from css/style.css at line-height 1.35:
+   .btn.small ~37 px (~32 px at max-width 600), .chip ~30 px, .gen-tab and .seg buttons below 40 px. Only the height floor
+   changes, only for coarse pointers; mouse layouts are untouched. The top bar keeps its own fixed row height (--tb-h),
+   so its buttons are left out. Menu tiles (.menu-item, 33-34 px on short screens) are not changed here: the menu fit pass
+   sizes them for the screen height. */
+@media (pointer: coarse) {
+  .btn.small, .chip, .seg button { min-height: 40px; }
+  .topbar .btn.small { min-height: auto; }
+  .gen-tab { min-height: 40px; justify-content: center; }
+}

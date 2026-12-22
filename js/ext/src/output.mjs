@@ -1,0 +1,7 @@
+export async function loadSheet(name,row,{fetch,document,createImageBitmap}={}){
+ async function image(url,pin){const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('SHEET_HTTP:'+name);const bytes=await response.arrayBuffer();const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join('');if(digest!==pin)throw Error('SHEET_PIN:'+name);const bitmap=await createImageBitmap(new Blob([bytes]));try{const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);const data=ctx.getImageData(0,0,c.width,c.height);return {width:c.width,height:c.height,color:new Uint32Array(data.data.buffer.slice(0))};}finally{bitmap.close();}}
+ const color=await image(row.src,row.sourceSHA256),light=row.light?await image(row.light,row.lightSHA256):null;if(color.width!==row.imageWidth||color.height!==row.imageHeight||light&&(light.width!==color.width||light.height!==color.height))throw Error('SHEET_DIMENSIONS');let released=false;
+ return {...color,light:light?.color,sha256:row.sourceSHA256,lightSHA256:row.lightSHA256,release(){if(released)return;released=true;this.color=null;this.light=null;}};
+}
+/* S1b ships no pixel effects (D5): the canvas output is inert; loadSheet above stays. */
+export function createCanvasOutput(){return {draw(){},clear(){}};}

@@ -1,0 +1,15 @@
+/* C10 top-3 leaderboard badge. Native chip and ring until the artist's painted top3 frames ship; palette DRAFT. */
+.top3-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 4px; margin-left: 4px; border-radius: 9px;
+  font: 700 11px/1 ui-monospace, "Pixelify", monospace; color: #141028;
+  background: var(--top3, #ffd640); box-shadow: inset 0 0 0 1px rgba(20, 16, 40, .55);
+  vertical-align: middle;
+}
+.top3-chip.top3-1 { --top3: #ffd640; }
+.top3-chip.top3-2 { --top3: #c9d4e3; }
+.top3-chip.top3-3 { --top3: #d08a4e; }
+.top3-chip.in-lobby { margin-left: 6px; }
+.pill .top3-chip { margin-left: 2px; }
+.on-prof-head .top3-chip,
+.on-podium-name + .top3-chip { margin-left: 6px; }

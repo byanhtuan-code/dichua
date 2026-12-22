@@ -1,0 +1,12 @@
+/* Patch notes window (js/ui/changelog-ui.js): kit box with one scrolling body; the section chips reuse .news-tag new / chg / fix. */
+/* The box fits the screen's content box (max-height: 100% of .scr, inside its padding and safe-area borders): at 844x390 the old
+   92vh cap was taller than that box, so the bottom was cut. The header row with Close never shrinks; only the body scrolls. */
+.cl-box { width: min(560px, 100%); max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.cl-box > .row { flex: none; }
+.cl-body { overflow: auto; min-height: 0; }
+.cl-entry h3 { margin: 4px 0 8px; }
+.cl-sec { margin: 0 0 10px; }
+.cl-sec .news-ul { margin: 6px 0 0; }
+/* Tall screens: the top bar (style.css .topbar, z-index 25 over windows at 20) covered the title row at 390x844; reserve the
+   same 66 px as the other screens under the top bar (style.css #scr-goals ... padding-top: 66px). */
+@media (min-height: 521px) { #scr-changelog { padding-top: 66px; } }

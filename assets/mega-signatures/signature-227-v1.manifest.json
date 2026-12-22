@@ -1,0 +1,38 @@
+{
+ "id": "mega-signature-227-v1",
+ "dex": 227,
+ "form": "227/f/0001",
+ "kind": "baked-effect-frames",
+ "look": "v1 = stand v10 look (blade ring + splash bursts) on the Blade Whirlwind reference; owner/controller verdict pending, no MATCH claimed",
+ "params": {
+  "scale": 3.2,
+  "frames": 94,
+  "fps": 60,
+  "duration": 1.56,
+  "heroAnchor": [
+   640,
+   480
+  ],
+  "crop": [
+   239,
+   0,
+   1101,
+   880
+  ],
+  "encoding": "indexed PNG, one shared 64-entry RGBA palette (median cut), adaptive row filter"
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-227-v1-frames.json",
+  "indexSha256": "d68802b5a4b348a1b8b5cdd046556be6bb27110a508945476b3d560b612cc03f",
+  "bin": "assets/mega-signatures/signature-227-v1-frames.bin",
+  "binSha256": "6e5099a8820f4c5b9f275c234236f9d62e127fe7b0d247766548610dac2b33d8",
+  "binBytes": 988384,
+  "count": 94
+ },
+ "sources": {
+  "stand/mf227-bake-v33.html": "5f9b130edbb5e7b38ddc80cac36d1699983dbc34a41eb78042f9c75cd60fc2d2",
+  "stand/effect-v10.mjs": "b638e0403a15ee722b178850ef0746dbebec65f1f677dc538ef24d76904e99c0",
+  "v1-targets-aligned2.json": "cd41f4f67a2ed54ec2079d0b44e296deac1e5c39c4286baf361111902997d0bf"
+ },
+ "note": "targets file = hand-measured splash offsets used only to place the burst layers; no reference pixels are shipped. Own code only (no third-party painter)."
+}

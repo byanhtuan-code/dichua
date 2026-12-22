@@ -1,0 +1,67 @@
+{
+  "cyrillic": {
+    "release": "2026.09.01",
+    "archive": "https://github.com/TakWolf/fusion-pixel-font/releases/download/2026.09.01/fusion-pixel-font-12px-proportional-otf-v2026.09.01.zip",
+    "archiveSha256": "dc2fbfeaca89c1a87195354df92c9914e2b731583cf3ace157b4edb71b561f33",
+    "sourceFile": "fusion-pixel-12px-proportional-latin.otf",
+    "sourceSha256": "34ca66a822011b2c9f299116f4c636dcdd64eb495aceda8e965cda7a7e719097",
+    "license": "SIL OFL 1.1; OFL-Fusion-Pixel.txt; Fusion-Pixel-LICENSES/",
+    "toolchain": "fonttools 4.60.1; brotli 1.2.0; Python 3.11",
+    "unicodeRange": "U+0400-0401, U+0403-0408, U+040C-0451, U+0453-0458, U+045B-045F, U+0490-0491, U+04B0-04B1, U+2116",
+    "leftToPixelify": [
+      "U+0402",
+      "U+0409",
+      "U+040A",
+      "U+040B",
+      "U+0452",
+      "U+0459",
+      "U+045A"
+    ],
+    "fonts": {
+      "regular": {
+        "file": "FusionPixel-cyrillic.woff2",
+        "sha256": "4f9199f2fcc5437bb39ef3aa2b5267f1fd6a8400ed0f3ae879c2183ad404517a",
+        "bytes": 8176,
+        "glyphCodepoints": 94,
+        "localModification": "subset only; family renamed PokeTide Cyrillic"
+      },
+      "bold": {
+        "file": "FusionPixel-cyrillic-bold.woff2",
+        "sha256": "86294c4f4264a8bf892caca1044f51adbc2eda7bb8ac828303b8483ff6beea80",
+        "bytes": 2612,
+        "glyphCodepoints": 94,
+        "localModification": "pixel bold derived from the regular subset (each pixel doubled to the right, +1 pixel advance); family renamed PokeTide Cyrillic",
+        "use": "not referenced by css/style.css unless the owner chooses the bold option"
+      }
+    }
+  },
+  "latinC": {
+    "tool": "tools/font-c-glyph.py (fontTools only, deterministic: recalcTimestamp=False)",
+    "what": "capital C and lowercase c redrawn so the opening reads at 10-16 px; advance widths unchanged; composites (Ccedilla, Cacute, ccaron ...) follow",
+    "license": "SIL OFL 1.1, assets/fonts/OFL.txt, 'Copyright 2021 The Pixelify Sans Project Authors'; no Reserved Font Name declared, so modification is permitted (OFL 1.1 Permission and Conditions); notice and licence kept, family stays 'Pixelify PS'",
+    "guard": "tests/font-c-opening.stand.mjs",
+    "fonts": {
+      "PixelifyPS-400.ttf": {
+        "inputSha256": "98dbce219e2e437271249fc46d755dd9d4033e82b60ba28ea6e77da8525c339b",
+        "outputSha256": "40343d8705607b35667bd10af92ac1f1cbc5047717669bf00a3cd20f535d905c"
+      },
+      "PixelifyPS-700.ttf": {
+        "inputSha256": "c2a5e3f774625b9fc853c72b826aeff4a1e1cd46d4dc1e8194b00cd1c1321a61",
+        "outputSha256": "683f3cbf8012c0e07f10f48327fe75af632b53367c72c95423ba6f6023b5ddb4"
+      }
+    }
+  },
+  "nunito": {
+    "release": "Version 3.602 (name table)",
+    "source": "https://github.com/googlefonts/nunito (variable font Nunito[wght].ttf)",
+    "license": "SIL OFL 1.1; OFL-Nunito.txt; 'Copyright 2014 The Nunito Project Authors'",
+    "fonts": {
+      "Nunito.ttf": {
+        "sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+        "bytes": 276932,
+        "localModification": "none (not subset)",
+        "loadedBy": "css/menu-hub.css as Hub Nunito when G.UI_RESTYLE_ENABLED is true; css/ui-v2.css as Plate Rounded when G.UI_V2_ENABLED is true"
+      }
+    }
+  }
+}

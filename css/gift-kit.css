@@ -1,0 +1,14 @@
+/* Gift kit layer, loaded after css/gift.css (frozen by the composition gates). The plaque is a kit button and the window card a kit .box; gift.css's id/own
+   rules would otherwise keep the gold frame, so the kit declarations are restated here. Values equal css/style.css .btn / .btn.gold / .box
+   (tests/gift-identity.node.mjs fails if they drift). Layout and sizes stay in gift.css. */
+#gift-plaque.btn {
+  border: 3px solid #fff7d6; border-radius: 9px;
+  background: linear-gradient(180deg, #ffe37a, #f0a31e); color: #3a2300;
+  box-shadow: 0 0 0 2px var(--edge-out), 0 4px 0 var(--edge-out); text-shadow: 1px 1px 0 rgba(255,255,255,.4);
+}
+#gift-plaque.btn:active { box-shadow: 0 0 0 2px var(--edge-out), 0 2px 0 var(--edge-out); }
+#gift-modal .gift-card.box {
+  border: 3px solid var(--edge); border-radius: 12px;
+  background: linear-gradient(180deg, var(--box1), var(--box2));
+  box-shadow: 0 0 0 3px var(--edge-out), inset 0 0 0 2px var(--edge-in), 0 18px 50px rgba(0,0,0,.55);
+}

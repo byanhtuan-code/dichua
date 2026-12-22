@@ -1,0 +1,175 @@
+{
+ "id": "mega-signature-142-v1",
+ "dex": 142,
+ "form": "142/f/0001",
+ "kind": "baked-procedural-effect-frames",
+ "look": "procedural rock-blast recipe (tools/mega-142-reference/recipe.js), reference-recipe port; no MATCH claimed",
+ "params": {
+  "scale": 1,
+  "frames": 66,
+  "fps": 30,
+  "recipe": {
+   "fps": 30,
+   "frames": 66,
+   "seed": 142,
+   "speed": 420,
+   "count": 6,
+   "hops": 3,
+   "paths": [
+    [
+     [
+      0,
+      4.3,
+      -14
+     ],
+     [
+      0.2167,
+      30.9,
+      85.3
+     ],
+     [
+      0.3333,
+      -24.3,
+      85.6
+     ],
+     [
+      0.4,
+      7.9,
+      99.2
+     ]
+    ],
+    [
+     [
+      0.08,
+      4.3,
+      -14
+     ],
+     [
+      0.2967,
+      27.7,
+      86.3
+     ],
+     [
+      0.3967,
+      -14.8,
+      106.6
+     ],
+     [
+      0.43,
+      -24.7,
+      83.6
+     ]
+    ],
+    [
+     [
+      0.16,
+      4.3,
+      -14
+     ],
+     [
+      0.41,
+      7.9,
+      99.2
+     ],
+     [
+      0.41,
+      2.2,
+      103.6
+     ],
+     [
+      0.46,
+      -24.1,
+      85.2
+     ]
+    ],
+    [
+     [
+      0.24,
+      4.3,
+      -14
+     ],
+     [
+      0.5067,
+      -6.1,
+      103
+     ],
+     [
+      0.5233,
+      -21.7,
+      93.2
+     ],
+     [
+      0.6567,
+      -73.5,
+      64.9
+     ]
+    ],
+    [
+     [
+      0.32,
+      -3.4,
+      -14
+     ],
+     [
+      0.5533,
+      -20.4,
+      97.2
+     ],
+     [
+      0.6867,
+      -73.1,
+      64.3
+     ],
+     [
+      0.9367,
+      -168,
+      22.4
+     ]
+    ],
+    [
+     [
+      0.4,
+      -3.5,
+      -14
+     ],
+     [
+      0.7167,
+      -72.8,
+      63.6
+     ],
+     [
+      0.9667,
+      -167.2,
+      22.3
+     ],
+     [
+      1.5,
+      -32.3,
+      -125
+     ]
+    ]
+   ]
+  },
+  "crop": [
+   431,
+   251,
+   706,
+   535
+  ]
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-142-v1-frames.json",
+  "indexSha256": "aee89bf77237a9a0335a4cbc9e0af33eccbdfd4394916b0bd7bc1eccc74494d2",
+  "bin": "assets/mega-signatures/signature-142-v1-frames.bin",
+  "binSha256": "f3a140e1f09e7bb9ca30f2eac4b104316a097f43f91c867893179fa404cd3554",
+  "binBytes": 252840,
+  "count": 66
+ },
+ "sources": {
+  "mega-142-reference/bake.html": "80348995d414afee5a0d9e1bc2b35bd69ee00803b9e655271008b6d4c7c1071b",
+  "mega-142-reference/recipe.js": "0b2a17fa42ff16b6e58cd98d6872574c842fad42165cec7897cbdf9f0f55b826",
+  "mega-142-reference/paths.json": "10d61604bb05d45ada1e4f7470f2682d94ff6f16f898b00672f281b482fb6bf3"
+ },
+ "duration": 2.2,
+ "note": "every pixel is drawn by tools/mega-142-reference/recipe.js (own code); no captured reference pixels are shipped"
+}

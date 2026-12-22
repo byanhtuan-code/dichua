@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "project_root": "poketide-moves12-20261021",
+  "game_reference_head": "1a61f98a8d54ab6773ca39232cbd73a52646f137",
+  "scale": 8,
+  "expected_icons": 12,
+  "expected_fx_sheets": 14,
+  "expected_fx_frames": 33,
+  "alpha": [
+    0,
+    255
+  ],
+  "fx_palette": [
+    "#1a1a1a",
+    "#555555",
+    "#8c8c8c",
+    "#c4c4c4",
+    "#ffffff"
+  ],
+  "icon_size": [
+    32,
+    32
+  ],
+  "icon_export_size": [
+    256,
+    256
+  ],
+  "icon_reserved_badge_area": {
+    "x": 24,
+    "y": 24,
+    "width": 8,
+    "height": 8
+  },
+  "icons": [
+    {
+      "id": "venoshock",
+      "type": "poison",
+      "subject": "poison splash and bubbles"
+    },
+    {
+      "id": "metal-burst",
+      "type": "steel",
+      "subject": "burst of metal shards"
+    },
+    {
+      "id": "avalanche",
+      "type": "ice",
+      "subject": "cracking ice block"
+    },
+    {
+      "id": "phantom-force",
+      "type": "ghost",
+      "subject": "shadow rift"
+    },
+    {
+      "id": "tailwind",
+      "type": "flying",
+      "subject": "streaming gust of wind"
+    },
+    {
+      "id": "electroweb",
+      "type": "electric",
+      "subject": "electric web and spark"
+    },
+    {
+      "id": "knock-off",
+      "type": "dark",
+      "subject": "dark claw impact"
+    },
+    {
+      "id": "attack-order",
+      "type": "bug",
+      "subject": "original small winged insect"
+    },
+    {
+      "id": "rollout",
+      "type": "rock",
+      "subject": "rolling boulder"
+    },
+    {
+      "id": "circle-throw",
+      "type": "fighting",
+      "subject": "throwing vortex and landing dust; no character"
+    },
+    {
+      "id": "charm",
+      "type": "fairy",
+      "subject": "small heart charm"
+    },
+    {
+      "id": "scale-shot",
+      "type": "dragon",
+      "subject": "flying scale shard"
+    }
+  ],
+  "fx": [
+    {
+      "file": "fx-venoshock-burst.png",
+      "frame": [
+        15,
+        15
+      ],
+      "frames": 3,
+      "directed": false
+    },
+    {
+      "file": "fx-metal-burst-shards.png",
+      "frame": [
+        13,
+        9
+      ],
+      "frames": 2,
+      "directed": true
+    },
+    {
+      "file": "fx-avalanche-block.png",
+      "frame": [
+        16,
+        16
+      ],
+      "frames": 3,
+      "directed": false
+    },
+    {
+      "file": "fx-phantom-force-rift.png",
+      "frame": [
+        15,
+        15
+      ],
+      "frames": 3,
+      "directed": false
+    },
+    {
+      "file": "fx-tailwind-gust.png",
+      "frame": [
+        16,
+        9
+      ],
+      "frames": 2,
+      "directed": true
+    },
+    {
+      "file": "fx-electroweb-node.png",
+      "frame": [
+        11,
+        11
+      ],
+      "frames": 2,
+      "directed": false
+    },
+    {
+      "file": "fx-electroweb-thread.png",
+      "frame": [
+        16,
+        5
+      ],
+      "frames": 2,
+      "directed": true
+    },
+    {
+      "file": "fx-knock-off-claw.png",
+      "frame": [
+        13,
+        13
+      ],
+      "frames": 2,
+      "directed": true
+    },
+    {
+      "file": "fx-attack-order-bug.png",
+      "frame": [
+        9,
+        9
+      ],
+      "frames": 2,
+      "directed": true
+    },
+    {
+      "file": "fx-rollout-boulder.png",
+      "frame": [
+        14,
+        14
+      ],
+      "frames": 4,
+      "directed": false
+    },
+    {
+      "file": "fx-circle-throw-trail.png",
+      "frame": [
+        15,
+        7
+      ],
+      "frames": 2,
+      "directed": true
+    },
+    {
+      "file": "fx-circle-throw-dust.png",
+      "frame": [
+        15,
+        11
+      ],
+      "frames": 3,
+      "directed": false
+    },
+    {
+      "file": "fx-charm-heart.png",
+      "frame": [
+        7,
+        7
+      ],
+      "frames": 2,
+      "directed": false
+    },
+    {
+      "file": "fx-scale-shot-scale.png",
+      "frame": [
+        9,
+        7
+      ],
+      "frames": 1,
+      "directed": true
+    }
+  ],
+  "type_palettes": {
+    "poison": [
+      "#2e0a3c",
+      "#5e1f7e",
+      "#a043d0",
+      "#d995f2",
+      "#f7e2ff"
+    ],
+    "steel": [
+      "#232d38",
+      "#56667a",
+      "#8c9caf",
+      "#cad6e2",
+      "#ffffff"
+    ],
+    "ice": [
+      "#134a60",
+      "#2f8aa8",
+      "#62d2ea",
+      "#bff3ff",
+      "#ffffff"
+    ],
+    "ghost": [
+      "#160e2c",
+      "#33256a",
+      "#5c48aa",
+      "#9e8aea",
+      "#e8deff"
+    ],
+    "flying": [
+      "#283c66",
+      "#5672b0",
+      "#93b2ff",
+      "#d2e2ff",
+      "#ffffff"
+    ],
+    "electric": [
+      "#6b4300",
+      "#c48a00",
+      "#ffd21a",
+      "#fff36a",
+      "#ffffff"
+    ],
+    "dark": [
+      "#0e0a0c",
+      "#2a2026",
+      "#463840",
+      "#7c6a74",
+      "#d4c4cc"
+    ],
+    "bug": [
+      "#2e3a06",
+      "#5b7414",
+      "#90b82a",
+      "#cbe86c",
+      "#f4ffd2"
+    ],
+    "rock": [
+      "#2e2418",
+      "#5a4a34",
+      "#8e7a5a",
+      "#c6b08a",
+      "#f0e4c6"
+    ],
+    "fighting": [
+      "#561208",
+      "#9a2a16",
+      "#e04a2e",
+      "#ff9c6c",
+      "#ffe2cc"
+    ],
+    "fairy": [
+      "#6a2050",
+      "#b04a8a",
+      "#ff8acb",
+      "#ffc4e6",
+      "#ffffff"
+    ],
+    "dragon": [
+      "#160a50",
+      "#2e1ea0",
+      "#5a3cff",
+      "#a490ff",
+      "#e8e2ff"
+    ]
+  },
+  "icon_common_outline": "#1a1a1a",
+  "notes": "Each sheet horizontal, no gaps, directed shapes face right. FX are grayscale keys for runtime recoloring. Icon palette is its type palette plus common outline, at most 12 colors. Reserve badge area; no badge drawn into art. Native size is frame size; source export is exactly 8x in both axes. No game integration or release in these tasks."
+}

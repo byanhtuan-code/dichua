@@ -1,0 +1,11 @@
+/* Main menu tile captions (menu owner U1). Stand 1.44 e605cc46 at 1280x720: four captions were cut with an ellipsis
+   (Mega start, power-up, moves/evolutions, missions). js/ui/menu.js fitLabels() fits the tile titles; the captions kept the
+   style.css nowrap + ellipsis. On tall screens a caption now wraps onto a second line instead of being cut (whole words,
+   long words may break); the Limited Mega countdown keeps its own one-line rule. Short landscape screens (844x390) keep
+   one line: their captions fit and the height is needed. Review B 9835dddf: the Mega mode entry keeps its caption in
+   .mg-copy (display: contents), so it is matched as well. When the wrapped Other group no longer fits, menu.js fitDiscord()
+   moves Discord to the top bar button and scrolls the right column (existing 1.2 / 1.3.4 behaviour). */
+@media (min-height: 521px) {
+  #scr-menu .menu-group .menu-item > small:not(.mi-limited),
+  #scr-menu .menu-group .menu-item > .mg-copy > small.mg-sub { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; overflow-wrap: anywhere; }
+}

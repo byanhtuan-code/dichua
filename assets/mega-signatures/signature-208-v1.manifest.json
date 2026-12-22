@@ -1,0 +1,50 @@
+{
+ "id": "mega-signature-208-v1",
+ "dex": 208,
+ "form": "208/f/0001",
+ "kind": "baked-procedural-effect-frames",
+ "look": "procedural crystal-rain recipe (tools/mega-208-reference/recipe.js), reference-recipe port; no MATCH claimed",
+ "params": {
+  "scale": 1,
+  "frames": 264,
+  "fps": 60,
+  "recipe": {
+   "fps": 60,
+   "frames": 264,
+   "seed": 208,
+   "N": 9,
+   "HR": 18.4,
+   "rO": 42.16,
+   "bodyH": 24,
+   "a0": 1.4224,
+   "dir": -1,
+   "t2": 1.51,
+   "a0b": 3.5,
+   "dirb": 1,
+   "stuck": 3,
+   "orbitShown": false,
+   "hold": null,
+   "middle": false
+  },
+  "crop": [
+   440,
+   219,
+   860,
+   578
+  ]
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-208-v1-frames.json",
+  "indexSha256": "10c9a7d513f875610e1604eb23dd22a65ea060a6a33f1eb2a8ef4de30a27c11a",
+  "bin": "assets/mega-signatures/signature-208-v1-frames.bin",
+  "binSha256": "6e2cf84769838551cec6fb5bdcafb2aec7f39ebf35e14952943ad864dd1f2d06",
+  "binBytes": 1561861,
+  "count": 264
+ },
+ "sources": {
+  "mega-208-reference/bake.html": "94276bf4c5100574778c340710704757c9e0681553288e23853befcbbb3d766e",
+  "mega-208-reference/recipe.js": "1f949342e0064a4b4f8f93fe9f2f3c396a53c43627c0960b8808e6e8db1e011b"
+ },
+ "duration": 4.4,
+ "note": "every pixel is drawn by tools/mega-208-reference/recipe.js (own code); no captured reference pixels are shipped; lossless IDAT re-deflate, all 264 decoded RGBA frames verified identical"
+}

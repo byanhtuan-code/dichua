@@ -1,0 +1,572 @@
+{
+ "schema": 1,
+ "generator": "tools/moves12-fx-shapes.mjs",
+ "fx": {
+  "fx-venoshock-burst.png": {
+   "sha256": "5b776ad0547c580423d8d0bdc1666302aff4cc74b6c3bb8db6c744525e4e61c1",
+   "frame": [
+    15,
+    15
+   ],
+   "frames": [
+    [
+     "...............",
+     "...............",
+     "...............",
+     "......om.......",
+     ".......o.......",
+     "....o.ol..l....",
+     "....oldlod.....",
+     "....ldlwmooo...",
+     ".....dlwldo....",
+     "...ddmmmdddo...",
+     ".....o..l......",
+     ".....oo........",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    [
+     "...............",
+     "....o....lo....",
+     ".om......d.....",
+     ".llo.oo.o......",
+     ".odd...od.mm...",
+     "....mm.loodo...",
+     "..l.odmldm..owo",
+     "m..dmllwlmmdod.",
+     "...odllwlmdoo..",
+     ".lmodmdmdmo..oo",
+     "olm.oo.d..oo...",
+     ".o..o......do..",
+     "...od...l..od..",
+     "...............",
+     "..............."
+    ],
+    [
+     "...............",
+     "..........o....",
+     "...o..o...lo...",
+     "..wl..o...o....",
+     "..od...o..o....",
+     "......omo.o.om.",
+     "....o..d....mm.",
+     ".oo..o...o.....",
+     ".....o..o......",
+     "..oo....d...oom",
+     ".owd..oo..o....",
+     "..o..o....oo...",
+     ".....o.....d...",
+     "...............",
+     "..............."
+    ]
+   ]
+  },
+  "fx-metal-burst-shards.png": {
+   "sha256": "3d638897f5486c6dc46f425e999186173d1a409f22176854e29f2bff6f5cf929",
+   "frame": [
+    13,
+    9
+   ],
+   "frames": [
+    [
+     ".............",
+     ".......o.....",
+     ".......omw...",
+     "...o....dm...",
+     "......d.omw..",
+     "........dm...",
+     "....oddoo....",
+     ".......ml....",
+     "............."
+    ],
+    [
+     "......oo.....",
+     ".......dlo...",
+     "...odl..dmo..",
+     "......d...o..",
+     "...oddm..omww",
+     ".........dd..",
+     "...ddd.......",
+     ".......dwm...",
+     "....o.oo....."
+    ]
+   ]
+  },
+  "fx-avalanche-block.png": {
+   "sha256": "ecd08be0e18d49c5baa7cba024a2a72039904b235b1184adebf3ac438ef1665c",
+   "frame": [
+    16,
+    16
+   ],
+   "frames": [
+    [
+     "...oddo.........",
+     "..lwllllllwwoo..",
+     ".owwlwllllwlwdo.",
+     ".wwlllwwlllwmdo.",
+     ".wlmlwwlllwmdml.",
+     ".ollmwlllllddmd.",
+     ".wlmmmllllldddd.",
+     ".wlmmmllllldddm.",
+     ".wmmlmmlllmlddlo",
+     ".lmmlmmlllmmlldo",
+     ".llmmmmllmmmlddo",
+     "ollwmmlwmmmmlddo",
+     "omwmmmmwmmlmmdd.",
+     ".mlmmmlllmmmmdo.",
+     "..ooollwllmlmo..",
+     "................"
+    ],
+    [
+     "...oddoo........",
+     "..wwlllllowwoo..",
+     ".owwllllllwlwdo.",
+     ".wwlllwolllwmdo.",
+     ".wlmlwllolwmdmw.",
+     ".ollmllmollddmd.",
+     ".wlmoomomlldddm.",
+     ".wlmmmommlodddm.",
+     ".wmmmmmooomlddlo",
+     ".lmmmmollmmmlwdo",
+     ".llmmololmmmlddo",
+     "ollwmmlwommmlddo",
+     "omwmmmllomllmmd.",
+     ".mlmmmlllollddo.",
+     "..ooollllomldo..",
+     "................"
+    ],
+    [
+     ".....do....oo...",
+     ".owo.od..llllo..",
+     ".wwwo.o.owllwd..",
+     "mwlllo..omwwdo.o",
+     "dmmwmo...mmdd.od",
+     ".mmlml.oo.ld.o..",
+     "o.mlldoom.o.owo.",
+     "mo.olo..o.oolwd.",
+     "m.....oo.olwwddo",
+     ".owlo.llo.omwddd",
+     "lllld..m..o.lmlo",
+     "dmlwdd...wl..omo",
+     "ommdddo.owwo....",
+     ".mmmdlo..mmdoom.",
+     "..dldo.oo..oo.o.",
+     ".......oo......."
+    ]
+   ]
+  },
+  "fx-phantom-force-rift.png": {
+   "sha256": "f5364f81d0ea4486f14983c16ea48b9eeb9ccf0c60d117b08e76f14efef7b7d9",
+   "frame": [
+    15,
+    15
+   ],
+   "frames": [
+    [
+     "...............",
+     "........o......",
+     ".........o.....",
+     ".......od......",
+     ".....o.om.o....",
+     ".....o.mwdo....",
+     ".....odool.o...",
+     "......mool.....",
+     "...o..dood.....",
+     "....o.dood.....",
+     ".......mm......",
+     ".......dd......",
+     "...............",
+     "...............",
+     "..............."
+    ],
+    [
+     "...............",
+     ".......o.......",
+     ".o....od.......",
+     "..oo..domdo....",
+     "...mdodolmdo...",
+     "...dwmooodd....",
+     ".ooddooooomdd..",
+     ".odwooooooom...",
+     "...dwoooooodo..",
+     "...dmoooolmdo..",
+     "....dwooowo....",
+     "...od.doddd....",
+     "..o....d.......",
+     ".......o.o.....",
+     "..............."
+    ],
+    [
+     "...............",
+     "........o......",
+     "...o...ooo.....",
+     "....o.do.......",
+     "......dm.......",
+     "...o....d......",
+     "..o.d.....d..o.",
+     "....dd...d.do..",
+     "...............",
+     "....d...d.o.o..",
+     "...od...dmo.o..",
+     ".........do....",
+     "......o...o....",
+     "........o......",
+     "..............."
+    ]
+   ]
+  },
+  "fx-tailwind-gust.png": {
+   "sha256": "518e3bf10ce277ea85dc5467118e938de533af6c3257662dc936430bd1520ab8",
+   "frame": [
+    16,
+    9
+   ],
+   "frames": [
+    [
+     "............ow..",
+     ".............mw.",
+     "...ommlwwlmmll..",
+     "o.......ommmo.w.",
+     "...ddmlld..dllo.",
+     ".......ommlmm...",
+     ".oddmlmo......w.",
+     "......omwlmmll..",
+     "........ommmo..."
+    ],
+    [
+     "............oo..",
+     ".........ollmlo.",
+     "..ommwwwlmo...o.",
+     "..........olwo..",
+     ".odmmlmomwlmmmo.",
+     ".....dmmmmo...w.",
+     ".oddmm.....mll..",
+     ".....omwlmlm.o..",
+     "........mo......"
+    ]
+   ]
+  },
+  "fx-electroweb-node.png": {
+   "sha256": "edc9af8ed13d00f39ac456bca5cf19a8ac055876679d8e6ee8de72830edf0025",
+   "frame": [
+    11,
+    11
+   ],
+   "frames": [
+    [
+     ".....o.....",
+     "....odo....",
+     ".....o.....",
+     "....omd....",
+     ".....d.....",
+     "oddmdwdmddo",
+     "....odo....",
+     "....omd....",
+     "....odo....",
+     "....odo....",
+     ".....o....."
+    ],
+    [
+     ".....o.....",
+     "....odo....",
+     ".....o.....",
+     "....dmd....",
+     "....dld....",
+     "oddmlwlmddo",
+     "....dwl....",
+     "....dmd....",
+     "....odo....",
+     "....odo....",
+     ".....o....."
+    ]
+   ]
+  },
+  "fx-electroweb-thread.png": {
+   "sha256": "28c6ab467e7970b0478ef2a3337c57f1eeced333fd425f4ab1fd78287aee1bf1",
+   "frame": [
+    16,
+    5
+   ],
+   "frames": [
+    [
+     "................",
+     ".....olo......o.",
+     "ddomwo.mwdodllww",
+     "..o.......o.....",
+     "................"
+    ],
+    [
+     "................",
+     ".mm........omoo.",
+     "moowloo.olwoolww",
+     "......od........",
+     "................"
+    ]
+   ]
+  },
+  "fx-knock-off-claw.png": {
+   "sha256": "c942f1511570a29345a05d80df431cbf67b00745c69dc27dcfe73c876d8f9ea8",
+   "frame": [
+    13,
+    13
+   ],
+   "frames": [
+    [
+     ".............",
+     ".............",
+     ".............",
+     ".............",
+     "...m.dwdm....",
+     "....mm.......",
+     "..mmlmwdd....",
+     "...lwd.......",
+     "...lwmlwl....",
+     "...mm....d...",
+     ".............",
+     ".............",
+     "............."
+    ],
+    [
+     ".............",
+     ".............",
+     ".........dw..",
+     ".......mwd.m.",
+     ".m..dlwd.....",
+     ".mmmwd..dwmw.",
+     "llwm.dlw.....",
+     ".wlmld..dlm..",
+     ".wwdddlwd.d..",
+     ".mmdd........",
+     ".............",
+     ".............",
+     "............."
+    ]
+   ]
+  },
+  "fx-attack-order-bug.png": {
+   "sha256": "cbf2849d5c59c00d768945b66d0db454eb17c1b82a5b5e4cfa3d85e3ed6c9eb0",
+   "frame": [
+    9,
+    9
+   ],
+   "frames": [
+    [
+     ".........",
+     "...lo....",
+     "..wlw....",
+     "..lwlw...",
+     "...odmo..",
+     "..mmdddmm",
+     "..ooododo",
+     "...o..o..",
+     "........."
+    ],
+    [
+     ".........",
+     ".........",
+     ".........",
+     ".........",
+     ".odldo...",
+     "llwodoo..",
+     ".odoo.d..",
+     "..o......",
+     "........."
+    ]
+   ]
+  },
+  "fx-rollout-boulder.png": {
+   "sha256": "b06deaa8a5945b90930b6979e81a750199dae586411ba31f40de410052b8a9dd",
+   "frame": [
+    14,
+    14
+   ],
+   "frames": [
+    [
+     ".....ooo......",
+     "....dwwwwoo...",
+     "..oldwwwlldo..",
+     ".ollmmlllldo..",
+     "ommllollldddo.",
+     "ommddlmdddddo.",
+     "omddddllddddd.",
+     ".ddddddlodddd.",
+     "odddddddmoddd.",
+     "oddddddddmodo.",
+     ".ooooddddddo..",
+     ".ooooodddddo..",
+     "...oooooooo...",
+     ".....ooo......"
+    ],
+    [
+     ".....ooo......",
+     "...oowwwwd....",
+     "..olllwwwdlo..",
+     "..dmlllldlll..",
+     ".oddlllldlllm.",
+     ".dddmmdmlddmm.",
+     ".dddddllddddd.",
+     ".ddddldddddddo",
+     ".oddoldddddddo",
+     ".odmmddddoodd.",
+     "..oddddddoooo.",
+     "..oodddddooo..",
+     "...ooodooo....",
+     ".....oooo....."
+    ],
+    [
+     "......oo......",
+     "....dwwwwl....",
+     "..oldwwwlldo..",
+     "..lldlllllddo.",
+     ".olllollddddd.",
+     ".llddmdmdddddo",
+     ".lmddmmoddddd.",
+     "oddddmmmodddd.",
+     "odddddddmoddd.",
+     ".dddoddddmodo.",
+     "..dooddddddo..",
+     "..oooodddddo..",
+     "....ooooooo...",
+     ".....ooo......"
+    ],
+    [
+     "......ooo.....",
+     "....dwwwwd....",
+     "..odllwwwdlo..",
+     ".oddmllllmll..",
+     ".oddddllollll.",
+     ".dddddddmddll.",
+     ".dddddommdddl.",
+     ".odddommmddddo",
+     ".oddomdddddddo",
+     "..domddddoddd.",
+     "..oddddddoodo.",
+     "..odddddoooo..",
+     "...ooooooo....",
+     "......ooo....."
+    ]
+   ]
+  },
+  "fx-circle-throw-trail.png": {
+   "sha256": "735b9a031f7202915fac14fbdec1166e901ae6ba7625098144325262853dc4e0",
+   "frame": [
+    15,
+    7
+   ],
+   "frames": [
+    [
+     "......owdd.....",
+     "o....mmo.......",
+     ".m..omwd....owo",
+     "o.omodmlllwwmo.",
+     "..o..odddddo...",
+     "...............",
+     "..............."
+    ],
+    [
+     "...............",
+     "....omwlo......",
+     "m.mddmwd.d.....",
+     "..omddml......o",
+     "......omlwlwwm.",
+     "........oddd...",
+     "..............."
+    ]
+   ]
+  },
+  "fx-circle-throw-dust.png": {
+   "sha256": "231787b879d6c07f79c3c553e96094129c6c2b09e616a6186483a6da47f5f47f",
+   "frame": [
+    15,
+    11
+   ],
+   "frames": [
+    [
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     ".....o.........",
+     ".....o.m.o.....",
+     "...do.lwoo.o...",
+     "....ollwolo....",
+     ".oooomoomommo..",
+     "...............",
+     "..............."
+    ],
+    [
+     "...............",
+     ".....l..d......",
+     ".....o.........",
+     "...lolllo.oo...",
+     ".oo.owwwl......",
+     "dllomwllmoll...",
+     "ollwlowwwllll..",
+     ".mllolwwwllll..",
+     "ooommmmmmoooom.",
+     "...............",
+     "..............."
+    ],
+    [
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     "...............",
+     ".ml........lo..",
+     ".oll.od...llom.",
+     "ooodddm.oommoo.",
+     "...............",
+     "..............."
+    ]
+   ]
+  },
+  "fx-charm-heart.png": {
+   "sha256": "24ff67f55cbf33a96f1730d8f17830422487a4faf37fcc976a362a8725875683",
+   "frame": [
+    7,
+    7
+   ],
+   "frames": [
+    [
+     ".oo.oo.",
+     "owmommo",
+     "olmmmmo",
+     ".dmmmd.",
+     "..odo..",
+     "...d...",
+     "......."
+    ],
+    [
+     ".oo.oo.",
+     "omlolmo",
+     "ollwllo",
+     ".dllld.",
+     "..odo..",
+     "...d...",
+     "......."
+    ]
+   ]
+  },
+  "fx-scale-shot-scale.png": {
+   "sha256": "c22ee1c25e67933d5efc377ff03dcedb0359edf24ad145f290d91aa04a4684f5",
+   "frame": [
+    9,
+    7
+   ],
+   "frames": [
+    [
+     ".o.......",
+     ".lwlo....",
+     ".dmmllo..",
+     "ommmmmlo.",
+     ".ommmmdo.",
+     ".dddo....",
+     ".o......."
+    ]
+   ]
+  }
+ }
+}

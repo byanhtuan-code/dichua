@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "description": "Pages Functions run only for the API, /link and /admin; the game pages and static files stay free (maintenance is announced through /api/config).",
+  "include": [
+    "/api/*",
+    "/link",
+    "/admin",
+    "/admin/*"
+  ],
+  "exclude": []
+}

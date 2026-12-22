@@ -1,0 +1,32 @@
+{
+ "id": "mega-signature-807-v1",
+ "dex": 807,
+ "form": "807/f/0001",
+ "kind": "baked-procedural-effect-clips",
+ "look": "PokeTide effect files (tools/mega-807-art/) on the pixelfx core and its blue lightning effects (thunderclap, zap-hit, bolt inking; MIT), electric palette",
+ "params": {
+  "scale": 1,
+  "fps": 60,
+  "clips": 5,
+  "boomR": 69,
+  "pixelfxRevision": "5294518ce7c72e48b6100a744596e0acf57f2826"
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-807-v1-frames.json",
+  "indexSha256": "5352a9f38fdb3c8257477a08c434f5ba6c547936ed046f3de21b6fb6b9e35d2a",
+  "bin": "assets/mega-signatures/signature-807-v1-frames.bin",
+  "binSha256": "7a18be98fa3713f516f10751b2da23678ebe56884522b2073aea74b76800d64a",
+  "binBytes": 977542,
+  "count": 101
+ },
+ "sources": {
+  "mega-807-art/_palette.js": "e213a03b49941851accc892e61b8131740eab0d46b66870bca2d92a4fc06dfea",
+  "mega-807-art/bolt-form.js": "169e9e94b0c95ce2d7c5799419216f0ea90041f08796186a2fe13d38bad36bd8",
+  "mega-807-art/zap-punch.js": "16f6e13a488e133b63743891ea03da66ad410a3570d4f2b4f78e96b2b65c4901",
+  "mega-807-art/trail-clap.js": "08fdc0f2fd1294592ff32b54025080e46d566f34338b4301339f7a48587636f6",
+  "mega-807-art/bolt-return.js": "54fef7684886a3553852b95fe2434043754a0533ff33a95c22022493abb7c010",
+  "mega-807-art/dash-arc.js": "1bd6c5e47b3698d4e7a630f4a796525c2584e78289ddb8f95f6f64282f521ee4",
+  "mega-807-art/pack.html": "6dc241418360724719219c2ad20049fb44cd7e43a3c8910719be435fc7cbf09b"
+ },
+ "note": "every pixel is drawn by own code rendered with the pixelfx core offline; no captured or third-party pixels and no pixelfx code are shipped"
+}

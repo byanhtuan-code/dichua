@@ -1,0 +1,8 @@
+/* Rarity host-state line (prototype, flag OFF). A small non-blocking status strip, 44 px targets, no modal. */
+.rhs-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; background: #1a1f2c; color: #e8ecf5; border: 2px solid #343b50; border-radius: 6px; }
+.rhs-box[data-state="pending"] { border-color: #4fb4ff; }
+.rhs-box[data-state="success"] { border-color: #5ecb7a; }
+.rhs-box[data-state="refused"] { border-color: #ff7a6b; }
+.rhs-text { flex: 1 1 180px; margin: 0; }
+.rhs-btn { min-height: 44px; min-width: 44px; padding: 0 14px; font: inherit; color: inherit; background: #262d40; border: 2px solid #4a5370; border-radius: 4px; cursor: pointer; }
+.rhs-btn:focus-visible { outline: 3px solid #ffcb3d; outline-offset: 2px; }

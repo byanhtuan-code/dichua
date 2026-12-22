@@ -1,0 +1,13 @@
+/* Play tile and the Random dice (menu owner U1, stand 1.44 slot16 B: Play x Random overlapped 44x44 at 1280x720 and 30x30
+   at 844x390). The dice stays where the design puts it, at the right end of the Play row, but the space reserved for it
+   moves from the Play tile's padding to its margin: the two boxes no longer intersect, so the Play hover/tap highlight
+   stops before the dice and the dice keeps its own. css/style.css is byte-pinned, so these rules override it from here
+   (loaded after it). At each size the margin is exactly the dice's width plus its right offset, and margin + padding equals
+   the old padding, so the Play label and caption keep exactly their old width (no new wrap). */
+.menu-group .menu-item.play { padding-right: 4px; margin-right: 46px; }          /* dice 40 px at right 6 px = 46; 46 + 4 = the old 50 px padding */
+@container (max-width: 420px) {
+  .menu-group .menu-item.play { padding-right: 4px; margin-right: 38px; }        /* dice 34 px at right 4 px = 38; 38 + 4 = the old 42 px */
+}
+@media (max-height: 520px) {
+  .menu-group .menu-item.play { padding-right: 5px; margin-right: 33px; }        /* dice 30 px at right 3 px = 33; 33 + 5 = the old 38 px */
+}

@@ -1,0 +1,23 @@
+G.I18n.register('en', {
+  'megaPack2.placeholder': 'PLACEHOLDER',
+  'megaPack2.previewOnly': 'Artwork and unlocks are coming later.',
+  'megaPack2.artPreview': 'Artwork preview',
+  'megaPack2.normalPalette': 'Scene palette',
+  'megaPack2.shinyPalette': 'Shiny palette · draft',
+  'megaPack2.motif.shell': 'A spiral shell surrounded by water and psychic energy.',
+  'megaPack2.motif.orbs': 'Electric orbs frame a flowing white mane.',
+  'megaPack2.motif.crystals': 'Crystal fragments orbit a steel body.',
+  'megaPack2.motif.pincers': 'Twin pincers leave sharp metallic trails.',
+  'megaPack2.motif.horn': 'A braced horn drives a close-range impact.',
+  'megaPack2.motif.embers': 'Dark pulses roll through rising embers.',
+  'megaPack2.motif.petals': 'Petals circle a soft green and pink glow.',
+  'megaPack2.bannerTitle': 'Mega Evolutions II',
+  'megaPack2.draft': 'DRAFT · not an active banner',
+  'megaPack2.plannedThresholds': 'Planned thresholds · not current progress',
+  'megaPack2.normalAt': '{0} pulls: normal Mega form',
+  'megaPack2.shinyAt': '{0} pulls: shiny Mega form',
+  'megaPack2.stoneAt': '{0} pulls: universal stone',
+  'megaPack2.noTransfer': 'The current banner and its progress remain unchanged. Transfer rules are not decided.',
+  'megaPack2.transactionsUnavailable': 'Pulls and rewards are unavailable until the campaign rules and server are approved.',
+  'megaPack2.notAvailable': 'Not available'
+});

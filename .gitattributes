@@ -1,0 +1,9 @@
+# Wiki pages are build output of tools/wiki-build.mjs (each page says so in its first comment).
+# Mark them generated so GitHub collapses their diffs and leaves them out of the language bar.
+wiki/**/*.html linguist-generated=true
+
+# README art
+.github/readme/** linguist-documentation=true
+
+# Guides
+docs/** linguist-documentation=true

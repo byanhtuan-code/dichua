@@ -1,0 +1,15 @@
+/* Mega mode picker kit layer, loaded after css/mega-mode.css (kept for an old cached tab). Same selectors, paint only. The dialog frame literals equal the kit .box tokens
+   (--edge, --edge-out, --edge-in); cards are kit .cell (focused = kit .cell.on gold), the details pane is kit .panel. Type colours, ownership badge colours (ok/unknown),
+   art and silhouette filters, the gold "Test" badge and the loopback-only dev panel are feature/status paint and stay in mega-mode.css. No geometry change. */
+#mega-mode-dialog.mega-picker { color: var(--edge); border-color: var(--edge); outline-color: var(--edge-out); box-shadow: inset 0 0 0 2px var(--edge-in), 0 6px 0 #050f25, 0 20px 70px #0006; }
+#mega-mode-dialog .mp-eyebrow { color: var(--gold); }
+#mega-mode-dialog .mp-sub, #mega-mode-dialog .mp-region, #mega-mode-dialog .mp-count { color: var(--muted); }
+#mega-mode-dialog .mp-notice { border-left-color: var(--gold); }
+#mega-mode-dialog .mp-card.cell { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.18); border-radius: 10px; box-shadow: none; padding: 5px 4px 6px; }
+#mega-mode-dialog .mp-card.cell:hover { border-color: var(--edge); background: rgba(255,255,255,.08); transform: none; }
+#mega-mode-dialog .mp-card.cell.focused { border: 2px solid var(--gold); border-color: var(--gold); background: rgba(255,210,63,.14); box-shadow: none; }
+#mega-mode-dialog .mp-card.cell.locked, #mega-mode-dialog .mp-card.cell.unknown { background: rgba(0,0,0,.2); border-color: rgba(244,248,255,.18); }
+#mega-mode-dialog .mp-card.cell:focus-visible { outline-color: var(--edge); }
+#mega-mode-dialog .mp-detail.panel { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.2); border-radius: 10px; box-shadow: none; }
+#mega-mode-dialog .mp-desc.alert { color: var(--gold); }
+@media (max-height: 520px) { #mega-mode-dialog .mp-card.cell { padding: 3px 2px 4px; border-radius: 8px; } }

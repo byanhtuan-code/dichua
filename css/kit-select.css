@@ -1,0 +1,35 @@
+/* Kit dropdowns and checkboxes for the windows that still drew the browser's native controls (1.44 style gaps #2-#4, U1).
+   A native <select> keeps its keyboard, screen-reader and phone picker behaviour; only its look changes: no OS chrome
+   (appearance none), the game font, the kit .field fill and 2 px kit border (css/style.css .field), and a pixel arrow.
+   Scoped per window id; loaded after the window stylesheets. */
+:is(#scr-species #spu-pick, #scr-pc .pc-tools select, #scr-pc #pc-bulk-rarity, #scr-atlas select) {
+  -webkit-appearance: none; appearance: none; font-family: var(--font); color: var(--ink);
+  background-color: #0f1f4a; border: 2px solid var(--edge-in); border-radius: 8px; padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 6 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23f4f8ff' d='M0 0h6v1H0zM1 1h4v1H1zM2 2h2v1H2z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 12px 8px; cursor: pointer;
+}
+:is(#scr-species #spu-pick, #scr-pc .pc-tools select, #scr-pc #pc-bulk-rarity, #scr-atlas select):focus, :is(#scr-species #spu-pick, #scr-pc .pc-tools select, #scr-pc #pc-bulk-rarity, #scr-atlas select):hover { border-color: var(--edge); }
+:is(#scr-species #spu-pick, #scr-pc .pc-tools select, #scr-pc #pc-bulk-rarity, #scr-atlas select) option { background: #0f1f4a; color: var(--ink); }
+
+/* PC filter row: five equal columns are narrow; less room for the arrow so labels like 'Mastery rank' are not cut (render 17.11). */
+#scr-pc .pc-tools select { padding-left: 6px; padding-right: 18px; background-position: right 5px center; }
+/* PC on wide screens: the search column gave up width so 'Mastery rank' (112 px) fits its dropdown (it measured 108 px at 1280x720). */
+@media (min-width: 901px) { #scr-pc .pc-tools { grid-template-columns: 1.4fr repeat(5, minmax(0, 1fr)); } }
+/* PC on narrow upright screens (390x844): three 105 px columns cut the filter labels ('Mastery rar', Review B e0582159 P2).
+   Two columns with the search across the full width give each dropdown about 170 px. */
+@media (max-width: 520px) and (orientation: portrait) {
+  #scr-pc .pc-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #scr-pc .pc-tools #pc-search { grid-column: 1 / -1; }
+}
+/* PC: the bulk recycle-rarity picker sits in the flags row at the flag font size. */
+#scr-pc #pc-bulk-rarity { padding: 4px 26px 4px 8px; font-size: 12px; }
+/* Kit checkboxes (PC flags row): a 16 px kit square with a 2 px kit border; checked = the kit gold with a dark pixel tick. */
+:is(#scr-pc .pc-flags input[type=checkbox], #scr-atlas input[type=checkbox]) {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin: 0 6px 0 0; flex: none; vertical-align: middle;
+  background: #0f1f4a; border: 2px solid var(--edge-in); border-radius: 4px; cursor: pointer;
+}
+:is(#scr-pc .pc-flags input[type=checkbox], #scr-atlas input[type=checkbox]):checked {
+  background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 5 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23172650' d='M0 2h1v1H0zM1 3h1v1H1zM2 2h1v1H2zM3 1h1v1H3zM4 0h1v1H4z'/%3E%3C/svg%3E") no-repeat center / 10px 8px;
+  border-color: #fff7d6;
+}
+:is(#scr-pc .pc-flags input[type=checkbox], #scr-atlas input[type=checkbox]):focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }

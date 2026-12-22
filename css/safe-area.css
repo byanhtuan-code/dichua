@@ -1,0 +1,8 @@
+/* Phone audit 16.11: device cut-outs and Telegram insets for every full-screen layer.
+   Site and Home Screen (not Telegram): screens keep clear of the notch and the rounded corners with the same transparent
+   border method Telegram uses (css/style.css body.tg .scr). env() is 0 on devices without a cut-out, so nothing moves there.
+   The clans overlay is not a .scr on this line, so it gets the same treatment in both cases. */
+body:not(.tg) .scr, body:not(.tg) .clans-dialog { border-style: solid; border-color: transparent;
+  border-width: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+body.tg .clans-dialog { border-style: solid; border-color: transparent;
+  border-width: var(--tg-top, 0px) var(--tg-right, 0px) var(--tg-bottom, 0px) var(--tg-left, 0px); }

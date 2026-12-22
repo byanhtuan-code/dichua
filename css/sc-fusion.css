@@ -1,0 +1,345 @@
+/* Fusions view of the PC screen (js/ui/sc-fusion-tab.js). Reuses the PC shell, card and panel rules from css/pc.css and
+   css/pc-kit.css; this file only hides the collection parts while the view is open and lays out its own rows. */
+#scr-pc .pc-shell.pc-fusion-on .pc-tools,
+#scr-pc .pc-shell.pc-fusion-on .pc-flags,
+#scr-pc .pc-shell.pc-fusion-on #pc-update,
+#scr-pc .pc-shell.pc-fusion-on #pc-body,
+#scr-pc .pc-shell.pc-fusion-on .pc-actions { display: none; }
+#scr-pc #pc-view-fusion[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.pc-fusion { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.pc-fusion.hidden { display: none; }
+.pc-fusion-tabs.tabs { margin: 0; }
+#scr-pc .pc-fusion-tabs .gen-tab { background: transparent; color: var(--muted); }
+#scr-pc .pc-fusion-tabs .gen-tab.on { border-color: #fff7d6; background: linear-gradient(180deg, #ffe37a, #f0a31e); color: #3a2300; text-shadow: none; }
+#scr-pc .pc-fusion-tabs .gen-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pc-fusion-tabpanel:not([hidden]) { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: inherit; }
+#scr-pc .pc-fusion.fu26-hub > #pc-fusion-panel-board { flex: 1; }
+#pc-fusion-panel-board > .pc-fusion-board { overflow: auto; padding: 2px 8px; }
+#pc-fusion-panel-board .pc-fusion-board li.is-me, .pc-fusion-board-own.is-me { background: rgba(48, 207, 204, .14); color: var(--fu26-mint); }
+#pc-fusion-panel-board .pc-fusion-board li { padding: 2px 8px; border-radius: 6px; }
+.pc-fusion-board-own { flex: none; margin: 0; padding: 8px 16px; border-radius: 6px; font-weight: 700; }
+.pc-fusion-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; }
+.pc-fusion-head h3 { margin: 2px 0; font-size: 20px; color: var(--gold); }
+.pc-fusion-head p { margin: 0; color: var(--muted); font-size: 13px; }
+.pc-fusion-charge { margin-left: auto; min-width: 200px; display: flex; flex-direction: column; gap: 4px; color: var(--ink); font-size: 13px; }
+.pc-fusion-charge small { color: var(--muted); }
+.pc-fusion-bar { height: 8px; background: #0f1f4a; border: 1px solid var(--edge-in); border-radius: 4px; overflow: hidden; }
+.pc-fusion-bar i { display: block; height: 100%; background: var(--gold); }
+.pc-fusion-body { flex: 1; min-height: 0; }
+.pc-fusion-grid { overflow: auto; align-content: start; }
+.pc-fusion-base { margin: 0; color: var(--muted); font-size: 12px; }
+.pc-fusion-modes { display: flex; flex-wrap: wrap; gap: 4px; }
+.pc-fusion-modes button { flex: 1 1 45%; }
+.pc-fusion-modes button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.pc-fusion-tiers, .pc-fusion-prizes, .pc-fusion-board { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pc-fusion-tier .pc-panel-row > span { flex: 1; font-size: 13px; }
+.pc-fusion-tier .pc-panel-row > button { flex: none; }
+.pc-fusion-tier.is-claimed { opacity: .7; }
+.pc-fusion-tier.is-ready b { color: var(--gold); }
+#scr-pc .pc-shell.pc-fusion-on > #pc-fusion .pc-fusion-tier > .pc-panel-row:first-child {
+  background: var(--box2);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--edge-in);
+  padding: 6px 8px;
+}
+#scr-pc .pc-shell.pc-fusion-on > #pc-fusion .pc-fusion-tier.is-ready > .pc-panel-row:first-child {
+  background: linear-gradient(180deg, var(--box1), var(--box2));
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+#scr-pc .pc-shell.pc-fusion-on > #pc-fusion .pc-fusion-tier.is-claimed > .pc-panel-row:first-child {
+  box-shadow: inset 0 0 0 1px var(--edge-out);
+}
+.pc-fusion-need { color: var(--muted); font-size: 12px; }
+.pc-fusion-pick { margin-top: 6px; }
+.pc-fusion-prizes li, .pc-fusion-board li { display: flex; gap: 8px; font-size: 13px; }
+.pc-fusion-prizes li span:last-child, .pc-fusion-board li span:nth-child(2) { flex: 1; overflow-wrap: anywhere; }
+.pc-fusion-board li.is-me { color: var(--gold); }
+.pc-fusion-error { margin: auto; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; color: var(--ink); }
+@media (max-width: 900px), (max-height: 520px) {
+  .pc-fusion-body { grid-template-columns: 1fr; overflow: auto; }
+  .pc-fusion-charge { margin-left: 0; width: 100%; }
+}
+
+/* fu26 look of the Fusion event (G.Fu26Event and G.SCFusionUI in js/ui/sc-fusion-tab.js). Every rule is scoped to the menu banner
+   (.fu26-banner) or to the open Fusions view (.pc-fusion.fu26-hub); neither exists while the server does not advertise the
+   event, so no rule matches and no art below is requested. Art: assets/event-fu26 (see its CREDITS.txt). */
+.fu26-banner, .fu26-hub { --fu26-ink: #f1eaff; --fu26-lilac: #cbb9ff; --fu26-violet: #7260a5; --fu26-teal: #30cfcc; --fu26-mint: #9af1e7;
+  --fu26-pink: #d657c4; --fu26-gold: #ffe9a8; --fu26-night: #151028; }
+
+/* Menu banner above the Play group. */
+#scr-menu .fu26-banner {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; margin: 0; padding: 8px 18px 8px 12px;
+  border: 0; border-radius: 16px; cursor: pointer; text-align: left; color: var(--fu26-ink); text-shadow: 0 1px 0 #07041a;
+  background: linear-gradient(90deg, rgba(21, 16, 40, .94) 0, rgba(21, 16, 40, .74) 50%, rgba(21, 16, 40, .25)),
+    url("../assets/event-fu26/hub-card@2x.png") right 35% / auto 200% no-repeat, var(--fu26-night);
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 2px var(--fu26-violet), 0 0 16px rgba(48, 207, 204, .45), 0 10px 28px rgba(5, 12, 32, .38);
+}
+#scr-menu .fu26-banner::before { display: none; }
+#scr-menu .fu26-banner:hover, #scr-menu .fu26-banner:focus-visible { outline: none; filter: brightness(1.12);
+  box-shadow: 0 0 0 3px var(--fu26-teal), 0 0 22px rgba(48, 207, 204, .65), 0 10px 28px rgba(5, 12, 32, .38); }
+.fu26-banner-ico { flex: none; width: 48px; height: 48px; background: url("../assets/event-fu26/hub-tab-play@2x.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+.fu26-banner-t { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+#scr-menu .fu26-banner b { font-size: 22px; font-weight: 800; letter-spacing: .3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fu26-ink); }
+#scr-menu .fu26-banner small { display: block; font-size: 13px; color: var(--fu26-mint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#scr-menu .fu26-banner small[hidden] { display: none; }
+.fu26-banner-go { flex: none; font-style: normal; font-size: 30px; line-height: 1; color: var(--fu26-teal); }
+@media (max-height: 860px) and (min-height: 521px) {
+  #scr-menu .fu26-banner { min-height: 54px; padding: 6px 16px 6px 10px; }
+  .fu26-banner-ico { width: 40px; height: 40px; }
+  #scr-menu .fu26-banner b { font-size: 19px; }
+}
+@media (max-aspect-ratio: 1/1) and (min-height: 521px) {
+  #scr-menu .fu26-banner { min-height: 48px; }
+  #scr-menu .fu26-banner b { font-size: 18px; }
+}
+/* Phones held sideways (844x390): one compact line across the grid, title and phase side by side. */
+@media (max-height: 520px) {
+  #scr-menu .fu26-banner { grid-column: 1 / -1; min-height: 30px; gap: 8px; padding: 2px 10px 2px 6px; border-radius: 10px; }
+  .fu26-banner-ico { width: 24px; height: 24px; background-image: url("../assets/event-fu26/hub-tab-play.png"); }
+  .fu26-banner-t { flex-direction: row; align-items: baseline; gap: 8px; }
+  #scr-menu .fu26-banner b { font-size: 14px; }
+  #scr-menu .fu26-banner small { font-size: 11px; }
+  .fu26-banner-go { font-size: 18px; }
+}
+
+/* Event hub: the Fusions view on the fu26 backdrop. Text sits on a dark veil so it never takes the art's colours. */
+#scr-pc .pc-fusion.fu26-hub {
+  padding: 12px; border-radius: 14px; color: var(--fu26-ink);
+  background: linear-gradient(rgba(7, 4, 26, .78), rgba(7, 4, 26, .9)), url("../assets/event-fu26/hub-background@2x.png") center / cover no-repeat, var(--fu26-night);
+  image-rendering: pixelated; box-shadow: inset 0 0 0 2px var(--fu26-violet);
+}
+#scr-pc .fu26-hub .pc-fusion-head h3 { color: var(--fu26-mint); }
+#scr-pc .fu26-hub .pc-eyebrow { color: var(--fu26-teal); }
+#scr-pc .fu26-hub[data-phase="soon"] .pc-eyebrow { color: var(--fu26-lilac); }
+#scr-pc .fu26-hub[data-phase="after"] .pc-eyebrow { color: var(--fu26-gold); }
+#scr-pc .fu26-hub[data-phase="closed"] .pc-eyebrow { color: var(--fu26-lilac); }
+#scr-pc .fu26-hub[data-phase="closed"] .pc-fusion-bar i { filter: grayscale(.8); }
+#scr-pc .fu26-hub .pc-fusion-bar { background: #20163d; border-color: var(--fu26-violet); }
+#scr-pc .fu26-hub .pc-fusion-bar i { background: linear-gradient(90deg, var(--fu26-teal), var(--fu26-pink)); }
+.fu26-shard { display: inline-block; width: 16px; height: 16px; margin-right: 4px; vertical-align: -3px;
+  background: url("../assets/event-fu26/fusion-shard.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+/* Book tiers carry the stage card of their state: locked, ready to claim, claimed. */
+#scr-pc .fu26-hub .pc-fusion-tier { padding-left: 32px; min-height: 32px; background: url("../assets/event-fu26/ui/stage-card-locked.png") 2px 50% / 24px 32px no-repeat; image-rendering: pixelated; }
+#scr-pc .fu26-hub .pc-fusion-tier.is-ready { background-image: url("../assets/event-fu26/ui/stage-card-open.png"); }
+#scr-pc .fu26-hub .pc-fusion-tier.is-ready b { color: var(--fu26-mint); }
+#scr-pc .fu26-hub .pc-fusion-tier.is-claimed { background-image: url("../assets/event-fu26/ui/stage-card-claimed.png"); }
+/* Place prizes: one medal per band. Decorative only; the prize itself is the server's. */
+#scr-pc .fu26-hub .pc-fusion-prizes li[data-band] { align-items: center; padding-left: 26px; min-height: 22px; background: 0 50% / 20px 20px no-repeat; image-rendering: pixelated; }
+#scr-pc .fu26-hub .pc-fusion-prizes li[data-band="b1"] { background-image: url("../assets/event-fu26/ui/place-1.png"); color: var(--fu26-gold); }
+#scr-pc .fu26-hub .pc-fusion-prizes li[data-band="top10"] { background-image: url("../assets/event-fu26/ui/place-2-3.png"); }
+#scr-pc .fu26-hub .pc-fusion-prizes li[data-band="top50"] { background-image: url("../assets/event-fu26/ui/place-11-25.png"); }
+#scr-pc .fu26-hub .pc-fusion-prizes li[data-band="top100"] { background-image: url("../assets/event-fu26/ui/place-26-100.png"); }
+#scr-pc .fu26-hub .pc-fusion-board li.is-me { color: var(--fu26-mint); }
+#scr-pc .fu26-hub .pc-fusion-panel h3 { color: var(--fu26-lilac); }
+/* Loading and error: the fusion egg above the line. */
+#scr-pc .fu26-hub[data-phase="loading"] .pc-panel-hint::before,
+#scr-pc .fu26-hub .pc-fusion-error::before { content: ""; display: block; width: 48px; height: 48px; margin: 0 auto 8px;
+  background: url("../assets/event-fu26/ui/egg-fusion@2x.png") 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+#scr-pc .fu26-hub[data-phase="loading"] .pc-panel-hint { margin: auto; text-align: center; }
+@media (max-height: 520px) {
+  #scr-pc .pc-fusion.fu26-hub { padding: 6px 8px; border-radius: 10px; }
+  #scr-pc .fu26-hub .pc-fusion-tier { padding-left: 24px; min-height: 24px; background-size: 18px 24px; }
+}
+
+/* Event hub rewards showcase (fu26, 1.46 fix): every winnable skin and every Mega Stone reward, in the Pokemon-screen window style
+   (U1: .box-like framed panel, kit colours). All rules sit under the hub root #scr-pc .pc-fusion.fu26-hub. */
+#scr-pc .pc-fusion.fu26-hub .fu26-rewards { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-start; padding: 10px 12px; border-radius: 10px;
+  background: linear-gradient(180deg, var(--box1), var(--box2)); box-shadow: inset 0 0 0 1px var(--edge-in), 0 0 0 1px var(--fu26-violet); }
+#scr-pc .pc-fusion.fu26-hub .fu26-rewards > h3 { flex: 1 0 100%; margin: 0; font-size: 14px; color: var(--fu26-mint); }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-group h4 { margin: 0; font-size: 12px; color: var(--fu26-lilac); font-weight: 600; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-skin, #scr-pc .pc-fusion.fu26-hub .fu26-rw-stone-tile { display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 8px; border-radius: 8px; background: var(--box2); box-shadow: inset 0 0 0 1px var(--edge-in); font-size: 12px; text-align: center; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite { width: 92px; height: 80px; display: flex; align-items: center; justify-content: center; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-stone { width: 32px; height: 32px; image-rendering: pixelated; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-stone-tile { min-width: 76px; justify-content: center; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-stone-tile b { color: var(--fu26-gold); font-size: 13px; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-stone-tile small { color: var(--muted); }
+@media (max-width: 900px), (max-height: 520px) {
+  #scr-pc .pc-fusion.fu26-hub .fu26-rewards { padding: 6px 8px; gap: 6px 12px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite { width: 64px; height: 56px; }
+}
+/* Phones and short landscape screens (<= 700px wide or <= 520px tall; 844x390 is the standard landscape phone): the hub box is the ONE scroller,
+   so the head, rewards, cards and side panel stack inside it and nothing draws outside the box or covers a button. pc.css also hides every
+   .pc-panel under 700px (the collection opens it as an overlay); the hub's side panel carries the book, board and prizes, so it stays in the flow. */
+@media (max-width: 700px), (max-height: 520px) {
+  #scr-pc .pc-fusion.fu26-hub { overflow-x: hidden; overflow-y: auto; }
+  #scr-pc .pc-fusion.fu26-hub > * { flex: none; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-body { display: flex; flex-direction: column; flex: none; min-height: auto; overflow: visible; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-grid { overflow: visible; flex: none; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-panel { display: flex; position: static; overflow: visible; flex: none; }
+}
+
+/* Game pixel font for every hub element: buttons, headings and text take the page variable (style.css --font, the Pixelify faces);
+   no font file is added here. */
+#scr-pc .pc-fusion.fu26-hub, #scr-pc .pc-fusion.fu26-hub * { font-family: var(--font); }
+/* Milestone icons: the real reward art sits in the stage-card frame; a two-icon reward (skin + stone) drops the frame and shows both. */
+#scr-pc .pc-fusion.fu26-hub .pc-fusion-tier { position: relative; }
+#scr-pc .pc-fusion.fu26-hub .fu26-tier-ico { position: absolute; left: 2px; top: 50%; transform: translateY(-50%); width: 24px; height: 32px;
+  display: flex; align-items: center; justify-content: center; gap: 2px; pointer-events: none; font-style: normal; }
+#scr-pc .pc-fusion.fu26-hub .fu26-tier-ico .fu26-ti-img, #scr-pc .pc-fusion.fu26-hub .fu26-tier-ico canvas { max-width: 20px; max-height: 20px; width: auto; height: auto; image-rendering: pixelated; }
+#scr-pc .pc-fusion.fu26-hub .fu26-tier-ico .fu26-ti-skin { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+#scr-pc .pc-fusion.fu26-hub .fu26-tier-ico.is-pair { width: 50px; }
+#scr-pc .pc-fusion.fu26-hub .pc-fusion-tier:has(.is-pair) { padding-left: 58px; background-image: none; }
+
+/* Skin card caption ("Get this Fusion in the event" / "Own the base species first"): pc.css pulls .pc-panel-note up by 4px, which
+   put it over the second row of mode buttons. In the hub the card is a column that grows to fit and the caption sits below the button grid. */
+#scr-pc .pc-fusion.fu26-hub .pc-fusion-card { display: flex; flex-direction: column; gap: 6px; height: auto; overflow: visible; }
+#scr-pc .pc-fusion.fu26-hub .pc-fusion-card .pc-fusion-modes { flex: none; }
+#scr-pc .pc-fusion.fu26-hub .pc-fusion-card .pc-panel-note { margin: 4px 0 0; position: static; flex: none; overflow-wrap: anywhere; }
+
+/* Skin cards: a large model flanked by a compact arrow pair; the shown look's name sits below the model. The four look buttons stay in the DOM as
+   visually hidden handles (assistive tech and tests); the arrows are the visible control. */
+#scr-pc .pc-fusion.fu26-hub .fu26-model-row { position: relative; display: flex; align-items: center; justify-content: center; }
+#scr-pc .pc-fusion.fu26-hub .fu26-arrow-prev { position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 1; }
+#scr-pc .pc-fusion.fu26-hub .fu26-arrow-next { position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 1; }
+#scr-pc .pc-fusion.fu26-hub .fu26-model { flex: 1 1 auto; display: flex; justify-content: center; min-width: 0; width: 100%; }
+#scr-pc .pc-fusion.fu26-hub .fu26-model canvas { width: 150px; height: 130px; max-width: 100%; image-rendering: pixelated; }
+#scr-pc .pc-fusion.fu26-hub .fu26-model-row .fu26-model { padding: 0 4px; }
+#scr-pc .pc-fusion.fu26-hub .fu26-arrow { flex: none; width: 30px; min-width: 30px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--box2); border: 1px solid var(--edge-in); border-radius: 8px; cursor: pointer; color: var(--fu26-mint); }
+#scr-pc .pc-fusion.fu26-hub .fu26-arrow:hover:not(:disabled), #scr-pc .pc-fusion.fu26-hub .fu26-arrow:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+#scr-pc .pc-fusion.fu26-hub .fu26-arrow:disabled { opacity: .45; cursor: default; }
+#scr-pc .pc-fusion.fu26-hub .fu26-arrow i { width: 0; height: 0; border-style: solid; border-color: transparent; display: block; }
+#scr-pc .pc-fusion.fu26-hub .fu26-arrow-prev i { border-width: 8px 10px 8px 0; border-right-color: currentColor; }
+#scr-pc .pc-fusion.fu26-hub .fu26-arrow-next i { border-width: 8px 0 8px 10px; border-left-color: currentColor; }
+#scr-pc .pc-fusion.fu26-hub .fu26-look { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; min-height: 34px; }
+#scr-pc .pc-fusion.fu26-hub .fu26-look-name { font-size: 15px; color: var(--fu26-ink); }
+#scr-pc .pc-fusion.fu26-hub .fu26-look.is-locked .fu26-look-name { color: var(--muted); }
+#scr-pc .pc-fusion.fu26-hub .fu26-look.is-locked .fu26-look-name::before { content: ""; display: inline-block; width: 8px; height: 7px; margin-right: 5px; vertical-align: 1px;
+  background: currentColor; border-radius: 1px; box-shadow: 0 -4px 0 -2px currentColor; }
+#scr-pc .pc-fusion.fu26-hub .fu26-look-lock { margin: 0; }
+#scr-pc .pc-fusion.fu26-hub .fu26-mode-handles { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#scr-pc .pc-fusion.fu26-hub .pc-fusion-card { position: relative; }
+/* Leaderboard rows: avatar, nickname button, clan tag button. */
+#scr-pc .pc-fusion.fu26-hub .fu26-lb-who { display: flex; align-items: center; gap: 6px; min-width: 0; }
+#scr-pc .pc-fusion.fu26-hub .fu26-lb-ava { flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+#scr-pc .pc-fusion.fu26-hub .fu26-lb-ava > * { max-width: 28px; max-height: 28px; }
+#scr-pc .pc-fusion.fu26-hub .fu26-lb-nick, #scr-pc .pc-fusion.fu26-hub .fu26-lb-clan { padding: 0; min-height: 0; background: none; border: 0; cursor: pointer; color: inherit; text-align: left; overflow-wrap: anywhere; }
+#scr-pc .pc-fusion.fu26-hub .fu26-lb-nick { text-decoration: underline dotted; text-underline-offset: 3px; }
+#scr-pc .pc-fusion.fu26-hub .fu26-lb-clan { flex: none; color: var(--fu26-lilac); font-size: 12px; }
+#scr-pc .pc-fusion.fu26-hub .fu26-lb-nick:hover, #scr-pc .pc-fusion.fu26-hub .fu26-lb-clan:hover, #scr-pc .pc-fusion.fu26-hub .fu26-lb-nick:focus-visible, #scr-pc .pc-fusion.fu26-hub .fu26-lb-clan:focus-visible { color: var(--gold); outline: none; }
+#scr-pc .pc-fusion.fu26-hub .pc-fusion-board li { align-items: center; min-height: 32px; }
+#scr-pc .pc-fusion.fu26-hub .fu26-lb-nick.is-opening { animation: fu26-opening .7s ease-in-out infinite alternate; }
+@keyframes fu26-opening { from { opacity: 1; } to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { #scr-pc .pc-fusion.fu26-hub .fu26-lb-nick.is-opening { animation: none; opacity: .6; } }
+
+/* Layout pass (owner, rc4). Rewards row: skin, stone and ticket tiles share one height and one internal layout (art on top, name and detail at the bottom). */
+#scr-pc .pc-fusion.fu26-hub .fu26-rewards { align-items: stretch; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-group { justify-content: flex-start; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-list { align-items: stretch; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-skin, #scr-pc .pc-fusion.fu26-hub .fu26-rw-stone-tile, #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-tile {
+  box-sizing: border-box; height: 104px; min-width: 88px; justify-content: space-between; align-items: center; display: flex; flex-direction: column;
+  padding: 6px 8px; border-radius: 8px; background: var(--box2); box-shadow: inset 0 0 0 1px var(--edge-in); font-size: 12px; text-align: center; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-stone, #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-img { margin: 4px 0 auto; width: 40px; height: 40px; image-rendering: pixelated; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-tile b { color: var(--fu26-gold); font-size: 16px; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-tile small { color: var(--muted); }
+@media (max-width: 700px), (max-height: 520px) {
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-skin, #scr-pc .pc-fusion.fu26-hub .fu26-rw-stone-tile, #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-tile { height: 96px; min-width: 84px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite { height: 58px; width: 100%; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite canvas { max-height: 100%; width: auto; }
+}
+/* Wide screens: three cards fill the left block down to the bottom of the hub, models bigger and equal; the Event book takes the space to the left
+   of it and its text grows to fill it. */
+@media (min-width: 701px) and (min-height: 521px) {
+  #scr-pc .pc-fusion.fu26-hub { overflow-y: auto; overflow-x: hidden; }
+  #scr-pc .pc-fusion.fu26-hub > * { flex: none; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-body { flex: 1 0 340px; min-height: 0; grid-template-columns: minmax(0, 1fr) clamp(360px, 40%, 560px); grid-template-rows: minmax(0, 1fr); }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-panel { min-height: 0; overflow: auto; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); align-content: stretch; overflow: auto; min-height: 0; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-card { height: 100%; min-height: 0; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-model-row { flex: 1 1 0; min-height: 110px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-model { height: 100%; align-items: center; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-model canvas { width: 100%; height: 100%; max-height: 200px; object-fit: contain; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-panel { padding: 16px 18px; gap: 14px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-panel h3 { font-size: 18px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-panel .pc-panel-note { font-size: 14px; margin: 0; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-tier .pc-panel-row b { font-size: 19px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-tier .pc-panel-row > span { font-size: 16px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-need { font-size: 14px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-prizes li, #scr-pc .pc-fusion.fu26-hub .pc-fusion-board li { font-size: 16px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-panel button { font-size: 15px; }
+}
+@media (max-width: 700px), (max-height: 520px) {
+  #scr-pc .pc-fusion.fu26-hub .fu26-model canvas { width: 220px; height: 200px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-tier .pc-panel-row b { font-size: 17px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-tier .pc-panel-row > span { font-size: 15px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-prizes li, #scr-pc .pc-fusion.fu26-hub .pc-fusion-board li { font-size: 15px; }
+}
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-group h4 { min-height: 16px; }
+@media (min-width: 701px) and (max-height: 860px) and (min-height: 521px) {
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-skin, #scr-pc .pc-fusion.fu26-hub .fu26-rw-stone-tile, #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-tile { height: 92px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rewards { padding: 8px 12px; gap: 6px 18px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite { height: 56px; width: 100%; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite canvas { max-height: 100%; width: auto; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-body { flex-basis: 330px; }
+}
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite { min-height: 0; }
+
+/* Polish pass (owner, rc4): 1366x768 fits without the bottom scroll; one-row reward strip; bigger skin-tile sprites. Selectors stay under the hub root,
+   or under the shell while the Fusions view is open (#scr-pc .pc-shell.pc-fusion-on), so the closed collection is unchanged. */
+#scr-pc .pc-fusion.fu26-hub .fu26-rewards > h3 { flex: 0 0 auto; align-self: center; margin: 0; }
+@media (min-width: 701px) and (min-height: 521px) {
+  #scr-pc .pc-shell.pc-fusion-on { padding: 12px 18px 14px; gap: 6px; }
+  #scr-pc .pc-fusion.fu26-hub { padding: 8px 10px; gap: 8px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-head { gap: 2px 24px; align-items: center; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-head h3 { margin: 0; font-size: 18px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rewards { flex-wrap: nowrap; align-items: stretch; gap: 6px 14px; padding: 6px 10px 8px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-group { flex: none; gap: 2px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-list { flex-wrap: nowrap; gap: 6px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-skin, #scr-pc .pc-fusion.fu26-hub .fu26-rw-stone-tile, #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-tile { height: 98px; min-width: 0; width: 94px; padding: 4px 6px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-tile { width: 74px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite { width: 100%; height: 72px; min-height: 0; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite canvas { max-height: 100%; width: auto; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-stone, #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-img { width: 34px; height: 34px; margin: 2px 0 auto; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-body { flex-basis: 300px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-card { padding: 8px 10px; gap: 4px; }
+}
+/* Phones and short landscape screens: header, the cards (a swipeable row, first card right under the header), then a one-row reward strip, then the book. */
+@media (max-width: 700px), (max-height: 520px) {
+  #scr-pc .pc-fusion.fu26-hub { padding: 8px; gap: 8px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-body { display: contents; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-head { order: 0; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-grid { order: 1; display: flex; flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 8px; scroll-snap-type: x mandatory; padding: 2px 2px 6px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-card { flex: 0 0 min(280px, 78%); scroll-snap-align: start; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rewards { order: 2; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; align-items: stretch; gap: 8px 12px; padding: 6px 8px; scroll-snap-type: x proximity; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rewards > h3 { flex: 0 0 auto; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-group { flex: none; gap: 2px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-list { flex-wrap: nowrap; gap: 6px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-skin, #scr-pc .pc-fusion.fu26-hub .fu26-rw-stone-tile, #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-tile { flex: none; height: 84px; min-width: 0; width: 84px; padding: 3px 4px; scroll-snap-align: start; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-tile { width: 66px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite { width: 100%; height: 50px; min-height: 0; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-stone, #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-img { width: 28px; height: 28px; margin: 2px 0 auto; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-panel { order: 3; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-model canvas { width: 100%; height: 100%; max-height: 170px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-model-row { min-height: 150px; }
+}
+@media (max-height: 520px) and (min-width: 701px) {
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-head { align-items: center; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-charge { margin-left: auto; width: 280px; }
+}
+
+/* 1366x768 fixes (stand rc4): the skin-tile art is a fixed box (no flex shrink, the label may wrap without squeezing it), and at heights <= 800 the Event
+   book is compact so all six tiers show whole; leaderboard and prizes below may scroll inside the book. */
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite { flex: none; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite canvas { flex: none; height: 100%; width: auto; max-width: none; max-height: none; }
+#scr-pc .pc-fusion.fu26-hub .fu26-rw-skin > span { flex: none; font-size: 11px; line-height: 13px; }
+@media (min-width: 701px) and (min-height: 521px) and (max-height: 800px) {
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-skin, #scr-pc .pc-fusion.fu26-hub .fu26-rw-stone-tile, #scr-pc .pc-fusion.fu26-hub .fu26-rw-ticket-tile { height: 90px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-sprite { height: 52px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rewards { padding: 4px 10px 6px; }
+  #scr-pc .pc-fusion.fu26-hub .fu26-rw-group h4 { min-height: 14px; font-size: 11px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-panel { padding: 8px 12px; gap: 6px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-panel h3 { font-size: 16px; margin: 0; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-panel .pc-panel-note { font-size: 12px; line-height: 14px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-tiers { gap: 3px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-tier { min-height: 28px; padding-left: 26px; background-size: 17px 23px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-tier .pc-panel-row b { font-size: 16px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-tier .pc-panel-row > span { font-size: 14px; line-height: 16px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-need { font-size: 12px; white-space: nowrap; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-tier .fu26-tier-ico { width: 20px; height: 26px; }
+  #scr-pc .pc-fusion.fu26-hub .pc-fusion-tier .pc-panel-row > button { padding: 4px 10px; font-size: 14px; min-height: 0; }
+}

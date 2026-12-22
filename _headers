@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers for the static game files (Functions answer /api, /link and /admin themselves).
+# Only the game itself, the Telegram web clients and this site may show the pages in a frame (js/core/lang-boot.js keeps
+# the same list). No X-Frame-Options: it cannot name several origins.
+/*
+  Content-Security-Policy: frame-ancestors 'self' https://web.telegram.org https://webk.telegram.org https://weba.telegram.org

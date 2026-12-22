@@ -1,0 +1,1214 @@
+<!doctype html>
+<!-- dev.html: source page. Edit this file; tools/build.js generates index.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title></title>
+<meta name="description" content="">
+
+<!-- The phone gate runs before deferred scripts, fonts and game resources. -->
+<style>
+#rotate { display: none; }
+html:not(.rotate-phone) #rotate { display: none; }
+html.rotate-phone, html.rotate-phone body { overflow: hidden; overscroll-behavior: none; }
+html.rotate-phone #rotate { display: flex; position: fixed; inset: 0; z-index: 2147483647; background: var(--pt-deep, #10152c); align-items: center; justify-content: center; }
+</style>
+<script>
+window.PT_CHECK_ORIENTATION = function () {
+  var phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+  var portrait = phone && innerHeight > innerWidth && !(window.PT_MENU_PORTRAIT && window.PT_MENU_PORTRAIT());
+  document.documentElement.classList.toggle('rotate-phone', portrait);
+  var gate = document.getElementById('rotate');
+  if (gate) gate.classList.toggle('hidden', !portrait);
+  return portrait;
+};
+PT_CHECK_ORIENTATION();
+addEventListener('resize', PT_CHECK_ORIENTATION);
+addEventListener('orientationchange', PT_CHECK_ORIENTATION);
+if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', PT_CHECK_ORIENTATION);
+</script>
+<link rel="alternate" hreflang="en" href="https://poketide.com/">
+<link rel="alternate" hreflang="es" href="https://poketide.com/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://poketide.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://poketide.com/ru/">
+<link rel="alternate" hreflang="fr" href="https://poketide.com/fr/">
+<link rel="alternate" hreflang="de" href="https://poketide.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://poketide.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_LA">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:site_name" content="PokéTide">
+<meta property="og:title" content="PokéTide">
+<meta property="og:description" content="Free browser survivor game. Hold out against the tide.">
+<meta property="og:url" content="https://poketide.com/">
+<meta property="og:image" content="https://poketide.com/assets/icons/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An egg riding a breaking wave under a night sky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PokéTide">
+<meta name="twitter:description" content="Free browser survivor game. Hold out against the tide.">
+<meta name="twitter:image" content="https://poketide.com/assets/icons/og-1200x630.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- Google search icons use multiples of 48 pixels. -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/icons/icon-96.png">
+<link rel="icon" type="image/png" sizes="144x144" href="assets/icons/icon-144.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- The browser bar and the home-screen app use the same colour as the manifest and the game background. -->
+<meta name="theme-color" content="#0a1430">
+
+
+<link rel="preload" href="assets/fonts/PixelifyPS-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/PixelifyPS-700.ttf" as="font" type="font/ttf" crossorigin>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/notice-kit.css">
+<link rel="stylesheet" href="css/notebook-kit.css">
+<link rel="stylesheet" href="css/mail-kit.css">
+<link rel="stylesheet" href="css/regions-kit.css">
+<link rel="stylesheet" href="css/eggs-kit.css">
+<link rel="stylesheet" href="css/news-kit.css">
+<link rel="stylesheet" href="css/settings-kit.css">
+<link rel="stylesheet" href="css/safe-area.css">
+<link rel="stylesheet" href="css/touch-targets.css">
+<link rel="stylesheet" href="css/eco.css">
+<link rel="stylesheet" href="css/eco-kit.css">
+<link rel="stylesheet" href="css/mastery.css">
+<link rel="stylesheet" href="css/rarity-choice.css">
+<link rel="stylesheet" href="css/mastery-kit.css">
+<link rel="stylesheet" href="css/event-halloween.css">
+<link rel="stylesheet" href="css/run-history.css">
+<link rel="stylesheet" href="css/run-history-kit.css">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="css/atlas-kit.css">
+<link rel="stylesheet" href="css/pc.css">
+<link rel="stylesheet" href="css/pc-kit.css">
+<link rel="stylesheet" href="css/sc-fusion.css">
+<!-- The optional co-op lobby stylesheet: the scripts below add the panel, this line makes it look like one. -->
+<link rel="stylesheet" href="css/coop-ui.css">
+<link rel="stylesheet" href="css/top3-badge.css">
+<link rel="stylesheet" href="css/mega-menu.css">
+<link rel="stylesheet" href="css/mega-menu-kit.css">
+<link rel="stylesheet" href="css/mega-region.css">
+<link rel="stylesheet" href="css/mega-mode.css">
+<link rel="stylesheet" href="css/mega-mode-kit.css">
+<link rel="stylesheet" href="css/gift.css">
+<link rel="stylesheet" href="css/gift-kit.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/social-menu.css">
+<link rel="stylesheet" href="css/menu-play.css">
+<link rel="stylesheet" href="css/clans-v2.css">
+<link rel="stylesheet" href="css/coop-lb-v2.css">
+<link rel="stylesheet" href="css/online-window.css">
+<link rel="stylesheet" href="css/profile-v2.css">
+<link rel="stylesheet" href="css/run-history-window.css">
+<link rel="stylesheet" href="css/atlas-window.css">
+<link rel="stylesheet" href="css/kit-select.css">
+<link rel="stylesheet" href="css/menu-captions.css">
+<link rel="stylesheet" href="css/pc-overlay.css">
+<link rel="stylesheet" href="css/kit-fields.css">
+<link rel="stylesheet" href="css/changelog.css">
+<link rel="preload" as="image" href="assets/ui/menu-calendar.png">
+<link rel="preload" as="image" href="assets/clan-emblems/emblem-06-crown.png">
+<link rel="stylesheet" href="css/mega-pack2.css">
+<link rel="stylesheet" href="css/ui-v2.css">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+<!-- Landscape mobile layout. -->
+<div id="rotate" class="hidden" role="dialog" aria-modal="true" aria-labelledby="rotate-title"><div class="box center"><div id="rotate-ico">↻</div><h2 id="rotate-title"><span data-i18n="html.f6b66f5f81">Rotate your phone</span></h2><p class="sub"><span data-i18n="html.c99840217c">Play in landscape.</span></p><button type="button" class="btn gold hidden" id="rotate-fullscreen" data-i18n="rotate.fullscreen">Play fullscreen</button></div></div>
+<script>PT_CHECK_ORIENTATION();</script>
+<script src="js/core/lang-boot.js"></script>
+<script>
+(function () {
+  var b = document.getElementById('rotate-fullscreen');
+  PT_CHECK_ORIENTATION();
+  b.classList.toggle('hidden', !document.fullscreenEnabled || typeof document.documentElement.requestFullscreen !== 'function');
+  b.onclick = async function () {
+    try { await document.documentElement.requestFullscreen(); } catch (e) { return; }
+    try { if (screen.orientation && typeof screen.orientation.lock === 'function') await screen.orientation.lock('landscape'); } catch (e) { /* Rotation stays manual if locking is refused. */ }
+  };
+})();
+</script>
+
+<!-- Sign-in, registration and guest access. -->
+<section id="scr-login" class="scr hidden">
+  <div class="box" style="width:min(420px,100%)">
+    <div class="lang-pick"><button id="btn-lang" class="btn small ghost lang-btn" type="button" translate="no" aria-haspopup="true" aria-expanded="false"></button><div id="lang-menu" class="lang-menu hidden" role="menu" translate="no"></div></div>
+    <div class="logo">
+      <div class="t1"><span data-game-name></span></div>
+    </div>
+    <p class="login-tag"><span data-i18n="html.be8de9fd2a"></span></p>
+    <div class="tabs">
+      <div class="tab on" data-tab="login"><span data-i18n="html.7573ba8515"></span></div>
+      <div class="tab" data-tab="register"><span data-i18n="html.11bd8045a1"></span></div>
+    </div>
+    <p id="signup-closed" class="note center hidden"></p>
+    <form id="login-form" autocomplete="off">
+      <label for="f-user"><span data-i18n="html.e68491e91c"></span></label>
+      <input id="f-user" class="field" maxlength="16" spellcheck="false">
+      <label for="f-pass"><span data-i18n="html.5a6d1c6129"></span></label>
+      <input id="f-pass" class="field" type="password" maxlength="64">
+      <p id="login-err" class="err"></p>
+      <p class="note"><a href="#" id="f-forgot"><span data-i18n="html.28ca3f50f5"></span></a></p>
+      <p id="forgot-note" class="note hidden"><span data-i18n="html.5c08af28cb"></span><b><span data-i18n="html.b0c35d34d2"></span></b><span data-i18n="html.8dd83f2e00"></span></p>
+      <div class="row">
+        <button id="btn-auth" class="btn gold grow" type="submit"><span data-i18n="html.7573ba8515"></span></button>
+      </div>
+    </form>
+    <div class="row" style="margin-top:10px">
+      <button id="btn-google" class="btn google grow hidden" type="button"><span data-i18n="html.b0c35d34d2"></span></button>
+    </div>
+    <div id="login-cloud" class="login-cloud hidden">
+      <button id="btn-gsi" class="gsi-button" type="button"><span class="gsi-icon"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><span class="gsi-text" id="gsi-text"></span></button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="btn-guest" class="btn ghost grow" type="button"><span data-i18n="html.23c8e09cf1"></span></button>
+    </div>
+    <p id="login-cloud-note" class="note center hidden"></p>
+    <p class="note center" id="login-mode"></p>
+    <p class="note center"><a href="#" class="legal-link" data-legal><span data-i18n="html.34ba98862f"></span></a></p>
+    <p class="note center login-official" id="login-official"></p>
+  </div>
+</section>
+
+<!-- First partner: persistent six-egg offer. -->
+<section id="scr-test" class="scr dim hidden">
+ <div class="box first-partner-box">
+  <div id="first-ready" class="first-ready">
+   <p class="sub" data-i18n="first.eyebrow"></p>
+   <h2 data-i18n="first.ready"></h2>
+   <p data-i18n="first.intro"></p>
+   <button id="first-begin" class="btn gold" data-i18n="first.begin"></button>
+  </div>
+  <div id="first-offer" class="hidden">
+   <h2 data-i18n="first.title"></h2>
+   <p class="sub" data-i18n="first.help"></p>
+   <div id="first-grid" class="first-grid"></div>
+   <div class="first-confirm">
+    <p id="first-status" role="status" aria-live="polite"></p>
+    <button id="first-confirm" class="btn gold" disabled data-i18n="first.confirm"></button>
+   </div>
+  </div>
+  <p id="first-error" class="first-error" role="alert"></p>
+ </div>
+</section>
+
+<!-- Main menu. -->
+<section id="scr-menu" class="scr hidden">
+  <div class="menu-left">
+    <div class="logo">
+      <div class="t1"><span data-game-name></span></div>
+    </div>
+    <div class="partner-card">
+      <canvas id="menu-partner" class="stage" width="260" height="200"></canvas>
+      <div class="nm" id="menu-partner-name"></div>
+      <div class="lv" id="menu-partner-info"></div>
+      <div class="seg hidden" id="menu-shiny"><button data-v="0"><span data-i18n="html.45e118d056"></span></button><button data-v="1"></button></div>
+      <div class="partner-actions"><button id="btn-partner-moves" class="btn small ghost" type="button" data-i18n="life.moves.open"></button></div>
+    </div>
+    <!-- 1.15: run statistics sit under the partner card. -->
+    <div id="menu-stats" class="menu-stats"></div>
+  </div>
+  <div class="menu-right">
+    <!-- 1.15: three white group cards stacked in one column (Play, Pokémon, Other), entries in two columns. Every entry stays a
+         button.menu-item with data-go for gamepad focus; entries hidden by default keep their own show/hide logic. Mail and
+         Settings live in the top bar; the Mail entry below stays as the hidden source that online-ui.js updates. -->
+    <div class="menu-groups">
+      <section class="menu-group mg-play" aria-labelledby="mg-play-title">
+        <h2 class="menu-group-title" id="mg-play-title"><span data-i18n="html.06d92aef37"></span></h2>
+        <div class="mg-grid">
+          <button class="menu-item" id="mega-mode-entry" type="button" hidden aria-haspopup="dialog"><span class="mi-ico" aria-hidden="true"><img class="pix mi-art" src="assets/mega/stones/universal-32.png" width="32" height="32" alt="" draggable="false"></span><span class="mg-copy"><span class="mg-label"></span><small class="mg-sub"></small></span><small class="mg-test" data-i18n="modeSelect.megaTest"></small></button>
+          <div class="mg-play-main">
+            <div class="mg-play-row">
+              <button class="menu-item play" data-go="play"><span data-i18n="html.06d92aef37"></span><small><span data-i18n="html.8f382806f2"></span></small></button>
+              <!-- Small Random button: a random owned partner, then the usual run start (region screen). -->
+              <button class="menu-item mg-random" data-go="random" type="button" data-i18n-title="research.random" data-i18n-aria-label="research.random"><span class="mg-dice" aria-hidden="true"></span><span class="mg-random-label"></span></button>
+            </div>
+            <!-- Matchmaking Duel and co-op are announced but not available yet: two grey tiles in one row under Play that take
+                 focus and only show a hint; co-op itself appears through G.CoopUIEntry, the one switch. -->
+            <div class="mg-unavail-row">
+              <button class="menu-item mg-unavail" data-go="matchmaking" type="button"><span data-i18n="menu.matchmakingDuel"></span><small data-i18n="menu.notAvailable"></small></button>
+              <button class="menu-item mg-unavail" data-go="coop-soon" type="button"><span data-i18n="menu.coop"></span><small data-i18n="menu.notAvailable"></small></button>
+            </div>
+          </div>
+          <div class="mg-play-side">
+            <button class="menu-item" data-go="daily" style="display:none"><span data-i18n="daily.title"></span><small data-i18n="daily.menuSub"></small></button>
+            <!-- Leaderboard under Daily challenge: the online board (shown with the cloud) and the older ranking entry
+                 (behind its flag) share this slot; production never shows both. -->
+            <button class="menu-item" data-go="board" style="display:none"><span data-i18n="online.boardTitle"></span><small data-i18n="online.boardSub"></small></button>
+            <button class="menu-item" data-go="endless" type="button" hidden><span data-i18n="menu.endless"></span><small data-i18n="endless.menuSub"></small></button>
+            <button class="menu-item" data-go="rank"><span data-i18n="html.3937bb6237"></span><small><span data-i18n="html.1f594a1554"></span></small></button>
+          </div>
+        </div>
+      </section>
+      <section class="menu-group mg-pokemon" aria-labelledby="mg-pokemon-title">
+        <h2 class="menu-group-title" id="mg-pokemon-title"><span data-i18n="html.b830ade1e7"></span></h2>
+        <!-- 2x2: Pokédex, Upgrades / Lab, Incubator. The PC slot stays empty until 1.15a. -->
+        <div class="mg-grid">
+          <button class="menu-item" data-go="dex"><span data-i18n="html.b830ade1e7"></span><small id="menu-dex-count"><span data-i18n="html.7665c91c77"></span></small></button>
+          <button class="menu-item" data-go="species-upgrades" hidden><span class="mg-label"></span><small class="mg-sub"></small></button>
+          <button class="menu-item" data-go="upgrades"><span data-i18n="html.c03c292772"></span><small><span data-i18n="html.20ae41c105"></span></small></button>
+          <button class="menu-item" data-go="eggs"><span data-i18n="eggs.title"></span><small data-i18n="eggs.subtitle"></small></button>
+        </div>
+      </section>
+      <section class="menu-group mg-other" aria-labelledby="mg-other-title">
+        <h2 class="menu-group-title" id="mg-other-title"><span data-i18n="end.tk.other"></span></h2>
+        <!-- 2x3: Gacha, Trades / Atlas, Missions / Collectibles (data-go and the save keep "notebook"), Discord. -->
+        <div class="mg-grid">
+          <button class="menu-item" id="social-entry" data-go="social" type="button" style="display:none" hidden><span data-i18n="menu.social"></span><small data-i18n="menu.socialSub"></small></button>
+          <button class="menu-item" data-go="gacha"><span data-i18n="html.fd93f13b5a"></span><small><span data-i18n="html.4c5acac78c"></span></small><small id="menu-gacha-limited" class="mi-limited" hidden></small></button>
+          <button class="menu-item mg-social-src" data-go="trade" style="display:none"><span data-i18n="trade.title"></span><small data-i18n="trade.menuSub"></small></button>
+          <button class="menu-item mg-social-src" data-go="friendlist" style="display:none"><span data-i18n="friends.title"></span><small data-i18n="friends.menuSub"></small></button>
+          <button class="menu-item mg-social-src" data-go="friends"><span data-i18n="html.bceee15371"></span><small id="menu-friends-sub"><span data-i18n="html.006b2099a7"></span></small></button>
+          <button class="menu-item" data-go="atlas"><span data-i18n="atlas.title"></span><small data-i18n="atlas.menuHint"></small></button>
+          <button class="menu-item" data-go="wiki" type="button"><span data-i18n="menu.wiki"></span><small data-i18n="menu.wikiSub"></small></button>
+          <button class="menu-item" data-go="pc"><span data-i18n="pc.title"></span><small data-i18n="menu.pcSub"></small></button>
+          <button class="menu-item" data-go="goals"><span data-i18n="html.996d6c0434"></span><small id="menu-goals-sub"><span data-i18n="html.89ed5412f5"></span></small></button>
+          <button class="menu-item" data-go="notebook"><span data-i18n="online.notebook"></span><small data-i18n="online.notebookSub"></small></button>
+          <button class="menu-item mg-social-src" data-go="discord" data-i18n-title="contact.discordLabel"><span data-i18n="contact.discord"></span><small class="mi-discord-sub"></small></button>
+          <!-- Preview 9 R2 (team): Gengar's Cave leaves the grid for now — the Mega collection takes its cell, so the
+               group keeps its rows and Discord never steps aside at 1366. js/ui/gengar-cave-ui.js, its data and its
+               event.* keys stay untouched: only this button is parked, and the board returns later.
+               <button class="menu-item" data-go="cave"><span data-i18n="event.menu"></span><small data-i18n="event.menuSub"></small></button> -->
+          <!-- Preview 9 R2: the Mega collection is an ordinary tile (icon and subtitle from js/ui/menu.js and the
+               catalogs; G.MegaMenu.open() opens it). It takes the free cell of the last row, as the cave tile did; an
+               explicit column would fill the right one first and add a row once Trades, the friend list and Daily show. -->
+          <button class="menu-item" id="mega-menu-entry" data-go="mega" aria-haspopup="dialog"
+                  data-i18n-title="megaMenu.entryNote"><span data-i18n="megaMenu.title"></span><small data-i18n="megaMenu.entrySub"></small></button>
+          <!-- 1.43 menu fix: Daily rewards, Chat and Clans are ordinary tiles here, hidden until their module shows them, so
+               js/ui/menu.js hands out their icons and fitMenu measures them. Their modules never append a tile from JS. -->
+          <button class="menu-item" id="daily-calendar-menu" data-go="calendar" type="button" style="display:none" hidden><span class="dc-cap"></span><small class="dc-sub"></small></button>
+          <button class="menu-item pt-chat-entry mg-social-src" id="chat-entry" data-go="chat" type="button" style="display:none" hidden><span class="mg-label"></span><small class="mg-sub"></small></button>
+          <button class="menu-item" id="clans-entry" data-go="clans" type="button" style="display:none" hidden><span class="mg-label"></span><small class="mg-sub"></small></button>
+          <button class="menu-item mg-source" data-go="mail" style="display:none" hidden><span data-i18n="online.mail"></span><small data-i18n="online.mailSub"></small></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<div id="topbar" class="topbar hidden">
+  <div class="pill"><span class="dust-ic"></span><span id="coins">0</span></div>
+  <div class="pill" id="tickets-pill" data-i18n-title="attr.eb9a1c48d7"></div>
+  <div class="pill" id="user-pill"></div>
+  <button id="btn-news" class="btn small ghost news-btn" data-i18n-title="attr.5c3714236a"></button>
+  <a id="desktop-download" class="btn small ghost hidden" href="#" target="_blank" rel="noopener" data-i18n-title="desktop.download" data-i18n-aria-label="desktop.download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg></a>
+  <button id="btn-sound" class="btn small ghost" data-i18n-title="attr.cc8b737009"></button>
+  <button id="btn-full" class="btn small ghost hidden" data-i18n-title="attr.7808857ffa"></button>
+  <!-- 1.15: Mail (mirrors the menu mail entry: shown when signed in, red dot for unread). -->
+  <button id="btn-mail" class="btn small ghost hidden" type="button" data-i18n-title="online.mail" data-i18n-aria-label="online.mail"><span class="mail-dot" aria-hidden="true"></span></button>
+  <button id="btn-settings" class="btn small ghost" data-i18n-title="attr.9751f876e9"></button>
+  <button id="btn-logout" class="btn small ghost"><span data-i18n="html.e089c6496b"></span></button>
+</div>
+<div id="sound-panel" class="box sound-panel hidden"></div>
+<div id="credits-line" class="credits-line hidden"><span id="credits-official" class="credits-official"></span><span data-i18n="html.f194261c14"></span><a href="#" class="legal-link" data-legal><span data-i18n="html.20e22c4f32"></span></a></div>
+
+<!-- News and changelog. -->
+<section id="scr-news" class="scr dim hidden">
+  <div class="box news-box">
+    <div class="row between"><h2><span data-i18n="html.5c3714236a"></span></h2><button class="btn small ghost" id="news-close"><span data-i18n="html.4b0816bbd5"></span></button></div>
+    <div class="news-wrap"><div id="news-list" class="news-list"></div><div id="news-article" class="news-article"></div></div>
+  </div>
+</section>
+
+<!-- Account recovery; see js/ui/login.js. -->
+<section id="scr-recover" class="scr dim hidden">
+  <div class="box" style="width:min(440px,100%)">
+    <h2><span data-i18n="html.269bd31ebe"></span></h2>
+    <p><span data-i18n="html.32bf2e039a"></span><b><span data-i18n="html.b0c35d34d2"></span></b><span data-i18n="html.9f2924a20b"></span></p>
+    <p class="err" id="rec-err"></p>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <button class="btn gold grow" id="rec-link" type="button"><span data-i18n="html.fcf4b0d2d1"></span></button>
+      <button class="btn ghost" id="rec-later" type="button"><span data-i18n="html.b0e21748f9"></span></button>
+    </div>
+    <p class="note center"><a href="#" id="rec-never"><span data-i18n="html.0573f4b222"></span></a></p>
+  </div>
+</section>
+
+<section id="scr-eggs" class="scr dim hidden"><div class="box wide">
+<div class="row between"><h2 data-i18n="eggs.title"></h2><button id="egg-back" class="btn ghost" data-i18n="eggs.back"></button></div>
+<p class="sub" data-i18n="eggs.help"></p><div id="egg-slots" class="egg-slots"></div>
+<div id="egg-hatched" class="egg-hatches"></div><button id="egg-ack" class="btn gold hidden" data-i18n="eggs.continue"></button>
+</div></section>
+<!-- Settings. -->
+<section id="scr-settings" class="scr dim hidden">
+  <div class="box settings">
+    <div class="row between"><h2><span data-i18n="html.9751f876e9"></span></h2><button class="btn small ghost" id="set-close"><span data-i18n="html.4b0816bbd5"></span></button></div>
+    <div class="tabs" id="set-tabs">
+      <button class="gen-tab" data-t="sound"><span data-i18n="html.cc8b737009"></span></button>
+      <button class="gen-tab" data-t="gfx"><span data-i18n="html.9522a3dfd2"></span></button>
+      <button class="gen-tab" data-t="ctl"><span data-i18n="html.0ba15df141"></span></button>
+      <button class="gen-tab" data-t="acc"><span data-i18n="html.f431c800a5"></span></button>
+      <button class="gen-tab" data-t="about"><span data-i18n="html.8669f0380c"></span></button>
+    </div>
+    <div id="set-body" class="set-body"></div>
+  </div>
+</section>
+
+<!-- Legal notice and privacy. -->
+<section id="scr-legal" class="scr dim hidden">
+  <div class="box legal" style="width:min(640px,100%)">
+    <div class="row between"><h2><span data-i18n="html.20e22c4f32"></span></h2><button class="btn small ghost" id="legal-close"><span data-i18n="html.4b0816bbd5"></span></button></div>
+    <p><span data-game-name></span><span data-i18n="html.b02a9ff7d2"></span></p>
+    <p><span data-i18n="html.7a4ad1580e"></span></p>
+    <p><span data-i18n="html.3af0ccc372"></span><a href="CREDITS.md"><span data-i18n="html.0ad0828744"></span></a>.</p>
+    <div class="row">
+      <button class="btn small" id="legal-delete"><span data-i18n="html.59e6d40ad7"></span></button>
+      <span id="legal-del-msg" class="note" style="margin:0"></span>
+    </div>
+  </div>
+</section>
+<div id="boot" class="boot">
+  <div class="boot-in">
+    <h1><span data-game-name></span></h1>
+    <p><span data-i18n="html.f6e8780993"></span></p>
+    <p class="boot-ld"><span data-i18n="html.6b416d9c40"></span></p>
+  </div>
+</div>
+
+<div id="tap-sound" class="tap-sound hidden" role="status"><span data-i18n="coop.reload.tapSound"></span></div>
+<div id="tap-start" class="tapstart hidden">
+  <div class="boot-in">
+    <h1 class="tap-title"><span data-game-name></span></h1>
+    <!-- rc-1.1b: the slogan is part of the brand and reads the same in every language. -->
+    <p class="tap-slogan"><span data-i18n="start.slogan"></span></p>
+    <p class="tap-sub"><span data-i18n="start.sub"></span></p>
+    <p class="tap-blink"><span data-i18n="html.6b07e50c8d"></span></p>
+  </div>
+</div>
+<noscript>
+  <div class="boot noscript">
+    <div class="boot-in">
+      <h1><span data-game-name></span></h1>
+      <p>Enable JavaScript to play.</p>
+      <p>A free survival fan game with 966 Pokémon across nine regions. Choose a partner, survive hordes and evolve your attacks.</p>
+
+    </div>
+  </div>
+</noscript>
+
+<!-- Nickname for friends and leaderboard. -->
+<section id="scr-nick" class="scr dim hidden">
+  <div class="box" style="width:min(440px,100%)">
+    <h2><span data-i18n="html.0c76790f41"></span></h2>
+    <p class="sub"><span data-i18n="html.d07e8efdbc"></span></p>
+    <form id="nick-form" autocomplete="off">
+      <input id="nick-in" class="field" maxlength="16" spellcheck="false" data-i18n-placeholder="attr.2f2f10ddc4">
+      <p id="nick-err" class="err"></p>
+      <div class="row"><button id="nick-ok" class="btn gold grow" type="submit"><span data-i18n="html.9778c3205b"></span></button></div>
+    </form>
+    <div class="row" style="margin-top:8px"><button id="nick-later" class="btn ghost grow" type="button"><span data-i18n="html.b0e21748f9"></span></button></div>
+  </div>
+</section>
+
+<!-- Friends. -->
+<section id="scr-friends" class="scr dim hidden">
+  <div class="box wide">
+    <div class="row between"><h2><span data-i18n="html.bceee15371"></span></h2>
+      <div class="row"><button id="fr-room" class="btn small gold hidden"><span data-i18n="html.a738ab0858"></span></button><button class="btn small ghost" data-back><span data-i18n="html.84a715a785"></span></button></div></div>
+    <p class="sub" id="fr-me"></p>
+    <form id="fr-add" class="row" autocomplete="off">
+      <input id="fr-name" class="field grow" maxlength="16" spellcheck="false" data-i18n-placeholder="attr.c2f487461f">
+      <button class="btn gold" type="submit" data-sfx="confirm"><span data-i18n="html.6eddee86c0"></span></button>
+    </form>
+    <p id="fr-msg" class="note"></p>
+    <div id="fr-list" class="fr-list"></div>
+  </div>
+</section>
+
+<!-- Group room. -->
+<section id="scr-lobby" class="scr dim hidden">
+  <div class="box wide">
+    <div class="row between"><h2><span data-i18n="html.985f158303"></span></h2>
+      <div class="row"><button id="lobby-menu" class="btn small ghost"><span data-i18n="html.17ea0a188c"></span></button><button id="lobby-leave" class="btn small ghost"><span data-i18n="html.355b1aab4c"></span></button></div></div>
+    <p class="sub" id="lobby-sub"></p>
+    <div id="lobby-members" class="lobby-members"></div>
+    <h3 id="lobby-inv-title" style="margin:14px 0 6px"><span data-i18n="html.a61a3a52a8"></span></h3>
+    <div id="lobby-invite" class="fr-list"></div>
+    <div class="row" style="margin-top:14px">
+      <button id="lobby-start" class="btn gold grow"><span data-i18n="html.a0561df785"></span></button>
+    </div>
+    <p class="note" id="lobby-note"></p>
+  </div>
+</section>
+
+<!-- Leaderboard. -->
+<section id="scr-rank" class="scr dim hidden">
+  <div class="box wide">
+    <div class="row between"><h2><span data-i18n="html.cfa364c16b"></span><span class="sub" style="font-size:15px"><span data-i18n="html.081731f6bb"></span></span></h2><span class="row" style="gap:6px"><button id="rk-mod" class="btn small ghost hidden"><span data-i18n="html.78531c2c94"></span></button><button class="btn small ghost" data-back><span data-i18n="html.84a715a785"></span></button></span></div>
+    <div class="gen-tabs" id="rk-mode"></div>
+    <div class="filters" id="rk-period"></div>
+    <div class="row rk-tools">
+      <div class="filters" id="rk-scope" style="margin:0"></div>
+      <input id="rk-poke" class="field" list="rk-dl" data-i18n-placeholder="attr.59bc6d7ae5" spellcheck="false">
+      <datalist id="rk-dl"></datalist>
+      <button id="rk-clear" class="btn small ghost hidden"><span data-i18n="html.c6e11c9378"></span></button>
+    </div>
+    <div id="rk-list" class="rk-list"></div>
+    <div id="rk-me" class="rk-me"></div>
+  </div>
+</section>
+
+<!-- Hidden leaderboard moderation; see js/ui/mod-ui.js. -->
+<section id="scr-mod" class="scr dim hidden">
+  <div class="box wide">
+    <div class="row between"><h2><span data-i18n="html.78531c2c94"></span></h2><span class="row" style="gap:6px"><button class="btn small danger" id="mod-purge"><span data-i18n="html.30cb7e54f0"></span></button><button class="btn small ghost" id="mod-back"><span data-i18n="html.84a715a785"></span></button></span></div>
+    <div class="tabs" id="mod-tabs">
+      <div class="tab on" data-tab="rep"><span data-i18n="html.fc67f301d0"></span></div>
+      <div class="tab" data-tab="sus"><span data-i18n="html.81d91a804e"></span></div>
+    </div>
+    <div id="mod-list" class="rk-list" style="max-height:60vh"></div>
+  </div>
+</section>
+
+<!-- Missions, achievements and profile. -->
+<section id="scr-goals" class="scr dim hidden">
+  <div class="box wide">
+    <div class="row between"><h2><span data-i18n="html.996d6c0434"></span></h2><button class="btn small ghost" data-back><span data-i18n="html.84a715a785"></span></button></div>
+    <div class="tabs" id="goals-tabs">
+      <div class="tab on" data-tab="missions"><span data-i18n="html.996d6c0434"></span></div>
+      <div class="tab" data-tab="ach"><span data-i18n="html.cd41f6119c"></span></div>
+      <div class="tab" data-tab="profile"><span data-i18n="html.d197d56718"></span></div>
+    </div>
+    <div id="goals-body" class="goals-body"></div>
+  </div>
+</section>
+
+<!-- Public player profile. -->
+<section id="scr-profile" class="scr dim hidden">
+  <div class="box profile-box">
+    <div class="row end"><button class="btn small ghost" id="prof-close"><span data-i18n="html.4b0816bbd5"></span></button></div>
+    <div id="prof-body"></div>
+  </div>
+</section>
+
+<!-- Received invitation. -->
+<div id="invite-pop" class="box invite-pop hidden">
+  <div id="inv-text"></div>
+  <div class="row" style="margin-top:10px">
+    <button id="inv-yes" class="btn gold small grow" data-sfx="confirm"><span data-i18n="html.b2a200baaf"></span></button>
+    <button id="inv-no" class="btn ghost small"><span data-i18n="html.ec7892f31d"></span></button>
+  </div>
+</div>
+
+<!-- Collection. -->
+<section id="scr-dex" class="scr dim hidden">
+  <div class="box wide">
+    <div class="row between"><h2><span data-i18n="html.d47f5a851f"></span><span id="dex-total" class="sub" style="font-size:15px"></span></h2><button class="btn small ghost" data-back><span data-i18n="html.84a715a785"></span></button></div>
+    <div class="gen-tabs" id="dex-gens"></div>
+    <div class="split" style="margin-top:8px">
+      <div>
+        <div class="filters" id="dex-filters"></div>
+        <div class="grid" id="dex-grid"></div>
+      </div>
+      <div class="panel" id="dex-detail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Upgrades. -->
+<section id="scr-upgrades" class="scr dim hidden">
+  <div class="box wide lab-box">
+    <div class="row between"><h2><span data-i18n="lab.title"></span></h2><b id="lab-dust" class="lab-dust"></b><button class="btn small ghost" data-back><span data-i18n="html.84a715a785"></span></button></div>
+    <div class="tabs" id="lab-tabs"><button class="gen-tab on" data-tab="up"><span data-i18n="lab.tabUp"></span></button><button class="gen-tab" data-tab="items"><span data-i18n="lab.tabItems"></span></button></div>
+    <div id="lab-body" class="lab-list"></div>
+    <div id="lab-tour" class="lab-tour hidden"></div>
+  </div>
+</section>
+
+<!-- Gacha. -->
+<section id="scr-gacha" class="scr dim hidden">
+  <div class="box wide">
+    <div class="row between"><h2><span data-i18n="html.fd93f13b5a"></span></h2><button class="btn small ghost" data-back><span data-i18n="html.84a715a785"></span></button></div>
+    <div class="gen-tabs" id="gacha-gens"></div>
+    <div class="split" style="margin-top:8px">
+      <div>
+        <div class="banner" id="banner">
+          <h3 id="banner-title"></h3>
+          <p id="banner-desc" style="margin:4px 0 6px"></p>
+          <p class="sub" id="gacha-owned" style="margin:0"></p>
+          <div class="feat" id="gacha-feat"></div>
+        </div>
+        <div class="gacha-pulls">
+          <button id="pull-1" class="btn grow" data-sfx="none"><span data-i18n="html.957963287c"></span><span id="cost-1"></span></button>
+          <button id="pull-10" class="btn gold grow" data-sfx="none"><span data-i18n="html.e057b747c4"></span><span id="cost-10"></span></button>
+          <button id="pull-10b" class="btn gold grow" data-sfx="none"><span data-i18n="html.e057b747c4"></span><span id="cost-10b"></span></button>
+        </div>
+        <p class="note tickets-line" id="gacha-tickets"></p>
+        <p class="note" id="gacha-pity"></p>
+      </div>
+      <div class="panel rates" id="gacha-rates"></div>
+    </div>
+  </div>
+</section>
+
+<div id="pull-fx" class="hidden">
+  <canvas id="slot" width="176" height="170" data-i18n-title="attr.65df6c85d6"></canvas>
+  <div id="mega-drops" class="mega-drops hidden" aria-live="polite"></div>
+  <div class="pull-results" id="pull-results"></div>
+  <button id="pull-close" class="btn gold hidden"><span data-i18n="html.b8cb6f8bec"></span></button>
+</div>
+
+<!-- Active run. -->
+<section id="scr-levelup" class="scr dim hidden">
+  <div class="box center">
+    <h2><span data-i18n="html.0cb4ecfe1e"></span><span id="lvl-num">2</span>!</h2>
+    <p class="sub"><span data-i18n="html.51aa7a022c"></span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></p>
+    <div id="cards" class="cards"></div>
+    <p id="lvl-ban-note" class="note hidden"></p>
+    <div class="row lvl-tools">
+    <button id="lvl-reroll" class="btn small ghost hidden" data-sfx="none" style="margin-top:10px"><span data-i18n="html.65a36d54e2"></span><span id="lvl-rr-n">1</span>) · <kbd><span data-i18n="html.06576556d1"></span></kbd></button>
+    <button id="lvl-skip" class="btn small ghost hidden" data-sfx="none" style="margin-top:10px"><span data-i18n="eco.skip"></span> +<span id="lvl-skip-g">0</span> <span class="gold-ic"></span> (<span id="lvl-skip-n">0</span>) · <kbd>S</kbd></button>
+    <button id="lvl-ban" class="btn small ghost hidden" data-sfx="none" style="margin-top:10px"><span data-i18n="eco.ban"></span> (<span id="lvl-ban-n">0</span>) · <kbd>B</kbd></button>
+    </div>
+    <p id="lvl-wait" class="note hidden"></p>
+  </div>
+</section>
+
+<section id="scr-pick" class="scr dim hidden">
+  <div class="box center pick-box pt-frame">
+    <h2 id="pick-title"></h2>
+    <p class="sub" id="pick-sub"></p>
+    <div id="pick-cards" class="cards"></div>
+    <div id="pick-foot" class="row pick-foot"></div>
+  </div>
+</section>
+
+<section id="scr-bond" class="scr dim hidden">
+  <div class="box center">
+    <h2 class="bond-title"><span data-i18n="html.7ab557440f"></span></h2>
+    <p class="sub bond-hint"><span data-i18n="html.581db57af0"></span></p>
+    <p id="bond-sub" class="sub"></p>
+    <div id="bond-cards" class="cards"></div>
+    <div class="row" style="justify-content:center"><button id="bond-back" class="btn hidden"><span data-i18n="html.0e715a72f6"></span></button><button id="bond-skip" class="btn small ghost" data-sfx="none"><span data-i18n="html.b0e21748f9"></span></button></div>
+  </div>
+</section>
+
+<section id="scr-item" class="scr dim hidden">
+  <div class="box center">
+    <h2><span data-i18n="html.b3f9f2a7f3"></span></h2>
+    <p class="sub"><span data-i18n="html.f2930f564f"></span><kbd>1</kbd> <kbd>2</kbd></p>
+    <div id="item-cards" class="cards"></div>
+  </div>
+</section>
+
+<section id="scr-moves" class="scr dim hidden" role="dialog" aria-modal="true" aria-labelledby="moves-title">
+  <div class="box moves-box pt-frame">
+    <div class="row between"><h2 id="moves-title" data-i18n="life.moves.title"></h2><button id="moves-close" class="btn small" type="button" data-i18n="life.close"></button></div>
+    <div id="moves-who" class="moves-who"></div>
+    <div id="moves-filters" class="chips moves-filters"></div>
+    <div id="moves-list" class="moves-list"></div>
+  </div>
+</section>
+<section id="scr-pause" class="scr dim hidden">
+  <div class="box center" style="width:min(580px,100%)">
+    <h2><span data-i18n="html.77b70c3e48"></span></h2>
+    <p class="sub kbd-hint"><span data-i18n="html.06b76b6c82"></span></p>
+    <p class="sub touch-hint"><span data-i18n="html.eb3f519c10"></span></p>
+    <p id="pause-coop" class="note hidden"><span data-i18n="html.bb252ebea2"></span></p>
+    <div id="pause-stats"></div>
+    <div id="pause-cast"></div>
+    <div id="pause-items" class="pause-items"></div>
+    <div id="pause-sound" class="sound-inline"></div>
+    <div class="row" style="justify-content:center">
+      <button id="btn-resume" class="btn gold"><span data-i18n="html.b8cb6f8bec"></span></button>
+      <button id="btn-pause-moves" class="btn" type="button" data-i18n="life.moves.open"></button>
+      <button id="btn-pause-settings" class="btn"><span data-i18n="html.9751f876e9"></span></button>
+      <button id="btn-quit" class="btn"><span data-i18n="html.64d73db9fc"></span></button>
+    </div>
+  </div>
+</section>
+
+<section id="scr-over" class="scr dim hidden">
+  <div class="box center" style="width:min(580px,100%)">
+    <h2 id="over-title"><span data-i18n="html.974105d34c"></span></h2>
+    <div id="over-content" tabindex="0" role="region" aria-labelledby="over-title">
+    <div id="over-stats" class="stats"></div>
+    <div id="over-runstats"></div>
+    <div id="over-eco" class="over-eco"></div>
+    <div id="over-rank" class="over-rank"></div>
+    </div>
+    <div class="row over-btns"><button id="btn-over-menu" class="btn ghost"><span data-i18n="end.menu"></span> · <kbd>Esc</kbd></button>
+    <button id="btn-again" class="btn gold"><span data-i18n="end.again"></span> · <kbd>Enter</kbd></button><button id="btn-share" class="btn hidden" type="button" data-i18n="tg.share"></button></div>
+  </div>
+</section>
+
+<!-- Generated data. -->
+<section id="scr-rift-intro" class="scr hidden" role="dialog" aria-modal="true" aria-labelledby="rift-intro-name" aria-describedby="rift-intro-fact">
+  <div class="rift-intro-card">
+    <div class="rift-intro-visual"><div class="rift-intro-orbit" aria-hidden="true"></div><div id="rift-intro-art"></div></div>
+    <div class="rift-intro-copy">
+      <p class="rift-intro-label" data-i18n="riftIntro.label"></p>
+      <h1 id="rift-intro-name"></h1>
+      <div id="rift-intro-types"></div>
+      <p id="rift-intro-shiny" class="hidden" data-i18n="riftIntro.shiny"></p>
+      <p id="rift-intro-fact" data-i18n="riftIntro.fact"></p>
+      <button id="rift-intro-enter" class="btn gold" data-i18n="riftIntro.enter"></button>
+      <p class="rift-intro-hint" data-i18n="riftIntro.hint"></p>
+    </div>
+  </div>
+</section>
+
+<section id="scr-atlas" class="scr hidden">
+ <div id="atlas-shell" class="atlas-shell" data-layout="type-grid-detail">
+  <header class="atlas-heading"><div><h1 data-i18n="atlas.title"></h1><p data-i18n="atlas.subtitle"></p></div><button id="atlas-back" class="btn" data-i18n="atlas.back"></button></header>
+  <div class="atlas-layout">
+   <aside class="atlas-browser">
+    <label for="atlas-search" data-i18n="atlas.search"></label><input id="atlas-search" type="search" autocomplete="off">
+    <div class="atlas-filter-row"><label for="atlas-type" data-i18n="atlas.type"></label><select id="atlas-type"></select><button id="atlas-reset" class="btn small" data-i18n="atlas.reset"></button></div>
+    <p id="atlas-results" role="status"></p><p id="atlas-empty" class="hidden" data-i18n="atlas.empty"></p><div id="atlas-list"></div>
+   </aside>
+   <p id="atlas-prompt" data-i18n="atlas.prompt"></p>
+   <article id="atlas-detail" class="hidden">
+    <button id="atlas-all-moves" class="btn small" data-i18n="atlas.allMoves"></button>
+    <div class="atlas-version-row"><h2 id="atlas-name" tabindex="-1"></h2><button id="atlas-version" class="btn small"></button></div><div id="atlas-badges"></div><p id="atlas-desc"></p>
+    <div id="atlas-demo-host"></div><div class="atlas-demo-row"><span data-i18n="atlas.demoNote"></span><button id="atlas-demo-toggle" class="btn small"></button></div>
+    <p class="atlas-note" data-i18n="atlas.powerNote"></p><dl id="atlas-params"></dl>
+    <h3 data-i18n="atlas.evolutionTitle"></h3><p id="atlas-evolution"></p>
+    <h3 data-i18n="atlas.compatibility"></h3><p id="atlas-access-note" class="atlas-note"></p>
+    <label for="atlas-access" data-i18n="atlas.availability"></label><select id="atlas-access"><option value="learns" data-i18n="atlas.learns"></option><option value="starts" data-i18n="atlas.starts"></option><option value="inherited" data-i18n="atlas.inherited"></option></select>
+    <label for="atlas-mon-search" data-i18n="atlas.monSearch"></label><input id="atlas-mon-search" type="search" autocomplete="off">
+    <ul id="atlas-compatible"></ul><p id="atlas-mon-empty" class="hidden" data-i18n="atlas.monEmpty"></p>
+    <div class="atlas-pagination"><button id="atlas-prev" class="btn small" data-i18n="atlas.previous"></button><span id="atlas-page" role="status"></span><button id="atlas-next" class="btn small" data-i18n="atlas.next"></button></div>
+    <p class="atlas-note" data-i18n="atlas.inheritanceNote"></p><h3 data-i18n="atlas.fusionTitle"></h3><p data-i18n="atlas.fusionNote"></p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="scr-regions" class="scr dim hidden"><div class="box regions-box">
+ <div class="row between"><h1 data-i18n="regions.title"></h1><button id="regions-back" class="btn" data-i18n="atlas.back"></button></div>
+ <p id="regions-help"></p><div id="regions-grid"></div>
+ <div class="row between regions-footer"><b id="regions-selected"></b><button id="regions-play" class="btn gold" data-i18n="regions.play"></button></div>
+</div></section>
+<section id="scr-map" class="scr dim hidden" role="dialog" aria-modal="true" aria-labelledby="map-title">
+  <div class="box map-box pt-frame">
+    <div class="row between"><h2 id="map-title" data-i18n="life.map.title"></h2><button id="map-close" class="btn small" type="button" data-i18n="life.close"></button></div>
+    <div class="map-wrap"><div class="map-stage"><canvas id="map-canvas" width="300" height="300"></canvas></div><ul id="map-legend" class="map-legend"></ul></div>
+    <p class="sub map-hint" data-i18n="life.map.hint"></p>
+    <p class="sub map-pick" data-i18n="life.map.pick"></p>
+  </div>
+</section>
+<!-- scripts:begin -->
+<script defer src="js/core/util.js"></script>
+<script defer src="js/core/proto-config.js"></script>
+<script defer src="js/core/i18n.js"></script>
+<script defer src="js/data/lang-en.js"></script>
+<script defer src="js/data/lang-desktop-download.js"></script>
+<script defer src="js/ui/desktop-download.js"></script>
+<script defer src="js/data/lang-en-mega319.js"></script>
+<script defer src="js/data/lang-en-b34.js"></script>
+<script defer src="js/data/lang-en-w3-dps.js"></script>
+<script defer src="js/data/lang-en-w3-heal-stats.js"></script>
+<script defer src="js/data/lang-w3-heal-stats.js"></script>
+<script defer src="js/data/lang-en-evo-branch.js"></script>
+<script defer src="js/data/lang-en-region-final.js"></script>
+<script defer src="js/data/lang-en-w4-6-damage-report.js"></script>
+<script defer src="js/data/lang-en-rift-levelup-qol.js"></script>
+<script defer src="js/data/lang-w4-6-damage-report.js"></script>
+<script defer src="js/data/lang-en-w4-2-missions.js"></script>
+<script defer src="js/data/lang-w4-2-missions.js"></script>
+<script defer src="js/data/lang-en-cast.js"></script>
+<script defer src="js/data/lang-en-w3-evolution-info.js"></script>
+<script defer src="js/data/lang-en-w3-ui-polish.js"></script>
+<script defer src="js/data/lang-en-w3-eggs.js"></script>
+<script defer src="js/data/lang-en-w3-password-login.js"></script>
+<script defer src="js/data/lang-en-cards.js"></script>
+<script defer src="js/data/lang-en-trainer-card.js"></script>
+<script defer src="js/data/lang-en-profile-v2.js"></script>
+<script defer src="js/data/lang-en-copies.js"></script>
+<script defer src="js/data/lang-en-ivev.js"></script>
+<script defer src="js/data/lang-en-w3-pc.js"></script>
+<script defer src="js/data/lang-en-ds30.js"></script>
+<script defer src="js/data/lang-en-1.1.js"></script>
+<script defer src="js/data/item-texts-en.js"></script>
+<script defer src="js/data/lang-en-hypno.js"></script>
+<script defer src="js/data/lang-en-coop-resume.js"></script>
+<script defer src="js/data/lang-en-sc-fusion.js"></script>
+<script defer src="js/data/lang-en-goals-fav.js"></script>
+<script defer src="js/data/lang-en-altars.js"></script>
+<script defer src="js/data/lang-en-map.js"></script>
+<script defer src="js/data/lang-en-1.2.js"></script>
+<script defer src="js/data/lang-en-profile-privacy.js"></script>
+<script defer src="js/data/lang-en-profile-p2.js"></script>
+<script defer src="js/data/lang-en-hud-hint.js"></script>
+<script defer src="js/data/lang-en-1.3.js"></script>
+<script defer src="js/data/lang-en-1.6.js"></script>
+<script defer src="js/data/lang-en-1.5.js"></script>
+<script defer src="js/data/lang-en-tgbot.js"></script>
+<script defer src="js/data/lang-en-1.1c.js"></script>
+<script defer src="js/data/lang-en-1.15.js"></script>
+<script defer src="js/data/lang-rarity-choice.js"></script>
+<script defer src="js/ui/rarity-choice.js"></script>
+<script defer src="js/data/lang-en-event.js"></script>
+<script defer src="js/data/lang-en-w4-3-target.js"></script>
+<script defer src="js/data/lang-clans-nick.js"></script>
+<script defer src="js/data/lang-clans-v2.js"></script>
+<script defer src="js/data/lang-menu-sub.js"></script>
+<script defer src="js/data/lang-wiki.js"></script>
+<script defer src="js/data/lang-endless.js"></script>
+<script defer src="js/data/lang-menu-shelf.js"></script>
+<script defer src="js/data/lang-en-w4-11-gacha-info.js"></script>
+<script defer src="js/data/lang-en-limited-mega.js"></script>
+<script defer src="js/data/lang-en-mega-region.js"></script>
+<script defer src="js/data/lang-en-mega-banner.js"></script>
+<script defer src="js/data/lang-en-limited-mega-menu.js"></script>
+<script defer src="js/data/lang-en-limited-mega-news.js"></script>
+<script defer src="js/data/lang-en-1413-news.js"></script>
+<script defer src="js/data/lang-en-changelog.js"></script>
+<script defer src="js/data/lang-changelog.js"></script>
+<script defer src="js/data/changelog.js"></script>
+<script defer src="js/data/lang-en-1418a-news.js"></script>
+<script defer src="js/data/lang-en-mega-mode-news.js"></script>
+<script defer src="js/data/lang-en-1410-news.js"></script>
+<script defer src="js/data/lang-en-1419-news.js"></script>
+<script defer src="js/data/lang-limited-mega-intl.js"></script>
+<script defer src="js/data/lang-mega-signatures-intl.js"></script>
+<script defer src="js/data/lang-en-w3-event-dex.js"></script>
+<script defer src="js/data/lang-en-w3-not-counted.js"></script>
+<script defer src="js/data/lang-en-profile-stats.js"></script>
+<script defer src="js/data/lang-en-w3-researched.js"></script>
+<script defer src="js/data/lang-en-hw26-closed.js"></script>
+<script defer src="js/data/regions.js"></script>
+<script defer src="js/core/settings.js"></script>
+<script defer src="js/systems/w4-9-presentation.js"></script>
+<script defer src="js/data/lang-en-w4-9-accessibility.js"></script>
+<script defer src="js/core/tg.js"></script>
+<script defer src="js/data/music.js"></script>
+<script defer src="js/data/pokedex.js"></script>
+<script defer src="js/data/sprites-meta.js"></script>
+<script defer src="js/data/sprites-forms.js"></script>
+<script defer src="js/data/sprites-sc-forms.js"></script>
+<!-- Core modules. -->
+<script defer src="js/core/firebase-config.js"></script>
+<script defer src="js/core/db.js"></script>
+<script defer src="js/ui/w3-11-password-account.js"></script>
+<script defer src="js/core/cloud.js"></script>
+<script defer src="js/ui/extraction-loader.js"></script>
+<script defer src="js/core/account-link.js"></script>
+<script defer src="js/ui/discord-link-ui.js"></script>
+<script defer src="js/ui/social-follow-ui.js"></script>
+<script defer src="js/core/audio.js"></script>
+<script defer src="js/core/input.js"></script>
+<script defer src="js/core/gamepad.js"></script>
+<script defer src="js/core/touch.js"></script>
+<script defer src="js/core/sprites.js"></script>
+<script defer src="js/core/camera.js"></script>
+<!-- Game data. -->
+<script defer src="js/data/moves.js"></script>
+<script defer src="js/data/moves12.js"></script>
+<script defer src="js/data/moves12-register.js"></script>
+<script defer src="js/data/types.js"></script>
+<script defer src="js/data/starters.js"></script>
+<script defer src="js/data/evolutions.js"></script>
+<script defer src="js/ui/evolution-hint.js"></script>
+<script defer src="js/ui/w3-13-evolution-info.js"></script>
+<script defer src="js/data/atlas.js"></script>
+<script defer src="js/data/eggs.js"></script>
+<script defer src="js/data/enemies.js"></script>
+<script defer src="js/data/event-halloween.js"></script>
+<script defer src="js/data/mega-pack3-release.js"></script>
+<script defer src="js/data/mega-extra-forms.js"></script>
+<script defer src="js/data/megas.js"></script>
+<script defer src="js/data/mega-pack2-art.js"></script>
+<script defer src="js/data/mega-pack2.js"></script>
+<script defer src="js/data/mega-collection-catalog.js"></script>
+<script defer src="js/data/limited-mega-pack2.js"></script>
+<script defer src="js/data/limited-mega.js"></script>
+<script defer src="js/data/mega-region-pools.js"></script>
+<script defer src="js/data/upgrades.js"></script>
+<script defer src="js/data/species-upgrades.js"></script>
+<script defer src="js/data/items.js"></script>
+<script defer src="js/data/item-art.js"></script>
+<script defer src="js/data/missions.js"></script>
+<script defer src="js/data/achievements.js"></script>
+<script defer src="js/data/news.js"></script>
+<!-- World. -->
+<script defer src="js/world/tiles.js"></script>
+<script defer src="js/world/world.js"></script>
+<!-- Entities. -->
+<script defer src="js/entities/vfx.js"></script>
+<script defer src="js/data/vfx-sheets.js"></script>
+<script defer src="js/entities/fx-sheets.js"></script>
+<script defer src="js/entities/fx.js"></script>
+<script defer src="js/entities/projectile.js"></script>
+<script defer src="js/entities/enemy.js"></script>
+<script defer src="js/entities/pickup.js"></script>
+<script defer src="js/entities/fx-moves.js"></script>
+<script defer src="js/entities/mega-323-fx.js"></script>
+<script defer src="js/entities/mega-signature-fx.js"></script>
+<script defer src="js/entities/mega-142-scene.js"></script>
+<script defer src="js/data/mega-release-flags.js"></script>
+<script defer src="js/entities/mega-208-scene.js"></script>
+<script defer src="js/entities/mega-227-scene.js"></script>
+<script defer src="js/entities/mega-302-recipe.js"></script>
+<script defer src="js/entities/mega-302-scene.js"></script>
+<script defer src="js/entities/mega-65-scene.js"></script>
+<script defer src="js/entities/mega-80-fx.js"></script>
+<script defer src="js/entities/mega-80-scene.js"></script>
+<script defer src="js/entities/mega-362-fx.js"></script>
+<script defer src="js/entities/mega-362-scene.js"></script>
+<script defer src="js/entities/mega-248-scene.js"></script>
+<script defer src="js/entities/mega-94-recipe.js"></script>
+<script defer src="js/entities/mega-94-scene.js"></script>
+<script defer src="js/entities/mega-282-recipe.js"></script>
+<script defer src="js/entities/mega-282-scene.js"></script>
+<script defer src="js/entities/mega-229-recipe.js"></script>
+<script defer src="js/entities/mega-229-legacy-scene.js"></script>
+<script defer src="js/entities/mega-229-scene.js"></script>
+<script defer src="js/entities/mega-115-scene.js"></script>
+<script defer src="js/entities/mega-150-scene.js"></script>
+<script defer src="js/entities/mega-gallery/recipe-303.js"></script>
+<script defer src="js/entities/mega-gallery/recipe-334.js"></script>
+<script defer src="js/entities/mega-gallery/recipe-354.js"></script>
+<script defer src="js/entities/mega-gallery/recipe-359.js"></script>
+<script defer src="js/entities/mega-gallery/recipe-380.js"></script>
+<script defer src="js/entities/mega-gallery/recipe-381.js"></script>
+<script defer src="js/entities/mega-gallery-scene.js"></script>
+<script defer src="js/entities/mega-381-scene.js"></script>
+<script defer src="js/entities/mega-380-recipe.js"></script>
+<script defer src="js/entities/mega-380-scene.js"></script>
+<script defer src="js/entities/mega-extra-scene.js"></script>
+<script defer src="js/entities/mega-live-scene.js"></script>
+<script defer src="js/entities/mega-382-recipe.js"></script>
+<script defer src="js/entities/mega-383-recipe.js"></script>
+<script defer src="js/entities/mega-384-recipe.js"></script>
+<script defer src="js/entities/mega-719-recipe.js"></script>
+<script defer src="js/entities/mega-382-scene.js"></script>
+<script defer src="js/entities/mega-383-scene.js"></script>
+<script defer src="js/entities/mega-384-scene.js"></script>
+<script defer src="js/entities/mega-719-scene.js"></script>
+<script defer src="js/entities/mega-310-recipe.js"></script>
+<script defer src="js/entities/mega-310-scene.js"></script>
+<script defer src="js/entities/mega-428-recipe.js"></script>
+<script defer src="js/entities/mega-428-scene.js"></script>
+<script defer src="js/entities/mega-448-scene.js"></script>
+<script defer src="js/entities/mega-475-scene.js"></script>
+<script defer src="js/entities/mega-6-scene.js"></script>
+<script defer src="js/entities/mega-530-recipe.js"></script>
+<script defer src="js/entities/mega-530-scene.js"></script>
+<script defer src="js/entities/mega-323-scene.js"></script>
+<script defer src="js/entities/mega-254-scene.js"></script>
+<script defer src="js/entities/mega-491-scene.js"></script>
+<script defer src="js/entities/mega-780-scene.js"></script>
+<script defer src="js/entities/mega-807-scene.js"></script>
+<script defer src="js/entities/mega-691-scene.js"></script>
+<script defer src="js/entities/mega-978-scene.js"></script>
+<script defer src="js/entities/mega-719-storm-scene.js"></script>
+<script defer src="js/entities/mega-701-scene.js"></script>
+<script defer src="js/data/mega-signatures/c6.js"></script>
+<script defer src="js/data/mega-signatures/c9.js"></script>
+<script defer src="js/data/mega-signatures/mf362.js"></script>
+<script defer src="js/data/mega-signatures/mf282.js"></script>
+<script defer src="js/data/mega-signatures/mf227.js"></script>
+<script defer src="js/data/mega-signatures/mf302.js"></script>
+<script defer src="js/data/mega-signatures/m2.js"></script>
+<script defer src="js/data/mega-signatures/m2b.js"></script>
+<script defer src="js/data/mega-signatures/mf382.js"></script>
+<script defer src="js/data/mega-signatures/mf383.js"></script>
+<script defer src="js/data/mega-signatures/mf384.js"></script>
+<script defer src="js/data/mega-signatures/mf719.js"></script>
+<script defer src="js/data/mega-signatures/q4.js"></script>
+<script defer src="js/data/mega-signatures/mf530.js"></script>
+<script defer src="js/data/mega-signatures/m323.js"></script>
+<script defer src="js/data/mega-signatures/mf254.js"></script>
+<script defer src="js/data/mega-signatures/mf491.js"></script>
+<script defer src="js/data/mega-signatures/mf780.js"></script>
+<script defer src="js/data/mega-signatures/mf807.js"></script>
+<script defer src="js/data/mega-signatures/mf691.js"></script>
+<script defer src="js/data/mega-signatures/mf978.js"></script>
+<script defer src="js/data/mega-signatures/mf701.js"></script>
+<script defer src="js/data/passives-draft.js"></script>
+<script defer src="js/systems/mega-passives-hooks.js"></script>
+<script defer src="js/data/coop-mega-passives.js"></script>
+<script defer src="js/systems/coop-mega-passives.js"></script>
+<script defer src="js/systems/mega-signatures.js"></script>
+<script defer src="js/systems/mega-moon-282.js"></script>
+<script defer src="js/systems/mega-gameplay.js"></script>
+<script defer src="js/systems/mega-530-gameplay.js"></script>
+<script defer src="js/systems/mega-302-gameplay.js"></script>
+<script defer src="js/systems/mega-428-gameplay.js"></script>
+<script defer src="js/systems/mega-229-gameplay.js"></script>
+<script defer src="js/entities/mega-319-recipe.js"></script>
+<script defer src="js/systems/mega-aqua-jet-319.js"></script>
+<script defer src="js/systems/mega-whirlwind-227.js"></script>
+<script defer src="js/entities/mega-150-recipe.js"></script>
+<script defer src="js/systems/mega-psywave-150.js"></script>
+<script defer src="js/systems/mega-eruption-323.js"></script>
+<script defer src="js/systems/mega-rockslide-115.js"></script>
+<script defer src="js/systems/mega-94-shadow.js"></script>
+<script defer src="js/systems/mega-blast-burn-6.js"></script>
+<script defer src="js/systems/mega-fang-310.js"></script>
+<script defer src="js/data/mega-208-footprints.js"></script>
+<script defer src="js/entities/mega-208-gameplay-scene.js"></script>
+<script defer src="js/systems/mega-crystal-208.js"></script>
+<script defer src="js/entities/mega-142-recipe.js"></script>
+<script defer src="js/systems/mega-rockblast-142.js"></script>
+<script defer src="js/systems/mega-aura-sphere-448.js"></script>
+<script defer src="js/systems/mega-psycho-cut-475.js"></script>
+<script defer src="js/systems/mega-jewel-719.js"></script>
+<script defer src="js/systems/mega-solar-blade-254.js"></script>
+<script defer src="js/systems/mega-nightmare-491.js"></script>
+<script defer src="js/systems/mega-boomburst-780.js"></script>
+<script defer src="js/systems/mega-plasma-fists-807.js"></script>
+<script defer src="js/systems/mega-poison-powder-691.js"></script>
+<script defer src="js/systems/mega-taunt-978.js"></script>
+<script defer src="js/systems/mega-diamond-storm-719.js"></script>
+<script defer src="js/systems/mega-flying-press-701.js"></script>
+<script defer src="js/systems/mega-luster-381.js"></script>
+<script defer src="js/systems/mega-origin-382.js"></script>
+<script defer src="js/systems/mega-precipice-383.js"></script>
+<script defer src="js/systems/mega-ascent-384.js"></script>
+<script defer src="js/systems/mega-play-rough-303.js"></script>
+<script defer src="js/systems/mega-sound-wave-334.js"></script>
+<script defer src="js/systems/mega-shadow-claw-354.js"></script>
+<script defer src="js/systems/mega-night-slash-359.js"></script>
+<script defer src="js/systems/mega-mist-380.js"></script>
+<script defer src="js/systems/mega-blizzard-362.js"></script>
+<script defer src="js/systems/mega-psychic-65.js"></script>
+<script defer src="js/systems/mega-shell-80.js"></script>
+<script defer src="js/systems/mega-crunch-248.js"></script>
+<script defer src="js/systems/stats.js"></script>
+<script defer src="js/core/sim-clock.js"></script>
+<script defer src="js/systems/combat12.js"></script>
+<script defer src="js/entities/player.js"></script>
+<!-- Systems. -->
+<script defer src="js/systems/mega-gengar-move.js"></script>
+<script defer src="js/systems/mega-pack2-moves.js"></script>
+<script defer src="js/systems/combat.js"></script>
+<script defer src="js/ui/moves12-art.js"></script>
+<script defer src="js/systems/moves12-bridge.js"></script>
+<script defer src="js/systems/cast-mode.js"></script>
+<script defer src="js/systems/spawner.js"></script>
+<script defer src="js/systems/event-mode.js"></script>
+<script defer src="js/data/endless-config.js"></script>
+<script defer src="js/systems/endless.js"></script>
+<script defer src="js/data/region-dex.js"></script>
+<script defer src="js/systems/region-rewards.js"></script>
+<script defer src="js/systems/levelup.js"></script>
+<script defer src="js/systems/autopick.js"></script>
+<script defer src="js/systems/run-stats.js"></script>
+<script defer src="js/systems/copies.js"></script>
+<script defer src="js/systems/gacha.js"></script>
+<script defer src="js/systems/limited-merge.js"></script>
+<script defer src="js/systems/limited-mega.js"></script>
+<script defer src="js/systems/mega-region.js"></script>
+<script defer src="js/systems/limited-clock.js"></script>
+<script defer src="js/systems/eggs.js"></script>
+<script defer src="js/systems/interact.js"></script>
+<script defer src="js/systems/economy.js"></script>
+<script defer src="js/systems/run-items.js"></script>
+<script defer src="js/systems/research.js"></script>
+<script defer src="js/data/c8-mega-locales.js"></script>
+<script defer src="js/data/lang-en-gift.js"></script>
+<script defer src="js/data/lang-en-seasons.js"></script>
+<script defer src="js/systems/mega.js"></script>
+<script defer src="js/systems/mega-mode.js"></script>
+<script defer src="js/data/lang-en-mega-mode.js"></script>
+<script defer src="js/data/lang-en-mega-m2.js"></script>
+<script defer src="js/data/lang-en-ko-mega.js"></script>
+<script defer src="js/systems/ko-mega.js"></script>
+<script defer src="js/ui/mega-mode-ui.js"></script>
+<script defer src="js/ui/mega-mode-dev.js"></script>
+<script defer src="js/systems/c8-coop-mega-client.js"></script>
+<script defer src="js/systems/c8-mega-ledger-adapter.js"></script>
+<script defer src="js/systems/mega-collection.js"></script>
+<script defer src="js/systems/mega-region-client.js"></script>
+<script defer src="js/ui/mega-visual-assets.js"></script>
+<script defer src="js/data/mega-scene.js"></script>
+<script defer src="js/data/mega-pack2-scenes.js"></script>
+<script defer src="js/data/mega-new-forms.js"></script>
+<script defer src="js/data/mega-extra-forms-client.js"></script>
+<script defer src="js/ui/mega-evolution-fx.js"></script>
+<script defer src="js/ui/mega-field-pixelfx.js"></script>
+<script defer src="js/ui/mega-field-fx.js"></script>
+<script defer src="js/data/lang-en-mega-field.js"></script>
+<script defer src="js/data/lang-en-mega-discover.js"></script>
+<script defer src="js/ui/mega-discover-ui.js"></script>
+<script defer src="js/ui/c8-mega-calendar-ui.js"></script>
+<script defer src="js/data/lang-en-mega-menu.js"></script>
+<script defer src="js/data/lang-en-solo-run.js"></script>
+<script defer src="js/data/lang-en-mega-pack2.js"></script>
+<script defer src="js/data/lang-en-dex-mega.js"></script>
+<script defer src="js/ui/mega-menu-ui.js"></script>
+<script defer src="js/systems/balls.js"></script>
+<script defer src="js/systems/map-objects.js"></script>
+<script defer src="js/systems/rift.js"></script>
+<script defer src="js/data/boss-final.js"></script>
+<script defer src="js/systems/boss-encounter.js"></script>
+<script defer src="js/systems/boss-view.js"></script>
+<script defer src="js/systems/boss-final.js"></script>
+<script defer src="js/systems/judgment.js"></script>
+<script defer src="js/systems/events.js"></script>
+<script defer src="js/systems/weather.js"></script>
+<script defer src="js/systems/pathing.js"></script>
+<script defer src="js/systems/progress.js"></script>
+<script defer src="js/systems/stars.js"></script>
+<script defer src="js/systems/ivev.js"></script>
+<script defer src="js/systems/mastery.js"></script>
+<script defer src="js/systems/hazards.js"></script>
+<!-- Networking, friends, rooms, co-op and leaderboard. -->
+<script defer src="js/net/social.js"></script>
+<script defer src="js/net/signups.js"></script>
+<script defer src="js/net/signal.js"></script>
+<script defer src="js/net/coop-metrics.js"></script>
+<script defer src="js/net/net.js"></script>
+<script defer src="js/net/coop.js"></script>
+<script defer src="js/net/ranking.js"></script>
+<script defer src="js/net/ping.js"></script>
+<script defer src="js/net/server.js"></script>
+<script defer src="js/net/region-final.js"></script>
+<script defer src="js/net/run-clear.js"></script>
+<script defer src="js/net/sc-fusion.js"></script>
+<script defer src="js/core/sc-save.js"></script>
+<script defer src="js/data/sc-cosmetics-data.js"></script>
+<script defer src="js/data/sc-cosmetics-keys-en.js"></script>
+<script defer src="js/data/sc-cosmetics-model.js"></script>
+<script defer src="js/ui/sc-cosmetics-view.js"></script>
+<script defer src="js/systems/sc-look.js"></script>
+<script defer src="js/ui/sc-fusion-tab.js"></script>
+<!-- Interface. -->
+<script defer src="js/ui/icons.js"></script>
+<script defer src="js/ui/ui.js"></script>
+<script defer src="js/ui/top3-badge.js"></script>
+<script defer src="js/ui/cast-ui.js"></script>
+<script defer src="js/ui/hud-band.js"></script>
+<script defer src="js/ui/hud.js"></script>
+<script defer src="js/ui/hud-map.js"></script>
+<script defer src="js/ui/ko-mega-ui.js"></script>
+<script defer src="js/ui/ko-mega-fx.js"></script>
+<script defer src="js/ui/map-legend.js"></script>
+<script defer src="js/ui/hud-eco.js"></script>
+<script defer src="js/ui/item-icons.js"></script>
+<script defer src="js/ui/pick-ui.js"></script>
+<script defer src="js/systems/evo-branch.js"></script>
+<script defer src="js/ui/lab-ui.js"></script>
+<script defer src="js/ui/start-move-ui.js"></script>
+<script defer src="js/systems/w4-8-pc-bulk.js"></script>
+<script defer src="js/ui/w4-8-pc-bulk-ui.js"></script>
+<script defer src="js/ui/upgrades-ui.js"></script>
+<script defer src="js/ui/research-ui.js"></script>
+<script defer src="js/ui/login.js"></script>
+<script defer src="js/ui/w3-11-password-ui.js"></script>
+<script defer src="js/ui/test.js"></script>
+<script defer src="js/ui/w3-5-event-dex.js"></script>
+<script defer src="js/ui/w3-10-researched.js"></script>
+<script defer src="js/ui/mega-dex-ui.js"></script>
+<script defer src="js/ui/menu.js"></script>
+<script defer src="js/ui/ui-v2.js"></script>
+<script defer src="js/ui/slots.js"></script>
+<script defer src="js/ui/w4-3-target-ui.js"></script>
+<script defer src="js/ui/w4-11-gacha-info.js"></script>
+<script defer src="js/ui/mega-region-ui.js"></script>
+<script defer src="js/ui/gacha-ui.js"></script>
+<script defer src="js/ui/limited-mega-ui.js"></script>
+<script defer src="js/ui/limited-mega-pack2-ui.js"></script>
+<script defer src="js/ui/eggs-ui.js"></script>
+<script defer src="js/ui/mastery-ui.js"></script>
+<script defer src="js/ui/types-chart.js"></script>
+<script defer src="js/ui/atlas-ui.js"></script>
+<script defer src="js/data/lang-en-w4-7-pc.js"></script>
+<script defer src="js/data/lang-en-pc-d6.js"></script>
+<script defer src="js/systems/w4-7-pc-details.js"></script>
+<script defer src="js/ui/pc-ui.js"></script>
+<script defer src="js/ui/regions-ui.js"></script>
+<script defer src="js/ui/w4-6-damage-report.js"></script>
+<script defer src="js/ui/run-ui.js"></script>
+<script defer src="js/systems/run-history.js"></script>
+<script defer src="js/ui/run-history-ui.js"></script>
+<script defer src="js/ui/rift-intro.js"></script>
+<script defer src="js/ui/social-ui.js"></script>
+<script defer src="js/ui/ranking-ui.js"></script>
+<script defer src="js/ui/mod-ui.js"></script>
+<script defer src="js/ui/goals-ui.js"></script>
+<script defer src="js/data/lang-en-bug-report.js"></script>
+<script defer src="js/ui/bug-report-ui.js"></script>
+<script defer src="js/ui/settings-ui.js"></script>
+<script defer src="js/ui/gamepad-ui.js"></script>
+<script defer src="js/data/lang-en-w4-1-rank.js"></script>
+<script defer src="js/data/lang-en-board-labels.js"></script>
+<script defer src="js/systems/w4-1-trainer-rank.js"></script>
+<script defer src="js/ui/trainer-card.js"></script>
+<script defer src="js/ui/profile-v2.js"></script>
+<script defer src="js/ui/online-ui.js"></script>
+<script defer src="js/ui/coop-leaderboard.js"></script>
+<script defer src="js/ui/podium-anim.js"></script>
+<script defer src="js/ui/trade-ui.js"></script>
+<script defer src="js/ui/friends-ui.js"></script>
+<script defer src="js/ui/menu-tile-cache.js"></script>
+<script defer src="js/ui/panel-switch.js"></script>
+<script defer src="js/net/clans.js"></script>
+<script defer src="js/ui/clans-ui.js"></script>
+<script defer src="js/ui/clans-board-ui.js"></script>
+<script defer src="js/ui/seasons-ui.js"></script>
+<script defer src="js/ui/daily-ui.js"></script>
+<script defer src="js/ui/endless-ui.js"></script>
+<script defer src="js/data/lang-en-daily-calendar.js"></script>
+<script defer src="js/data/lang-en-autopick.js"></script>
+<script defer src="js/data/lang-en-social-menu.js"></script>
+<script defer src="js/data/lang-145b-social-sub.js"></script>
+<script defer src="js/ui/daily-calendar-ui.js"></script>
+<script defer src="js/ui/social-menu.js"></script>
+<script defer src="js/ui/unified-ui.js"></script>
+<script defer src="js/ui/menu-shelf.js"></script>
+<script defer src="js/ui/event-theme.js"></script>
+<script defer src="js/ui/gengar-cave-ui.js"></script>
+<script defer src="js/ui/news-ui.js"></script>
+<script defer src="js/ui/changelog-ui.js"></script>
+<script defer src="js/ui/contact-ui.js"></script>
+<script defer src="js/ui/lang-menu.js"></script>
+<script defer src="js/ui/moves-ui.js"></script>
+<script defer src="js/core/updater.js"></script>
+<!-- Co-op interface: the optional lobby, its projections and the entry button. The transport (js/net/coop.js)
+     is loaded with the network modules; these files only present what it exposes and add no simulation. -->
+<script defer src="js/ui/coop-i18n.js"></script>
+<script defer src="js/ui/coop-diag.js"></script>
+<script defer src="js/ui/coop-preferences.js"></script>
+<script defer src="js/ui/coop-render.js"></script>
+<script defer src="js/ui/coop-hud.js"></script>
+<script defer src="js/ui/coop-v1.js"></script>
+<script defer src="js/ui/coop-spectator.js"></script>
+<script defer src="js/ui/coop-lobby.js"></script>
+<script defer src="js/ui/coop-provider.js"></script>
+<script defer src="js/net/coop-board-client.js"></script>
+<script defer src="js/ui/coop-entry.js"></script>
+<!-- Duel mode (DS-18 sidecar): transport, opponent window, screens, tables and the entry button. Optional: without the
+     flag the entry asks /api/duel/config once, hides itself and loads neither the dictionary nor the stylesheet. -->
+<script defer src="js/net/duel.js"></script>
+<script defer src="js/ui/duel-hud.js"></script>
+<script defer src="js/ui/duel-table.js"></script>
+<script defer src="js/ui/duel-find.js"></script>
+<script defer src="js/ui/duel-entry.js"></script>
+<script defer src="js/ui/duel-rewards.js"></script>
+<!-- Chat v1: transport and the menu/in-run panel. Loaded after the shared UI modules it reads; the dictionary and the stylesheet are loaded on demand by chat-ui.js. -->
+<script defer src="js/net/chat.js"></script>
+<script defer src="js/ui/chat-ui.js"></script>
+<script defer src="js/ui/chat-hud.js"></script>
+<!-- Gift campaigns (P1 #6): transport and the menu plaque/window. The server flag turns it off. The visual is the
+     delivered VFX Gift package (assets/gift, css/gift.css); media playback never grants or acknowledges a reward. -->
+<script defer src="js/net/gift.js"></script>
+<script defer src="js/ui/gift-ui.js"></script>
+<!-- Game. -->
+<script defer src="js/systems/c8-mega-claims-client.js"></script>
+<script defer src="js/game.js"></script>
+<script defer src="js/systems/solo-run-codec.js"></script>
+<script defer src="js/systems/solo-run.js"></script>
+<script defer src="js/main.js"></script>
+<!-- scripts:end -->
+</body>
+</html>

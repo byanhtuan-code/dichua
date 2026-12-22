@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "flag": "EXTRACTION_ENABLED",
+  "defaultEnabled": false,
+  "assets": [
+    {
+      "path": "art/b11/gear-cell-44x44-n2.png",
+      "sha256": "58c9252ee2bce3f6708382e7adb680427d31a12fdbed880e1f95540bddb73733",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/gear-cell-44x44-n2.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/gear-cell-44x44-n2@2x.png",
+      "sha256": "660828153e3a3c80e57f9445685ff5fc0700041f018f69bb867b3d84722a8137",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/gear-cell-44x44-n2@2x.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/gear-silhouette-body-44x44.png",
+      "sha256": "58e393503657b122bdd9b4ab35fa2968210a56297566223831b3f70ef94ffa40",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/gear-silhouette-body-44x44.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/gear-silhouette-body-44x44@2x.png",
+      "sha256": "ad85d2c3178cd3f4d3dc137730632fbf47eadca78dbe6608457b5fc7b98d1037",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/gear-silhouette-body-44x44@2x.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/gear-silhouette-feet-44x44.png",
+      "sha256": "33727614975e488d82013de05ffe8841cb0c94c425f1d635a0cb4bd75fccc9e4",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/gear-silhouette-feet-44x44.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/gear-silhouette-feet-44x44@2x.png",
+      "sha256": "2e39ac91b339c71de26e3ef021730bc404c150a0f80abdb4a85d92284a866302",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/gear-silhouette-feet-44x44@2x.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/gear-silhouette-head-44x44.png",
+      "sha256": "03e6bb43783c83f7b804a5b4c5f1caef3681b198425afa425ad5a07742c35dd3",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/gear-silhouette-head-44x44.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/gear-silhouette-head-44x44@2x.png",
+      "sha256": "0ea56984fad0e88d8f34ca3e967ac4e1636ec9430535a90aa0911dbbaacf5535",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/gear-silhouette-head-44x44@2x.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/gear-silhouette-tool-44x44.png",
+      "sha256": "72ff176d2e1dba45526c3bd3bf4563cca411f438efd7706b04e0cd2ca5a475e3",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/gear-silhouette-tool-44x44.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/gear-silhouette-tool-44x44@2x.png",
+      "sha256": "8d65c3f99f5fc5f29c2f31db268d7fe048f2ef1e6445a9066a3f92d3528aaac6",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/gear-silhouette-tool-44x44@2x.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/inv-panel-frame-9slice-48x48.png",
+      "sha256": "3e2cafa49a80ae47783f2ea1dd1f6c4dfbd8263e64cc0db660ce6bbf4370e8a1",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/inv-panel-frame-9slice-48x48.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/inv-panel-frame-9slice-48x48@2x.png",
+      "sha256": "93d84accfd2a955be880adec066bbb3b91c4d87f02915fbf713e718e74b770ab",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/inv-panel-frame-9slice-48x48@2x.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/inv-slot-44x44-n3.png",
+      "sha256": "8c39d8f92501e1c939a82d3230354463d73895a6afe45d68dca2a04fb116a6a2",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/inv-slot-44x44-n3.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/inv-slot-44x44-n3@2x.png",
+      "sha256": "30ba32a73eb080d9bbb336627f805b2b2df182ea103f9121d858ec5375bd114c",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/inv-slot-44x44-n3@2x.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/pocket-slot-44x44-n2.png",
+      "sha256": "b0c5472e1bdcec72cbc4b7efa54585ed3e44eae05c5674ac3ec0645d5a84f09d",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/pocket-slot-44x44-n2.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/pocket-slot-44x44-n2@2x.png",
+      "sha256": "1cbe6dc36649572f571370f2bb37675c914e3be00a13f3b27607278a1eed51b0",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/pocket-slot-44x44-n2@2x.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/shield-icon-12x12.png",
+      "sha256": "0bb7c39dcfab9be53a64732062204d732f0d6ac64dc6d84a1bd05d15e76b7f44",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/shield-icon-12x12.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b11/shield-icon-12x12@2x.png",
+      "sha256": "3f25c8fa05fbada93a601c6757ab09f99511cab4d5a4c2ad20bef7a1d9a76519",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b11/shield-icon-12x12@2x.png",
+      "gate": "controller-v3-extraction-v28-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b2/flight-notch-current.png",
+      "sha256": "dee2a682e04d6802edc2805db7c7936a663a6d9653de1beff39364865ccc9964",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b2/flight-notch-current.png",
+      "gate": "controller-v3-extraction-v18-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b2/flight-notch-lit.png",
+      "sha256": "170d41686fcea16a3d3996cf5fc63520cef6da067f070fba21fa4fbc8ac505ff",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b2/flight-notch-lit.png",
+      "gate": "controller-v3-extraction-v18-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b2/flight-notch-off.png",
+      "sha256": "517133ef9f2c81b26679cd772a452bf8454f65ddf5521f2895d62ab8c529b904",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b2/flight-notch-off.png",
+      "gate": "controller-v3-extraction-v18-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-00.png",
+      "sha256": "9831e578e384067d12908524f1416c468665527c18a87518c4aac5e00f92ada8",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-00.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-01.png",
+      "sha256": "fb7f8b3e08ab6cc6eeb1dd4b95ddaa2206744adbbfa8da725a69d6f207e50479",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-01.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-02.png",
+      "sha256": "cc7c1deaef038e578d02d3633a7c2148cfeedb4366ffb29596fe13f9a29eb4a0",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-02.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-03.png",
+      "sha256": "73c6939c326c21d5bd752cf37aee4016c4d68e9f66aaadb58ba4b79631574ee7",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-03.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-04.png",
+      "sha256": "49c2f8e1a619e1c5f6821cd3f165dabd1258a243f9d078671f0cf0913325c854",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-04.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-05.png",
+      "sha256": "8ce4abd89b225a8c6d38ad27ddd1a5fdf164a4ab826b3ff73385a1f7bbe5a4e3",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-05.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-06.png",
+      "sha256": "1474462f4372f6b2a52047a151ce43cbb47a117a108fdc6310988de49aca800c",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-06.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-07.png",
+      "sha256": "b03ba8b2c7cfce8e78de1f84fb48f5d610a07c86ce29f6f6cc8e288a90a7bc5e",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-07.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-08.png",
+      "sha256": "fd7eb382b0e773397f256f90e2fbdb0437563e5455ae51ee073155b7899803d8",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-08.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-09.png",
+      "sha256": "56ceb60e16b56bb8f1e3d9e7ed7d1a01da5afe73d4efdf87a5c1faeacd7606f7",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-09.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-10.png",
+      "sha256": "e3d3ae64bfcd5b2a42a57fa80d25ba3cae83384b3bf1966392e9291f0d21ba5b",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-10.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-11.png",
+      "sha256": "2ab34d18ed45f62a1de6ff905a07861d089eaa3afe33cbf77fff86648a77d716",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-11.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b3/hold-ring-12.png",
+      "sha256": "663d531087572fc1ec21cb5cc63a23fec171f865404e74a73feab8882a499a6d",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b3/hold-ring-12.png",
+      "gate": "controller-v3-extraction-v22-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b5/zone-map-compass-plate-16x16-n2.png",
+      "sha256": "5fc234f9c29253fc03d1f0d00073e0599625e4467a89ce363d68dff3b3cbbb03",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b5/zone-map-compass-plate-16x16-n2.png",
+      "gate": "controller-v3-extraction-v32-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b5/zone-map-compass-plate-16x16-n2@2x.png",
+      "sha256": "7a6a4d077b3342eeb5842002dc9cac003618a2d3a5b7e432e8c35cc8cde1b638",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b5/zone-map-compass-plate-16x16-n2@2x.png",
+      "gate": "controller-v3-extraction-v32-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b5/zone-map-frame-9slice-v2.png",
+      "sha256": "e1c3c401c5ac8336dc6b3781a3aee098f94de62ead7264aeb81203c557090b3c",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b5/zone-map-frame-9slice-v2.png",
+      "gate": "controller-v3-extraction-v32-20261113/VERDICT.md"
+    },
+    {
+      "path": "art/b5/zone-map-frame-9slice-v2@2x.png",
+      "sha256": "c0a32afd62ee5eafa252ff33e72a075f398d16ab7b8f567478c8faaf68ff230c",
+      "source": "c5v32-extraction-b-packages-20261113/overlay/art/b5/zone-map-frame-9slice-v2@2x.png",
+      "gate": "controller-v3-extraction-v32-20261113/VERDICT.md"
+    },
+    {
+      "path": "assets/extraction/items/crate-24.png",
+      "sha256": "50761fac71e67fbabb3764e04e6a0c1ec4d0d3d8ac6abf0e20789ec4da1e11b0",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/crate-24.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/crate-32.png",
+      "sha256": "f262fe0d78206ecbb98e81c55783eff8280c6f895de1507c82c4c48ddc525654",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/crate-32.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/crate-48.png",
+      "sha256": "22a016d694096a1e5999537c3585ebb374f29843bf16145cc7248310f9bfa9a6",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/crate-48.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/crate-64.png",
+      "sha256": "7b893cd4446bb7afb1e7c42246626f474ab98db9b99027ed524c0bf34b0842a4",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/crate-64.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/flare-24.png",
+      "sha256": "a35977b8a2a518d23f591e7a91a7e688afdd349b10c47ebd7ae14ba36035a76a",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/flare-24.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/flare-32.png",
+      "sha256": "c690ec9cd2a4bfcdd8a5b6aab953996b54370efa764783047aeb41ddd03b5021",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/flare-32.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/flare-48.png",
+      "sha256": "d0c3ec77819ab97aca29b8d29baa864e0215396af2d295e0e377a5ff679ffbc0",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/flare-48.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/flare-64.png",
+      "sha256": "5adb743a793828f201602719c58b1afa3424b12fb0d5af75e4efe6ac8c179799",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/flare-64.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/ration-24.png",
+      "sha256": "7e5bf3f83e5e53e5b95c850f9c46c974b2959259be2cc1152a2bd643d88ab942",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/ration-24.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/ration-32.png",
+      "sha256": "70f991786aef5cdcc5f05111e83f0c5f91d277f1c59d3be441a5ab1d69cfea56",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/ration-32.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/ration-48.png",
+      "sha256": "da58b1bfac4a1a689f1e63a2a2f1119097d46758146536a7e96d6f399be33785",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/ration-48.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/ration-64.png",
+      "sha256": "4b31df6954ac5995e886efbb2895038d9c5773326ca7b534a009ac0913791aa2",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/ration-64.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/supply-24.png",
+      "sha256": "6b77a97c409d8ab55d1923436725d17fc60b62c19cc5dd59d82395aa4bf5b4c9",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/supply-24.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/supply-32.png",
+      "sha256": "817fabdbcc14014fb8bc67497b4f2dfb830ebf39e1b4ffd514cd428d01fcbc25",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/supply-32.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/supply-48.png",
+      "sha256": "eb4e8b3161af50ce7a608fd5b1247faa75aa64ab408df1e1c13ac786138b0905",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/supply-48.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/supply-64.png",
+      "sha256": "78ea981ec2472936d1e1ac3092218f99e802863d95f42fbdde297f9282bdb15d",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/supply-64.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/tonic-24.png",
+      "sha256": "fa19e1f872cf03374657c792f9c836aabcf4ae2de093c519751dc4bd8ea61ff8",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/tonic-24.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/tonic-32.png",
+      "sha256": "ff5b0c0e1cafa10c2b9944f842e20f71d80a85658f74b6c62829883a67ca6a11",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/tonic-32.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/tonic-48.png",
+      "sha256": "727cfdc1651b82402983f7b2ff872eeffdb0d37e548be965c584cc9f0c852806",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/tonic-48.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/tonic-64.png",
+      "sha256": "81cc49a370eeecfee4f25dcf4a2d3236f6c573d74e236820b7c3dc557b3479a1",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/tonic-64.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/vault-24.png",
+      "sha256": "eed4efe44269dfcad89090046986ed937d980d35f16a170512ef821fea172ee9",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/vault-24.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/vault-32.png",
+      "sha256": "79f8463c331d9b3df244bfb2a73eafc16fb1e6043032c7aefa51bb010ae7a7ff",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/vault-32.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/vault-48.png",
+      "sha256": "84a1e60ee5f19d23932f696d3e283c3768472ee1260f79a74a02f46f90dc7a1e",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/vault-48.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/vault-64.png",
+      "sha256": "0573cbc8aa9a59cbfde0187be5f81ab86c7493d3ae9572e39a274e4fef5855a9",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/vault-64.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/vault-key-24.png",
+      "sha256": "5d514476891490d50621b6baba72b4a14f0389741358711cf65cd6edccecf7c8",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/vault-key-24.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/vault-key-32.png",
+      "sha256": "52f94a13f375c14948a9f5679750cb2396831fb9ae5ca20ae290aa26348984d2",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/vault-key-32.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/vault-key-48.png",
+      "sha256": "fdad7899efabe5e20e6c095da37f9e1aeaf5189b0d34752c06b92320640de357",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/vault-key-48.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    },
+    {
+      "path": "assets/extraction/items/vault-key-64.png",
+      "sha256": "5c5ec68728e6c2bb95a8198fed0014a66858df1666c7a230a72ea52d67f2f42f",
+      "source": "poketide-extraction-icons-artist-v4-20261110/assets/extraction/items/vault-key-64.png",
+      "gate": "COMPLIANCE-EXTRACTION-ICONS-V4-20261110.md"
+    }
+  ]
+}

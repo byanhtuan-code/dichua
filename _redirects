@@ -1,0 +1,13 @@
+# Shared profile links open the game with the profile over the menu.
+/t/:nick /?t=:nick 302
+# Language paths serve the same game; js/core/lang-boot.js reads the prefix. Relative asset URLs under /es/ resolve through the same rules.
+/es / 200
+/pt / 200
+/ru / 200
+/fr / 200
+/de / 200
+/es/* /:splat 200
+/pt/* /:splat 200
+/ru/* /:splat 200
+/fr/* /:splat 200
+/de/* /:splat 200

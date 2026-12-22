@@ -1,0 +1,7 @@
+/* PKG-B3: hold ring (presentation only). v14: bigger ring, bright yellow arc on a dark disc, 18 px digits on desktop. */
+.xb3-ring { position: fixed; z-index: 38; transform: translate(-50%, -50%); display: none; align-items: center; justify-content: center; pointer-events: none; width: 104px; height: 104px; }
+.xb3-ring::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: rgba(8, 12, 24, 0.82); }
+.xb3-ring-img { position: relative; width: 104px; height: 104px; image-rendering: pixelated; filter: hue-rotate(24deg) saturate(1.5) brightness(1.55) drop-shadow(0 0 4px #fff3a0) drop-shadow(0 0 2px #000); }
+.xb3-ring-pct { position: absolute; font: 700 18px/1 Pixelify Sans, system-ui, sans-serif; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 0 #000; }
+@media (max-width: 1000px) { .xb3-ring { width: 56px; height: 56px; } .xb3-ring-img { width: 56px; height: 56px; filter: hue-rotate(24deg) saturate(1.5) brightness(1.9) drop-shadow(0 0 4px #fff3a0) drop-shadow(0 0 2px #000); } .xb3-ring-pct { font-size: 14px; } }
+@media (max-height: 520px) { .xb3-ring { width: 44px; height: 44px; } .xb3-ring::before { inset: 6px; } .xb3-ring-img { width: 44px; height: 44px; } .xb3-ring-pct { font-size: 12px; } }

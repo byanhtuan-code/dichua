@@ -1,0 +1,20 @@
+name = "poketide-gengar"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "<prod D1 name>"
+database_id = "REPLACE_WITH_RESOURCE_ID"
+
+[[kv_namespaces]]
+binding = "GENGAR_STATE"
+id = "REPLACE_WITH_RESOURCE_ID"
+
+[vars]
+GENGAR_PAUSED = "true"
+GENGAR_INTERACTIONS_ENABLED = "false"
+GENGAR_CONFIG = '{"channels":{"changelog":"REPLACE_WITH_CHANNEL_ID","code":"REPLACE_WITH_CHANNEL_ID","stats":"REPLACE_WITH_CHANNEL_ID","staff":"REPLACE_WITH_CHANNEL_ID"},"roles":{"updates":"REPLACE_WITH_CHANNEL_ID","stats":"REPLACE_WITH_CHANNEL_ID"}}'

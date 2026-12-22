@@ -1,0 +1,31 @@
+{
+ "id": "mega-signature-691-v1",
+ "dex": 691,
+ "form": "691/f/0001",
+ "kind": "baked-procedural-effect-clips",
+ "look": "own PokeTide procedural effect (tools/mega-691-art/*.js on the pixelfx core, MIT), designed from the move description",
+ "params": {
+  "scale": 1,
+  "fps": 60,
+  "clips": 5,
+  "radius": 158.7,
+  "pixelfxRevision": "5294518ce7c72e48b6100a744596e0acf57f2826"
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-691-v1-frames.json",
+  "indexSha256": "42ca6a26cb49703c38c67dfff9c8b4edc55dedb670e979868c327253ac108776",
+  "bin": "assets/mega-signatures/signature-691-v1-frames.bin",
+  "binSha256": "c20c7092eaca8006f65a98e9843f360cb696573c1bf4e195c79e6a7cde627d55",
+  "binBytes": 491525,
+  "count": 142
+ },
+ "sources": {
+  "mega-691-art/_cloud.js": "b36da584ae70a4def8404b0891de1658ba32ccc0170e6da492ee7dcd0121091e",
+  "mega-691-art/cloud-gather.js": "b6c39dc0b3ea7bcbbcc41e9eebd13759934028b4635a87ae76658ad9c04d63ab",
+  "mega-691-art/cloud-storm.js": "e97c61f96ff1abdad61fcf1e9c52a7bc5d0f4d69c2d3202f34078572b038e95e",
+  "mega-691-art/acid-pulse.js": "a47da1c9fbbb21096b59989cebb5d2a13384ae8c7d55ffb643a88c3e23457e2a",
+  "mega-691-art/acid-splash.js": "370f831e35a6883a7b2226ed3fd7f7ffe603ec4ed17be466d38e457dac44ceed",
+  "mega-691-art/poison-bubbles.js": "db2720aa7827516e078658b15a2c7fa87867756940047e569c54452da90b0abf"
+ },
+ "note": "every pixel is drawn by own code (tools/mega-691-art, rendered with the pixelfx core offline) or at run time by js/entities/mega-691-scene.js; no captured or third-party pixels and no pixelfx code are shipped"
+}

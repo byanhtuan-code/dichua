@@ -1,0 +1,10 @@
+.git
+.github
+desktop
+functions
+migrations
+server
+workers
+poketide_*.txt
+poketide_*.json
+*.log

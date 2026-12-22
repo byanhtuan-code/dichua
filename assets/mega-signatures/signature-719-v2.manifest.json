@@ -1,0 +1,31 @@
+{
+ "id": "mega-signature-719-v2",
+ "dex": 719,
+ "form": "719/f/0001",
+ "flag": "mega719V2",
+ "kind": "baked-procedural-effect-clips",
+ "look": "own PokeTide procedural effect (tools/mega-719-art/ on the pixelfx core, MIT), designed from the move description",
+ "params": {
+  "scale": 1,
+  "fps": 60,
+  "clips": 3,
+  "splashR": 56,
+  "pixelfxRevision": "5294518ce7c72e48b6100a744596e0acf57f2826"
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-719-v2-frames.json",
+  "indexSha256": "72bcdfbff14502866b9eae5be8e093513e861d4027fe5ee1a3bcb7c465436985",
+  "bin": "assets/mega-signatures/signature-719-v2-frames.bin",
+  "binSha256": "b2afb6a387a8dcd6a51846869ab7558126bd0be6bc4990d0da6cc196755dce67",
+  "binBytes": 475784,
+  "count": 129
+ },
+ "sources": {
+  "mega-719-art/_palette.js": "ad7be9cf6704d73492f6472e2759279cfb23e237b4697cc4358faa05da1fba76",
+  "mega-719-art/storm-aura.js": "4d5a467665d7c3ee28b099e734d9e5832e58a3c80b273d0fff31a989edf2eea3",
+  "mega-719-art/gem-shatter.js": "6860fd13fe26d28a22b32342829bd568c00507387cd68971344a751f8a111430",
+  "mega-719-art/gem-hit.js": "a684004032bc4013161a53b23ccba199d882688309458685fd58462be24b0997",
+  "mega-719-art/pack.html": "f907b0187ec96191320b3d5eac0f4d0d523b1161f5ff05e76f2bb64ef4051676"
+ },
+ "note": "every pixel is drawn by own code rendered with the pixelfx core offline; no captured or third-party pixels and no pixelfx code are shipped"
+}

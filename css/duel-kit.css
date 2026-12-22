@@ -1,0 +1,35 @@
+/* Duel kit layer, loaded by js/ui/duel-entry.js right after css/duel-ui.css (frozen by the composition gates). The panel's buttons and fields are kit .btn / .field
+   (js/ui/duel-find.js); duel-ui.css's id-scoped rules still set their own border width, radius and font size, so the kit values are restated here. They equal
+   css/style.css .btn / .btn.gold / .field (tests/duel-kit-buttons.node.mjs fails if they drift). Sizes (46 px touch height) stay in duel-ui.css. */
+#duel-panel .duel-btn.btn { border-width: 3px; border-radius: 9px; font-size: 17px; text-shadow: 2px 2px 0 var(--shadow); }
+#duel-panel .duel-btn.btn.primary { text-shadow: 1px 1px 0 rgba(255,255,255,.4); }
+#duel-panel select.field, #duel-panel input.field { padding: 10px 12px; border-radius: 8px; font-size: 17px; }
+
+/* Opponent card while an in-run window is open (phone landscape). Capture finding (844x390, stand r-duel45 D-3-play20): #duel-hud is fixed at z-index 25 (duel-ui.css:97-101) and on a touch screen sits at
+   top 64 px, i.e. ON TOP OF the in-run windows (".scr", z-index 20, css/style.css:84-88), hiding the first option card's title. The windows are the six real in-run ones: #scr-levelup, #scr-pause, #scr-item,
+   #scr-bond, #scr-pick (js/game.js:851, js/ui/pick-ui.js:51) and #scr-moves (opened from the pause window by js/ui/moves-ui.js:105-111 openRun). While one is visible the card moves into the free strip above the
+   window, between the canvas timer and the pause button: top 6 px, right 64 px (+ safe area). The strip is bounded by the REAL HUD geometry (js/ui/hud.js clock layout: timer right edge = W/2 + 40; pause hit area
+   starts at W - 60 - min(44, inset)), so the width is clamp(150px, min(50vw - 112px - inset, 100vw - 410px - inset), 284px): 284 px at 844 (placement unchanged: x 496-780), 225 px at 667, 158 px at 568 (hud.js drawClock moves the timer
+   right to partner-panel.right + 10 on narrow screens, panel right ~250 px in the harness, so the second term binds under ~600 px). Below ~560 px width, or with a 44 px inset under ~604 px, the 150 px floor can
+   touch the timer: a known limit, not covered; a partner name wider than the harness panel pushes the timer right and needs the measured sheet. Under 800 px width the content is arranged in two rows (name+level and time+status, then the HP bar) so it stays about 36 px tall; the 844 layout keeps one
+   row. Nothing is hidden or suppressed; the warning strip still wraps below. Needs :has()/:is() (Chrome 105+/Safari 15.4+/Firefox 121+): an older engine ignores the whole rule and keeps the old placement. */
+@media (max-height: 520px) {
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) {
+    top: calc(6px + env(safe-area-inset-top, 0px)); bottom: auto; left: auto; right: calc(64px + env(safe-area-inset-right, 0px));
+    width: clamp(150px, min(calc(50vw - 112px - env(safe-area-inset-right, 0px)), calc(100vw - 410px - env(safe-area-inset-right, 0px))), 284px); padding: 3px 8px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
+  }
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) .duel-hud-head { flex: none; gap: 6px; }
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) .duel-hud-name { max-width: 84px; }
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) .duel-hud-hp { flex: 1 1 60px; min-width: 60px; margin: 0; }
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) .duel-hud-foot { flex: none; gap: 6px; font-size: 12px; }
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) .duel-hud-warn:not(.hidden) { flex: 1 0 100%; margin-top: 2px; }
+}
+@media (max-height: 520px) and (max-width: 799px) {
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) { font-size: 12px; line-height: 1.2; }
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) .duel-hud-head { order: 1; gap: 4px; }
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) .duel-hud-name { max-width: 72px; }
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) .duel-hud-foot { order: 2; gap: 4px; font-size: 11px; margin-left: auto; }
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) .duel-hud-hp { order: 3; flex: 1 0 100%; }
+  body:has(:is(#scr-levelup, #scr-pause, #scr-item, #scr-bond, #scr-pick, #scr-moves):not(.hidden)) #duel-hud:not(.hidden) .duel-hud-warn:not(.hidden) { order: 4; }
+}

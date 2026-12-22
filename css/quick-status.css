@@ -1,0 +1,24 @@
+/* Daily gift button in the top bar; narrow screens keep the existing top bar row. */
+.set-opacity > .grow { min-width: 0; }
+.set-opacity > #set-attack-opacity { width: clamp(90px, 22vw, 180px); flex: 0 0 auto; }
+.set-opacity > output { min-width: 4ch; }
+/* Wave 2: the gift is a round badge with a short caption under it; the full text is its title. The badge shell uses
+   the shared blue-white tokens; the ready glow stays the semantic gift-ready indicator. */
+.topbar > #daily-gift.btn { flex: 0 0 auto; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; min-width: 40px; padding: 0 2px; background: none; border: 0; box-shadow: none; }
+#daily-gift .dg-ico { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--box2); border: 2px solid var(--edge); }
+#daily-gift .dg-cap { font-size: 10px; line-height: 1; color: var(--gold); white-space: nowrap; }
+#daily-gift.ready .dg-ico { box-shadow: 0 0 10px #c47bff; animation: dg-glow 1.2s ease-in-out infinite alternate; }
+#daily-gift:disabled .dg-ico { opacity: .55; border-color: rgba(244,248,255,.3); }
+#daily-gift:disabled .dg-cap { color: var(--muted); }
+@keyframes dg-glow { to { box-shadow: 0 0 16px #e0b0ff; } }
+/* The badge (circle, gap and caption) fills the bar height exactly, so on the 30-32 px bars of phones held sideways and
+   narrow windows it neither stands above the bar nor loses its caption to the button's overflow. */
+#daily-gift { --dg-cap: 10px; --dg-gap: 2px; --dg-ring: calc(var(--tb-h, 40px) - var(--dg-cap) - var(--dg-gap)); }
+.topbar > #daily-gift.btn { gap: var(--dg-gap); }
+#daily-gift .dg-ico { width: var(--dg-ring); height: var(--dg-ring); }
+#daily-gift .dg-ico > img { width: min(24px, calc(var(--dg-ring) - 4px)); height: auto; }
+#daily-gift .dg-cap { font-size: var(--dg-cap); }
+@media (max-height: 520px), (max-width: 760px) and (min-height: 521px) { #daily-gift { --dg-cap: 9px; --dg-gap: 1px; } }
+@media (prefers-reduced-motion: reduce) { #daily-gift.ready .dg-ico { animation: none; } }

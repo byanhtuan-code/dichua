@@ -1,0 +1,17 @@
+/* Menu Command shelf prototype (loaded by js/ui/menu-shelf.js only when the flag is on). Layout only, kit tokens, no new skin.
+   Prepare keeps the two columns of the existing card so every tile label stays whole; More is a kit-sized disclosure (44 px target) inside the Community card. */
+.menu-shelf-on .mg-pokemon .mg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.menu-shelf-more { margin-top: 6px; }
+.menu-shelf-summary { display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 10px; cursor: pointer; color: var(--mg-muted); font-weight: 700; list-style: none; }
+.menu-shelf-summary::-webkit-details-marker { display: none; }
+.menu-shelf-summary::before { content: '\25B8'; margin-right: 8px; }
+.menu-shelf-more[open] > .menu-shelf-summary::before { content: '\25BE'; }
+.menu-shelf-summary:hover, .menu-shelf-summary:focus-visible { color: var(--mg-ink); outline: 0; background: var(--mg-hover); }   /* the tile hover tokens of #scr-menu (style.css:1613,1627) */
+.menu-shelf-more-grid { margin-top: 6px; }
+/* Scrolled column: the menu column starts below the fixed top bar (14 px + 40 px pills + labels) at every scroll position. At scrollTop 0 its own top padding (62-70 px, style.css:301/1660) already
+   keeps the Play card clear; once More is open and the column scrolls, the content used to slide UNDER the Player pill and What's new button (card top at y 27 in the 1280x720 capture). Clipping the column's
+   paint at y 62 makes the scroll edge sit below the bar instead. Desktop landscape only (the rule style.css:1712 mg-scroll uses); the decorative bottom fade was dropped (unproven in the captures). */
+@media (min-height: 521px) { .menu-shelf-on .menu-right.mg-scroll { clip-path: inset(62px 0 0 0); } }
+/* Root cause of the blank cell beside Social (verified in the 1280x720 and 844x390 RU/EN captures): css/social-menu.css:3 pins the Social tile to grid column 2 (it shared the Other card with Discord in column 1).
+   Community now has no column-1 tile, so the pinned column left an empty first cell. Social takes the first column here. */
+.menu-shelf-on .mg-other .mg-grid > [data-go="social"] { grid-column: 1; }

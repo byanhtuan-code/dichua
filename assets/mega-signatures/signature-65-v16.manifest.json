@@ -1,0 +1,70 @@
+{
+ "id": "mega-signature-65-v16",
+ "dex": 65,
+ "form": "65/f/0001",
+ "kind": "procedural-pixelfx-effect",
+ "look": "v16 (owner accepted, frozen)",
+ "helper": "b441ef2e default path (DEF=1)",
+ "params": {
+  "scale": 3.2,
+  "backOffset": 60,
+  "frontOffset": 51,
+  "torsoClearBox": [
+   -80,
+   -70,
+   80,
+   30
+  ],
+  "disc": [
+   0,
+   76,
+   80,
+   36
+  ],
+  "dark": [
+   0,
+   70,
+   76,
+   28
+  ],
+  "swingFrames": [
+   45,
+   59
+  ]
+ },
+ "asset": "assets/mega-signatures/signature-65-v16.json",
+ "assetSha256": "8685a87d3ac9bb6a7235d98f82f641f12a1bdb50136a27da60a9af2f749c541f",
+ "assetBytes": 2799019,
+ "packedSha256": "664d825dd251636b6d8eb51ae918ea83c6693b5fc97feb73688a044ad06e537b",
+ "module": "js/entities/mega-65-fx.js",
+ "moduleSha256": "35724f08988869c4357ab5770e29649084881c59a8b47e43caf84a2ad1f37ec7",
+ "sources": {
+  "mega9c-psychic-native-r5b-r2-20261110/helper.mjs": "b8baa2e7cd8fea9a370a69caaf286b42a32a6b90acf818e4a20b806995fa637e",
+  "mega9c-pixelfx-vfx-r5b-20261110/psychic.js": "0130bc96ad23e4f3e5c8a23f89c8c054c6e0ec972a168a277394b52266a84e9c",
+  "mega9c-pixelfx-vfx-r5-20261110/psychic.js": "f2e035ef3a5be722f3d2dd698e3b1762b24e0ce83c9a9a17a4952515075f16d1",
+  "mega9c-pixelfx-vfx-r5-20261110/density.mjs": "740b40f6a683d87e2408916cf60fc7f129743a8ab2caa162a538c365b95591e0",
+  "mega9c-pixelfx-vfx-r5-20261110/lift-samples.mjs": "66f8bea95878f06fe209932291b52451c20396f5b0d5bd2699bfb4c5ef5af7fd",
+  "mega9c-pixelfx-vfx-20261110/psychic.js": "c9ff2e8f6740348b7704cf16cb7a2477bac5ddddf8c43ae43e3c2cab6bd60b1c",
+  "mega9c-pixelfx-vfx-20261110/sprite-effect.mjs": "ecdc5c3b8e52de257a10bd5b8cea7c3160ed38f96160cf4a151d3686279d72d0",
+  "mega9c-pixelfx-vfx-20261110/assets/psychic.mjs": "d62d9de6d8f7abfcc15823742eeecbc9b08e25ce4235068d343a12ecf69d4ea6",
+  "mega9c-native-r4-assets-20261110/paint.mjs": "bef2eb1e6b69bda7a232c246e7945b265d8a5f21da11c2a7566bb0d2b1558737",
+  "vfx-pixelfx-workbench-20261110/library/src/core/math.js": "da45e1ed43f7d119dd80fbe97c7de2b35b4ea95dea8781671c296ee5942ac0bc",
+  "vfx-pixelfx-workbench-20261110/library/src/core/color.js": "4e63f3074df7c1e138f721959858d12e4f6ccc2bf4f8e98c576efbae51241e54",
+  "vfx-pixelfx-workbench-20261110/library/src/core/font.js": "c094f1d3a9f94478a255f1cc81aa7ccd2c2ba7a97fc1227a29d268acc1f2ec7c",
+  "vfx-pixelfx-workbench-20261110/library/src/core/painter.js": "5b8ada6a25cdf1e63ae3684cc56276c61306558dc0a3a827a6a39ab038f74681",
+  "vfx-pixelfx-workbench-20261110/library/src/core/fx.js": "a959c5f7b1c15ba8e07cb26e5b1ccc0bce0aef54ca14cf01f9d6e794cf4e5a0b"
+ },
+ "duration": 2.4,
+ "frames": {
+  "index": "assets/mega-signatures/signature-65-v16-frames.json",
+  "indexSha256": "6ff101233aaeeb10902b37e6e8dc835adcc181d41b5a0615caae48f775dea1d7",
+  "indexBytes": 2490,
+  "bin": "assets/mega-signatures/signature-65-v16-frames.bin",
+  "binSha256": "f69b12935edec600b39d3a1d7a4de54af1815ed06b5fe7a8205dd92dee112b9b",
+  "binBytes": 946048,
+  "count": 144,
+  "slots": 80,
+  "kept": 80,
+  "note": "lazy-loaded on the first cast; 8-bit palette PNG slots, lossy quantisation (tools/mega-65-quantize.py), frames n not kept reuse the nearest kept frame before them; baked from the live renderer of js/entities/mega-65-fx.js (bake source, not loaded by the game)"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "mega-signature-780-v1",
+ "dex": 780,
+ "form": "780/f/0001",
+ "kind": "baked-procedural-effect-clips",
+ "look": "pixelfx library effects (spell-charge, ground-slam, emp-blast, mana-burst, blunt-hit, crit-hit, stunned; MIT) recoloured and cut for the move, plus the own glass-crack.js on the pixelfx core; sound rings drawn at run time",
+ "params": {
+  "scale": 1,
+  "fps": 60,
+  "clips": 9,
+  "crackR": 211.6,
+  "pixelfxRevision": "5294518ce7c72e48b6100a744596e0acf57f2826"
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-780-v1-frames.json",
+  "indexSha256": "4b3d07523af0238aee547c7bc1e962033d59e39a21f1840265178d2b01b6a897",
+  "bin": "assets/mega-signatures/signature-780-v1-frames.bin",
+  "binSha256": "6152b4ddbb00799ec3db286e04c7ac254eaf0392813d916f1fb1cee8aa1d7dba",
+  "binBytes": 1793531,
+  "count": 207
+ },
+ "sources": {
+  "mega-780-art/pack.html": "288ee962c0b694c741e1edabe8b1c763ad90d7c80f7a832f2ef1fe2364f228c2",
+  "mega-780-art/_lib.js": "28d3940ef179af8a0fbdbb6e4051762daa7950a0b75a8e2a170fdb1398308d56",
+  "mega-780-art/breath.js": "fc72635d2989ba9097518d670407070ab4c04f5ccee6a6d9caa5d74694cd390e",
+  "mega-780-art/wave-burst.js": "765f3cb71e79edfd1f70720a7af5a29d42fbb0796cf62295763ee6533602bca5",
+  "mega-780-art/hit-pop.js": "62e27a17568a3433153b9fe81de0484e9fb52de5d8f5e07c1084c01d94b35feb",
+  "mega-780-art/stun-stars.js": "dd671ff67ffc2f8e2d064a7dfae0b10a1f1a5bcec37661df429163aa60e64230",
+  "mega-780-art/glass-crack.js": "446bb963e5e3785df8a2f51e32a49d4692c42a066143e4882084927e2273b4c3"
+ },
+ "note": "clips are offline renders of the MIT pixelfx library effects named above and of own code on the pixelfx core; the rings are drawn at run time; no captured pixels and no pixelfx code are shipped"
+}

@@ -1,0 +1,87 @@
+{
+ "id": "mega-signature-310-v1",
+ "dex": 310,
+ "form": "310/f/0001",
+ "kind": "baked-procedural-effect-frames",
+ "look": "procedural lightning-fang recipe (tools/mega-310-reference/recipe.js) over the game caster sprite; no MATCH claimed",
+ "params": {
+  "scale": 1,
+  "frames": 60,
+  "fps": 30,
+  "recipe": {
+   "chain": [
+    {
+     "tb": 0.133,
+     "x": -24.5,
+     "y": 99.2
+    },
+    {
+     "tb": 0.288,
+     "x": -14.4,
+     "y": 117.5
+    },
+    {
+     "tb": 0.443,
+     "x": 1.7,
+     "y": 116.7
+    },
+    {
+     "tb": 0.598,
+     "x": 31.8,
+     "y": 97.9
+    },
+    {
+     "tb": 0.753,
+     "x": -69.2,
+     "y": 73.6
+    },
+    {
+     "tb": 0.908,
+     "x": -168,
+     "y": 32.3
+    },
+    {
+     "tb": 1.063,
+     "x": -124.7,
+     "y": -65.6
+    }
+   ],
+   "bodyH": 44,
+   "jawS": 2,
+   "dashY": 25,
+   "dashDelay": 0.117,
+   "flashDelay": 0.167,
+   "riderHold": 0.15,
+   "spriteUrl": "/assets/pokemon/310/f/0001/Idle.png",
+   "frame": {
+    "w": 40,
+    "h": 56,
+    "ax": 19.5,
+    "ay": 31.5,
+    "px": 2,
+    "feetBelowBody": 24
+   }
+  },
+  "crop": [
+   425,
+   258,
+   707,
+   540
+  ]
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-310-v1-frames.json",
+  "indexSha256": "e4f8725cfee07a1421880d310d2e10621c96ed2ac7a5a01a8933c1c88ba32c22",
+  "bin": "assets/mega-signatures/signature-310-v1-frames.bin",
+  "binSha256": "64a03b62c70cc0ddaea819dfd7fb7e7a1c139ef75659312319165d88123e9937",
+  "binBytes": 326148,
+  "count": 60
+ },
+ "sources": {
+  "mega-310-reference/pack.html": "0ac7a906a5de20628cc1474ca34893ad6b9557e79774c8e79b4d7aa876256c60",
+  "mega-310-reference/recipe.js": "8966191137f9032218777f572a451d2c5a49d2a040be8fbf87e5fe9b929435b5",
+  "mega-310-reference/pack-cfg.json": "c8ade5c5985a2c6bf5a61cb1dba1b05fca42985a4d64762ff84df25e705203a2"
+ },
+ "duration": 2,
+ "note": "every pixel is drawn by tools/mega-310-reference/recipe.js (own code); no captured reference pixels are shipped"
+}

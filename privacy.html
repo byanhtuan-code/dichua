@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · PokéTide</title>
+<meta name="description" content="How PokéTide handles sign-in and saves.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0f1424; color: #e8eefc; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 18px 48px; }
+  h1 { font-size: 28px; margin: 0 0 6px; } h2 { font-size: 19px; margin: 28px 0 8px; color: #ffd640; }
+  p, li { color: #c9d4ea; } a { color: #40d6ff; } small { color: #8fa3c4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy</h1>
+  <small>PokéTide · last updated 20 October 2026</small>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>Sign-in is optional. You can play as a guest; guest progress stays in your browser.</li>
+    <li>If you sign in with Google, we ask Google only for the <b>openid</b> scope. We do not receive or keep your e-mail address, name or photo.</li>
+    <li>We store only a hashed identifier for your account and your game save. If you take part in the leaderboard, your nickname, avatar and finished runs are public.</li>
+    <li>You can delete your cloud save at any time: Settings → Account → Delete cloud save.</li>
+    <li>No ads, no donations, no purchases, no trackers. We count visits with Cloudflare Web Analytics and keep an anonymous per-device play counter (a random id, run length and level). The counter uses no cookies and no personal data.</li>
+  </ul>
+
+  <h2>What we store</h2>
+  <p>When you sign in with Google, our server checks Google's sign-in token and turns your Google account number into a one-way hashed identifier (an HMAC-SHA256 hash). Only that identifier and your game save (partner, collection, upgrades, run statistics) are stored, together with a revision number and the time of the last save. Google's tokens and responses are discarded right after the check and are not written to logs.</p>
+  <p>Leaderboard (optional, after you choose a nickname): your nickname, chosen avatar and frame, and for each finished run its region, partner, time, knockouts, level and moves. These appear on the leaderboard and on your public profile (poketide.com/t/ and your nickname); you can hide your moves. We also keep gifts you have not claimed, promo codes you used, and reports other players send about a run.</p>
+  <p>Friends and the daily challenge: the list of players you added as friends and your open friend requests (other players see your nickname, avatar, frame, when you last played and your best run of the week); for each day you take part in the daily challenge, your result (time, knockouts, level), shown on that day's table. There is no chat. Deleting your cloud save also deletes these.</p>
+  <p>Guests: the save lives in your browser's local storage on your device and is never sent to us.</p>
+  <p>Play counter: at the start and the end of each run the game sends a random device id (made by your browser and kept in its local storage as <b>ps.device</b>), the region, the partner, the game language, the run time, the level reached, knockouts and tickets collected. We keep one row per device and day to count players and runs. There is no name, e-mail, account or IP address in it.</p>
+
+  <h2>Cookies</h2>
+  <ul>
+    <li><b>Session</b> (signed, HttpOnly, 90 days) — keeps you signed in. Removed when you sign out.</li>
+    <li><b>Sign-in</b> (signed, HttpOnly, 10 minutes) — protects the trip to Google and back.</li>
+    <li><b>Device</b> (random, HttpOnly) — ties a sign-in attempt to the browser that started it.</li>
+  </ul>
+  <p>The game also keeps settings and guest progress in your browser's local storage.</p>
+
+  <h2>Where the data lives</h2>
+  <p>The site and the cloud saves are hosted on Cloudflare (Pages and D1).</p>
+
+  <h2>Deleting your data</h2>
+  <p>Settings → Account → Delete cloud save removes your save, nickname (and a former nickname, if you changed it), runs, places and unclaimed gifts from the server and signs you out. Progress in your browser stays until you clear your browser data. You can also revoke PokéTide's access in your Google Account settings.</p>
+
+  <h2 id="rules">Rules for players</h2>
+  <p>Leaderboards, profiles, friends and trades are for fun. Selling or buying accounts, Pokémon or any game item for money is not allowed and leads to a ban. Trades are always free; we never ask for payment.</p>
+  <p>Runs that look impossible stay off the leaderboard, and players who cheat or abuse other players can be banned from the leaderboard and from trading.</p>
+
+  <h2>About PokéTide</h2>
+  <p>PokéTide is a free, non-profit fan project. Pokémon belongs to Nintendo, Creatures Inc., GAME FREAK and The Pokémon Company; this project is not affiliated with them.</p>
+  <p><a href="/">Back to the game</a></p>
+</main>
+</body>
+</html>

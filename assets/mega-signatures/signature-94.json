@@ -1,0 +1,490 @@
+{
+  "frames": [
+    {
+      "filename": "signature-94 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 1",
+      "frame": {
+        "x": 34,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 2",
+      "frame": {
+        "x": 68,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 3",
+      "frame": {
+        "x": 102,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 4",
+      "frame": {
+        "x": 136,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 5",
+      "frame": {
+        "x": 0,
+        "y": 43,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 6",
+      "frame": {
+        "x": 34,
+        "y": 43,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 7",
+      "frame": {
+        "x": 68,
+        "y": 43,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 8",
+      "frame": {
+        "x": 102,
+        "y": 43,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 9",
+      "frame": {
+        "x": 136,
+        "y": 43,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 10",
+      "frame": {
+        "x": 0,
+        "y": 86,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 11",
+      "frame": {
+        "x": 34,
+        "y": 86,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 12",
+      "frame": {
+        "x": 68,
+        "y": 86,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 13",
+      "frame": {
+        "x": 102,
+        "y": 86,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 14",
+      "frame": {
+        "x": 136,
+        "y": 86,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 15",
+      "frame": {
+        "x": 0,
+        "y": 129,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    },
+    {
+      "filename": "signature-94 16",
+      "frame": {
+        "x": 34,
+        "y": 129,
+        "w": 34,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 43
+      },
+      "duration": 33
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "signature-94.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 170,
+      "h": 172
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "signature-94",
+        "from": 0,
+        "to": 16,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "mega-signatures-r3/signature-94-selected",
+      "name": "Gengar signature draft b",
+      "fps": 30,
+      "loop": false,
+      "frames": 17,
+      "frameSize": [
+        34,
+        43
+      ],
+      "pivot": [
+        -1,
+        40
+      ],
+      "columns": 5,
+      "act": {
+        "windup": 0.18,
+        "recovery": 0,
+        "onBody": false,
+        "targets": [
+          84
+        ],
+        "hits": [
+          {
+            "t": 0.06,
+            "freeze": 0.035,
+            "shake": 0,
+            "amp": 0,
+            "push": 0
+          }
+        ],
+        "poses": [
+          {
+            "t": -0.18,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7,
+              "x": -3,
+              "lean": -3
+            }
+          },
+          {
+            "t": 0,
+            "how": "snap",
+            "pose": {
+              "crouch": 3,
+              "fx": 17,
+              "fy": -24,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7,
+              "x": 1,
+              "lean": 3
+            }
+          },
+          {
+            "t": 0.12,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7,
+              "x": 1,
+              "lean": 2
+            }
+          },
+          {
+            "t": 0.52,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7
+            }
+          }
+        ]
+      }
+    }
+  }
+}

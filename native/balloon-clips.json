@@ -1,0 +1,846 @@
+{
+  "schema": "artist-r3-battle-clips-v1",
+  "enabled": false,
+  "registered": false,
+  "nativeReady": false,
+  "consumers": [
+    "Mega5",
+    "HUD"
+  ],
+  "sourcePacket": {
+    "file": "local-source-f0263a9eb43881dffc12",
+    "sha256": "e15a1c06c7c2c4279cd1f61ccfd60578abdf6b835033b65496d00da9183274b3"
+  },
+  "clips": {
+    "idle-bob": {
+      "role": "Existing R3 idle pose/breath; no added translation oscillator",
+      "frames": [
+        {
+          "frame": 0,
+          "file": "local-source-0c3aa2341ba1547af20f",
+          "sha256": "a94f5443760a845be5d283d6463ddba87848e3f138772b7a7c68e79ac03a365a",
+          "durationMs": 180,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 28,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-5d1e6611f57d19ba8f7d",
+            "sha256": "e5c61dd9c460608358731bd7cd9596a446c239878e3e2534228ed71b6067fbf7",
+            "rect": [
+              0,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 1,
+          "file": "local-source-ae832f3f893c18d490fb",
+          "sha256": "cd437323420c61c06829ad87d1202f65c8ab16509c5589b5f4590d9a38fba9f0",
+          "durationMs": 180,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 28,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-5d1e6611f57d19ba8f7d",
+            "sha256": "e5c61dd9c460608358731bd7cd9596a446c239878e3e2534228ed71b6067fbf7",
+            "rect": [
+              64,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 2,
+          "file": "local-source-2e7c797b12b6df5888eb",
+          "sha256": "0a9cece9116252526b4e1bbd5a7bfdebb730a2171c7e648d9900c4cd3067cb8d",
+          "durationMs": 180,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 28,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-5d1e6611f57d19ba8f7d",
+            "sha256": "e5c61dd9c460608358731bd7cd9596a446c239878e3e2534228ed71b6067fbf7",
+            "rect": [
+              128,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 3,
+          "file": "local-source-fe33e240e2b03c2cb4a3",
+          "sha256": "8953b6c2fd827da9230db29fc3928fe6b7e96b324b896d6e1c63b9013b364a45",
+          "durationMs": 180,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 28,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-5d1e6611f57d19ba8f7d",
+            "sha256": "e5c61dd9c460608358731bd7cd9596a446c239878e3e2534228ed71b6067fbf7",
+            "rect": [
+              192,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 4,
+          "file": "local-source-f7090f152b6a2ac22557",
+          "sha256": "2856024b41f027466f5276c2f065e5d82229efa387e1bd1256ba6829930700ff",
+          "durationMs": 180,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 28,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-5d1e6611f57d19ba8f7d",
+            "sha256": "e5c61dd9c460608358731bd7cd9596a446c239878e3e2534228ed71b6067fbf7",
+            "rect": [
+              256,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 5,
+          "file": "local-source-3622233c209e2874b2bd",
+          "sha256": "242c144b605b051e109af544b11b2bfc933e93ae97a9ac9b633f9b0e0ccad2b6",
+          "durationMs": 180,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 28,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-5d1e6611f57d19ba8f7d",
+            "sha256": "e5c61dd9c460608358731bd7cd9596a446c239878e3e2534228ed71b6067fbf7",
+            "rect": [
+              320,
+              0,
+              64,
+              96
+            ]
+          }
+        }
+      ],
+      "loop": true,
+      "durationMs": 1080,
+      "terminal": null
+    },
+    "launch-rise": {
+      "role": "Existing R3 departure track",
+      "frames": [
+        {
+          "frame": 0,
+          "file": "local-source-bd1123b3acf08896f57d",
+          "sha256": "a94f5443760a845be5d283d6463ddba87848e3f138772b7a7c68e79ac03a365a",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 28,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              0,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 1,
+          "file": "local-source-802f4416078c959945ce",
+          "sha256": "cd437323420c61c06829ad87d1202f65c8ab16509c5589b5f4590d9a38fba9f0",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 28,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              64,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 2,
+          "file": "local-source-7a691094eff9a7d01d37",
+          "sha256": "0a9cece9116252526b4e1bbd5a7bfdebb730a2171c7e648d9900c4cd3067cb8d",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 26,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              128,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 3,
+          "file": "local-source-919f1e113213434b418e",
+          "sha256": "8953b6c2fd827da9230db29fc3928fe6b7e96b324b896d6e1c63b9013b364a45",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 1,
+            "y": 21,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              192,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 4,
+          "file": "local-source-df531263a3ebe6ebd53a",
+          "sha256": "78006b5a99b122dde268ef1a69afbfab43e092496cdb0e199af8d959688e5d08",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 2,
+            "y": 12,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              256,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 5,
+          "file": "local-source-24be56ccb016030c241b",
+          "sha256": "e8c5dfa72025c2a4a7d2d4687e8c59a2a045e7041dae7a4c191ec84be02ca01a",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 4,
+            "y": -2,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              320,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 6,
+          "file": "local-source-b1680fd5b4bc97e298a2",
+          "sha256": "24d5974ece05a5377cf1cfda87ab741ad31db55f581c53e49b7d1e779b894bb8",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 7,
+            "y": -20,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              384,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 7,
+          "file": "local-source-211ebcda1d1a8ba08415",
+          "sha256": "ca79a7c10938727e8caf254c11b9161e231f0c4526fa429980dc224b6e1caa53",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 11,
+            "y": -41,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              448,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 8,
+          "file": "local-source-d4bea027a02604f72f91",
+          "sha256": "ac4c9748f62e2043b089317356b8e63bb2fc4eb8dc191ce73bb9dd44da6e3c38",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 16,
+            "y": -65,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              512,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 9,
+          "file": "local-source-140d2a9645d167d1f527",
+          "sha256": "fe8dcd50e3d7262ae882be3127a9c4fa817c4e0ffe460480f8ab82f03b725e1e",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 22,
+            "y": -90,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              576,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 10,
+          "file": "local-source-bfc7e45bdd1f52e55096",
+          "sha256": "f6a577629ad909f932c4ae24a472ef2b5e60307982d793e2a0e5ab522122c59e",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 30,
+            "y": -114,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              640,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 11,
+          "file": "local-source-f4e864f51659e2427409",
+          "sha256": "096b3650c437aa549146eabeb9b70d73c5602007e0e291b41c455b5757be11ce",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 40,
+            "y": -140,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              704,
+              0,
+              64,
+              96
+            ]
+          }
+        }
+      ],
+      "loop": false,
+      "durationMs": 1440,
+      "terminal": {
+        "visible": false,
+        "afterFinalFrame": true,
+        "drawsFrame": false
+      }
+    },
+    "extract": {
+      "role": "Existing R3 fly-off extraction, not a burst/pop drawing",
+      "frames": [
+        {
+          "frame": 0,
+          "file": "local-source-bd1123b3acf08896f57d",
+          "sha256": "a94f5443760a845be5d283d6463ddba87848e3f138772b7a7c68e79ac03a365a",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 28,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              0,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 1,
+          "file": "local-source-802f4416078c959945ce",
+          "sha256": "cd437323420c61c06829ad87d1202f65c8ab16509c5589b5f4590d9a38fba9f0",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 28,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              64,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 2,
+          "file": "local-source-7a691094eff9a7d01d37",
+          "sha256": "0a9cece9116252526b4e1bbd5a7bfdebb730a2171c7e648d9900c4cd3067cb8d",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 0,
+            "y": 26,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              128,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 3,
+          "file": "local-source-919f1e113213434b418e",
+          "sha256": "8953b6c2fd827da9230db29fc3928fe6b7e96b324b896d6e1c63b9013b364a45",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 1,
+            "y": 21,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              192,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 4,
+          "file": "local-source-df531263a3ebe6ebd53a",
+          "sha256": "78006b5a99b122dde268ef1a69afbfab43e092496cdb0e199af8d959688e5d08",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 2,
+            "y": 12,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              256,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 5,
+          "file": "local-source-24be56ccb016030c241b",
+          "sha256": "e8c5dfa72025c2a4a7d2d4687e8c59a2a045e7041dae7a4c191ec84be02ca01a",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 4,
+            "y": -2,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              320,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 6,
+          "file": "local-source-b1680fd5b4bc97e298a2",
+          "sha256": "24d5974ece05a5377cf1cfda87ab741ad31db55f581c53e49b7d1e779b894bb8",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 7,
+            "y": -20,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              384,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 7,
+          "file": "local-source-211ebcda1d1a8ba08415",
+          "sha256": "ca79a7c10938727e8caf254c11b9161e231f0c4526fa429980dc224b6e1caa53",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 11,
+            "y": -41,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              448,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 8,
+          "file": "local-source-d4bea027a02604f72f91",
+          "sha256": "ac4c9748f62e2043b089317356b8e63bb2fc4eb8dc191ce73bb9dd44da6e3c38",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 16,
+            "y": -65,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              512,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 9,
+          "file": "local-source-140d2a9645d167d1f527",
+          "sha256": "fe8dcd50e3d7262ae882be3127a9c4fa817c4e0ffe460480f8ab82f03b725e1e",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 22,
+            "y": -90,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              576,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 10,
+          "file": "local-source-bfc7e45bdd1f52e55096",
+          "sha256": "f6a577629ad909f932c4ae24a472ef2b5e60307982d793e2a0e5ab522122c59e",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 30,
+            "y": -114,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              640,
+              0,
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "frame": 11,
+          "file": "local-source-f4e864f51659e2427409",
+          "sha256": "096b3650c437aa549146eabeb9b70d73c5602007e0e291b41c455b5757be11ce",
+          "durationMs": 120,
+          "anchor": [
+            32,
+            90
+          ],
+          "track": {
+            "x": 40,
+            "y": -140,
+            "bakedIntoPixels": false
+          },
+          "source": {
+            "file": "local-source-aa0b522a7ac266d0c2fc",
+            "sha256": "fae96150159713ef50a806f3d441df7d364edfcedbebd6920c3aea437f2729d0",
+            "rect": [
+              704,
+              0,
+              64,
+              96
+            ]
+          }
+        }
+      ],
+      "loop": false,
+      "durationMs": 1440,
+      "terminal": {
+        "visible": false,
+        "afterFinalFrame": true,
+        "drawsFrame": false
+      }
+    }
+  },
+  "pop": {
+    "available": false,
+    "reason": "No popped-envelope art in R3; no new burst/particles invented",
+    "substituteClip": "extract"
+  },
+  "transition": {
+    "idleExitFrame": 0,
+    "leaveEntryFrame": 0,
+    "waitForAcceptedIdle0Gate": true,
+    "noRetiming": true,
+    "staticSamplesAreNotEntryFrames": true
+  },
+  "coordinates": {
+    "nativeSize": [
+      64,
+      96
+    ],
+    "anchor": [
+      32,
+      90
+    ],
+    "smoothing": false,
+    "tracksBaked": false,
+    "offsetApplications": 1,
+    "referenceBaselineY": 28,
+    "formula": "drawX=footX-32*scale+track.x*scale; drawY=footY-90*scale+(track.y-28)*scale",
+    "scope": "Explicit authored preview track; runtime world foot/trigger/controller remain host-owned; do not stack Animator motion track"
+  },
+  "lifecycle": {
+    "trigger": null,
+    "autoPlay": false,
+    "terminalHiddenClearsOwnedOutput": true,
+    "repeatOnlyOnExplicitHostStart": true,
+    "stopOn": [
+      "hide",
+      "dispose",
+      "owner-loss",
+      "run-epoch-change"
+    ],
+    "noTimers": true
+  },
+  "notices": [
+    {
+      "file": "local-source-10bd4fa05ef6affd520d",
+      "sha256": "0ae56cf3ebc2b2aed75ceb24697afd80f8cc3047667e90655051a1f8a740fc45"
+    }
+  ],
+  "dictionaryTextOwner": "HUD/C2; no text burned into art or new dictionary labels"
+}

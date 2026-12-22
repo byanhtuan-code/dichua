@@ -1,0 +1,31 @@
+/* Run view frame: the live canvas sits inside the phase art stage. Accepted full-local layout, review-only rules removed. */
+#extraction-full-runtime{position:fixed;inset:0;z-index:1000;overflow:auto;background:rgba(8,15,28,.9)}
+#extraction-full-runtime .extraction-phase-copy{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Fit: the phase panel is exactly the screen (kit box column: toolbar, then the stage). The stage takes the rest of the height and keeps its
+   aspect ratio, so the buttons are always reachable and the HUD is never cut at 844x390 or 1280x720; the frame still scrolls as a fallback. */
+#extraction-full-runtime .extraction-phase-panel{display:flex;flex-direction:column;gap:6px;height:100dvh;max-height:100dvh;margin:0 auto;padding:8px;overflow:hidden}
+#extraction-full-runtime .extraction-phase-toolbar{flex:0 0 auto}
+#extraction-full-runtime .extraction-phase-art{position:relative;flex:1 1 0;min-height:1px;max-height:78dvh;width:auto;max-width:100%;align-self:center}
+#extraction-full-runtime #game.extraction-live-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+#extraction-full-runtime .extraction-run-plates{pointer-events:none}
+#extraction-full-runtime .extraction-live-status:empty{display:none}
+#extraction-full-runtime .extraction-phase-lost-title{display:none;margin:0}
+#extraction-full-runtime .extraction-phase-panel[data-run-state=lost]>.extraction-phase-lost-title{display:block}
+@media(max-height:520px) and (orientation:landscape){
+ #extraction-full-runtime .extraction-live-host{height:100dvh}
+ #extraction-full-runtime .extraction-phase-panel{height:100%;max-width:none;margin:0;padding:4px;border:0;border-radius:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px}
+ #extraction-full-runtime .extraction-phase-panel[data-run-state=lost]{grid-template-rows:auto auto minmax(0,1fr)}
+ #extraction-full-runtime .extraction-phase-toolbar{justify-content:space-between;flex-wrap:nowrap;gap:4px}
+ #extraction-full-runtime .extraction-phase-button{min-width:44px;min-height:44px;padding:4px 8px;font-size:12px}
+ #extraction-full-runtime .extraction-phase-button[aria-pressed=false]{display:none}
+ #extraction-full-runtime .extraction-phase-art{height:100%;min-height:1px;max-height:none;container-type:size}
+ #extraction-full-runtime .extraction-run-plates{font-size:min(calc(1600cqw / var(--ex-reference-width)),calc(1600cqh / var(--ex-reference-height)))}
+ #extraction-full-runtime .extraction-run-plate{padding:min(calc(300cqw / var(--ex-reference-width)),calc(300cqh / var(--ex-reference-height))) min(calc(800cqw / var(--ex-reference-width)),calc(800cqh / var(--ex-reference-height)))}
+ body:has(#extraction-full-runtime .extraction-phase-panel) .xb-open{left:50%;top:4px;transform:translateX(-50%);min-height:44px;max-width:40vw;font-size:11px}
+ #extraction-full-runtime .xq-bar{left:50%;right:auto;bottom:6px;transform:translateX(-50%);gap:4px;padding:4px}
+ #extraction-full-runtime .xq-cell{box-sizing:border-box;width:44px;height:44px}
+ #extraction-full-runtime .extraction-run-plate[data-hud-plate=hint]{top:auto!important;bottom:64px}
+}
+#extraction-full-runtime .extraction-finish-fail{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;width:max-content;max-width:min(92vw,420px);padding:10px 14px;text-align:center;animation:none}
+#extraction-full-runtime .extraction-finish-fail p{margin:0 0 8px}
+#extraction-full-runtime .extraction-finish-fail.hidden,#extraction-full-runtime .extraction-finish-fail .hidden{display:none!important}

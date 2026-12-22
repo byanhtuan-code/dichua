@@ -1,0 +1,16 @@
+/* PKG-B2 (corrected): flight notch bar + edge flag (presentation only) */
+.xb2-strip { position: fixed; z-index: 40; transform: translateX(-50%); display: flex; gap: 4px; align-items: center; padding: 4px 8px; pointer-events: none;
+  background: rgba(10, 22, 46, 0.92); border: 1px solid #d9a93a; border-radius: 4px; image-rendering: pixelated; }
+.xb2-strip.open { border-color: #5fd68a; box-shadow: 0 0 6px #5fd68a88; }
+.xb2-cell { display: flex; align-items: center; justify-content: center; width: 22px; height: 26px; border-radius: 3px; border: 1px solid transparent; }
+.xb2-cell[data-state="done"] { background: rgba(95, 214, 138, 0.28); border-color: #5fd68a; }
+.xb2-cell[data-state="open"] { background: rgba(255, 224, 120, 0.30); border-color: #ffe078; box-shadow: 0 0 6px #ffe078cc; transform: scale(1.18); }
+.xb2-cell[data-state="wait"] { opacity: 0.6; }
+.xb2-notch { width: 16px; height: 20px; image-rendering: pixelated; }
+.xb2-flag { position: fixed; z-index: 40; transform: translate(-50%, -100%); display: none; flex-direction: column; align-items: center; pointer-events: none; image-rendering: pixelated; }
+.xb2-flag-img { position: relative; display: block; width: 34px; height: 44px; filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000); }
+.xb2-flag-img::before { content: ''; position: absolute; left: 4px; bottom: 0; width: 6px; height: 44px; background: #fff3c4; border: 2px solid #0a162e; box-sizing: border-box; }
+.xb2-flag-img::after { content: ''; position: absolute; left: 10px; top: 1px; width: 24px; height: 18px; background: #ffe078; border: 2px solid #0a162e; box-sizing: border-box; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.xb2-flag.open .xb2-flag-img::after { background: #5fd68a; }
+.xb2-flag-label { margin-top: 2px; padding: 2px 6px; font: 700 12px/1.2 Pixelify Sans, system-ui, sans-serif; color: #fff; background: rgba(10, 22, 46, 0.96); border: 2px solid #ffe078; border-radius: 3px; white-space: nowrap; }
+@media (max-width: 1000px) { .xb2-cell[data-state="wait"] { opacity: 1; background: rgba(255, 255, 255, 0.14); border-color: #9fb3d9; } .xb2-cell[data-state="wait"] .xb2-notch { opacity: 0.8; } .xb2-cell { width: 18px; height: 22px; } .xb2-notch { width: 12px; height: 15px; } .xb2-flag-img { transform: scale(0.85); transform-origin: bottom center; } }

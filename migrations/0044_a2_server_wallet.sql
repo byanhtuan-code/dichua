@@ -1,0 +1,5 @@
+-- A2 server wallet, default OFF; no live import is performed by this additive schema.
+CREATE TABLE IF NOT EXISTS a2_wallet(account_id TEXT PRIMARY KEY, epoch TEXT NOT NULL, revision INTEGER NOT NULL, created INTEGER NOT NULL, source_id TEXT NOT NULL UNIQUE, source_hash TEXT NOT NULL, state TEXT NOT NULL, token TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS a2_wallet_seed(account_id TEXT PRIMARY KEY, epoch TEXT NOT NULL, source_id TEXT NOT NULL UNIQUE, source_hash TEXT NOT NULL, source_rev INTEGER NOT NULL, cutoff INTEGER NOT NULL, imported TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS a2_wallet_entry(account_id TEXT NOT NULL, epoch TEXT NOT NULL, id TEXT NOT NULL, instrument TEXT NOT NULL, delta INTEGER NOT NULL, revision INTEGER NOT NULL, PRIMARY KEY(account_id,epoch,id,instrument));
+CREATE TABLE IF NOT EXISTS a2_draw_op(account_id TEXT NOT NULL, epoch TEXT NOT NULL, id TEXT NOT NULL, intent TEXT NOT NULL, receipt TEXT NOT NULL, token TEXT NOT NULL UNIQUE, PRIMARY KEY(account_id,epoch,id));

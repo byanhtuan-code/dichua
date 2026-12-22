@@ -1,0 +1,86 @@
+/* Daily reward calendar (dormant behind DAILY_CALENDAR_ENABLED): the seven-day strip, its four state tiles and the
+   one-shot claim sparkle. Art: original 48 px pixel set in assets/ui/calendar (VFX package, MANIFEST sha256
+   f28ca3ad08dfe0975c11debd11364326817eaf0c08f86006df988fc7dcbee9bb). Tiles are never stretched: 48 px cells, exact
+   integer 2x files through srcset, no nine-slice use. No text or numbers are baked into the art. */
+.dc-week { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px; }
+.dc-cell { position:relative; flex:0 0 auto; width:48px; height:48px; }
+.dc-cell .dc-img { display:block; width:48px; height:48px; image-rendering:pixelated; }
+/* Day-of-month only: the cycle position stays in the "Day N of 30" line, so the cell never reads as a second counter. */
+.dc-num { position:absolute; inset:0; display:grid; place-items:center; font-size:13px; font-weight:700; line-height:1;
+  color:#eef3ff; text-shadow:0 1px 0 #0b0f1e, 0 0 3px #0b0f1e; pointer-events:none; }
+.dc-cell.dc-missed .dc-num { color:#a9adbd; }
+.dc-cell.dc-today .dc-num { color:#b9f4f3; }
+.dc-cell.dc-claimed .dc-num { color:#d7f5e4; }
+/* Crowned overlay of the bonus days (7, 14, 21, 28 and the last of the cycle); transparent over any state. */
+.dc-crown { position:absolute; inset:0; width:48px; height:48px; image-rendering:pixelated; pointer-events:none; }
+/* Six 96 px frames of claim-96.png at 90 ms each, shown once for 540 ms after a confirmed claim. Positions only ever
+   take the six in-sheet values 0, -96, -192, -288, -384 and -480: the atlas ends at -576 and is never sampled. */
+.dc-spark { position:absolute; left:50%; top:50%; z-index:2; width:96px; height:96px; margin:-48px 0 0 -48px;
+  background:url("../assets/ui/calendar/claim-96.png") 0 0 / 576px 96px no-repeat; image-rendering:pixelated;
+  pointer-events:none; animation:dc-claim 540ms forwards; }
+.dc-spark.dc-static { background-image:url("../assets/ui/calendar/claim-static-96.png"); background-size:96px 96px; animation:none; }
+@keyframes dc-claim {
+  0% { background-position:0 0; animation-timing-function:steps(1, end); }
+  16.6667% { background-position:-96px 0; animation-timing-function:steps(1, end); }
+  33.3333% { background-position:-192px 0; animation-timing-function:steps(1, end); }
+  50% { background-position:-288px 0; animation-timing-function:steps(1, end); }
+  66.6667% { background-position:-384px 0; animation-timing-function:steps(1, end); }
+  83.3333% { background-position:-480px 0; animation-timing-function:steps(1, end); }
+  100% { background-position:-480px 0; }
+}
+/* Reduce motion (OS or the game's own Calm / Less screen motion): the static end frame, no animation at all. */
+@media (prefers-reduced-motion: reduce) {
+  .dc-spark { animation:none; background-image:url("../assets/ui/calendar/claim-static-96.png"); background-size:96px 96px; }
+}
+
+/* 30-cell cycle screen: six columns on a phone, ten on a wide screen; the tile art stays 48 px (never stretched) with
+   the reward icons under it, so every day and its prize are visible at once. */
+/* Both cards are kit .panel (border, radius, fill); this only sets spacing and the gold highlight of the next prize. */
+.dc-next-card { margin:8px 0; padding:8px 12px; border-color:var(--gold); }
+.dc-next-card p { margin:2px 0; }
+.dc-pzrow { display:inline-flex; gap:6px; vertical-align:middle; }
+.dc-grid { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px 4px; margin:8px 0 10px; }
+@media (min-width:700px) { .dc-grid { grid-template-columns:repeat(10, minmax(0, 1fr)); } }
+/* Narrow upright windows (up to 420 px): the window body is about 256 px at 360, six 48 px tiles need 308 px and overlapped.
+   Five columns with a 2 px column gap need 248 px; the tiles keep their 48 px. */
+@media (max-width:420px) { .dc-grid { grid-template-columns:repeat(5, minmax(0, 1fr)); column-gap:2px; } }
+.dc-grid .dc-cell { width:auto; height:auto; display:flex; flex-direction:column; align-items:center; }
+.dc-tile { position:relative; display:block; width:48px; height:48px; }
+.dc-prize { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 3px; max-width:100%; min-height:18px; margin-top:1px; text-align:center;
+  font-size:10px; line-height:1; color:var(--muted); white-space:nowrap; }
+.dc-pz { display:inline-flex; align-items:center; gap:1px; }
+.dc-pz i { font-style:normal; font-weight:700; }
+.dc-pz img, .dc-pz .item-ic { width:16px; height:16px; image-rendering:pixelated; }
+.dc-pz .egg-art.mini { margin:0; width:12px; height:16px; border-width:2px; }
+.dc-cell.dc-claimed .dc-prize { opacity:.55; }
+/* Today and the next prize: a bright ring around the tile; it pulses only when motion is allowed. */
+.dc-cell.dc-next .dc-tile { outline:2px solid var(--gold); outline-offset:1px; border-radius:6px; }
+.dc-cell.dc-today .dc-tile { outline-color:#b9f4f3; }
+.dc-grid:not(.dc-calm) .dc-cell.dc-next .dc-tile { animation:dc-ring 1.6s ease-in-out infinite; }
+@keyframes dc-ring { 50% { outline-offset:3px; } }
+/* Action row (Claim / Recover / Refresh). On a short landscape screen the 30-cell grid pushes it below the fold, so it stays at the bottom
+   edge of the scrolling window body (.on-body, overflow:auto), the same pattern as .lab-tour in eco.css; taller screens keep it in the flow. */
+.dc-actions { display:flex; gap:8px; flex-wrap:wrap; }
+@media (max-height:520px) { .dc-actions { position:sticky; bottom:0; z-index:2; padding:8px 0 2px; background:linear-gradient(180deg, rgba(26,49,112,0), var(--box2) 28%); } }
+.dc-restore { margin:8px 0; padding:8px 12px; }
+.dc-restore p { margin:0 0 6px; }
+@media (prefers-reduced-motion: reduce) { .dc-grid .dc-cell.dc-next .dc-tile { animation:none; } }
+
+/* Menu column scroll (rc 1.43): the Other group grew by three tiles, so on a laptop screen the right column scrolls. The scrollbar is the
+   kit's (::-webkit-scrollbar in style.css: 10 px, light rounded thumb); the standard scrollbar properties replace that pseudo-element
+   wherever both exist, so they are set only for engines without it. The last row keeps room above the screen edge. */
+@media (min-height: 521px) {
+  #scr-menu .menu-right.mg-scroll { scrollbar-width: auto; scrollbar-color: auto; padding-bottom: 36px; }
+}
+@supports not selector(::-webkit-scrollbar) {
+  #scr-menu .menu-right.mg-scroll { scrollbar-width: thin; scrollbar-color: rgba(244,248,255,.3) transparent; }
+}
+/* Window layout in the reference style (owner 17.11, Pokemon screen): the status sentence is the gold line under the title
+   instead of a muted note pushed down by its 14 px top margin; the action row sits clear of the grid and the footnote. */
+#dc-body #dc-status { margin: 0 0 8px; font-size: 15px; color: var(--gold); }
+#dc-body .dc-actions { margin: 10px 0 6px; }
+#dc-body > .sub, #dc-body .dc-actions + .sub { margin: 6px 0 0; font-size: 13px; }
+/* MAIN visual gate 17.11: on short screens the sticky action bar (rule above, max-height 520px) covered the second row of
+   days at rest. The bar now sits in the flow below the grid, so no day cell is ever under it; the window body scrolls to it. */
+/* Narrow upright windows (390x844: five columns x six rows) scroll the body as well; the bar stays below the grid there too. */
+@media (max-height:520px), (max-width:520px) { #dc-body .dc-actions { position: static; background: none; padding: 0; } }

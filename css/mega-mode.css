@@ -1,0 +1,211 @@
+#mega-mode-entry[hidden] { display: none !important; }
+/* VFX Mega-mode art (07.11): the menu tile is drawn at its native 24 px so it never scales fractionally. */
+#mega-mode-entry .mi-ico img { width: 24px; height: 24px; image-rendering: pixelated; }
+#mega-mode-entry .mg-copy { display: contents; }
+/* Owner decision 08.11: the Mega mode card carries a small "Test" badge, like the Coming soon / Unranked labels.
+   The badge is a <small>, and compact menus hide every .menu-item small (style.css: .menu-group .menu-item small).
+   The id-scoped display below keeps this one badge visible without touching the general rule; the label/subtitle
+   reserve its corner so no text runs under it. */
+#mega-mode-entry { position: relative; }
+#mega-mode-entry .mg-test {
+  display: block; position: absolute; top: 3px; right: 5px; z-index: 2;
+  padding: 0 5px; border-radius: 4px; background: var(--gold); color: #10131a;
+  font-size: 9px; font-weight: 700; line-height: 1.55; letter-spacing: .02em;
+}
+#mega-mode-entry .mg-label, #mega-mode-entry .mg-sub { padding-right: 42px; }
+
+/* Mega picker 1.41.9: mini-Pokédex of the playable forms (approved mockup mockups-mega-picker-1419). The dialog is a
+   fixed two-row grid plus a details pane, so 844x390 and 1280x720 show all ten cards without scrolling or clipping. */
+#mega-mode-dialog.mega-picker {
+  width: min(1100px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  margin: auto;
+  padding: 13px 15px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: #f4f8ff;
+  background: linear-gradient(180deg, var(--mp-box1, #2c519f), var(--mp-box2, #1a3170));
+  border: 3px solid #f4f8ff;
+  border-radius: 10px;
+  outline: 2px solid #0b1838;
+  box-shadow: inset 0 0 0 2px #5b83d6, 0 6px 0 #050f25, 0 20px 70px #0006;
+}
+#mega-mode-dialog.mega-picker::backdrop { background: rgba(5, 12, 32, .8); }
+#mega-mode-dialog .mp-head { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+#mega-mode-dialog .mp-dex {
+  width: 40px; height: 40px; padding: 4px; box-sizing: border-box;
+  image-rendering: pixelated; object-fit: contain;
+  background: #132b5b; border: 2px solid #839fd5; border-radius: 7px;
+}
+#mega-mode-dialog .mp-eyebrow { margin: 0 0 1px; font-size: 10px; letter-spacing: 1.1px; color: #ffdc72; }
+#mega-mode-dialog h2 { margin: 0; font-size: 25px; line-height: 1.05; }
+#mega-mode-dialog .mp-sub { margin: 0 0 0 auto; font-size: 13px; color: #d5e2fc; white-space: nowrap; }
+#mega-mode-dialog .mp-notice {
+  display: flex; align-items: center; gap: 8px; min-height: 32px; margin: 0; padding: 5px 10px;
+  border-left: 3px solid #ffd23f; border-radius: 0 5px 5px 0; background: #102652b0;
+  font-size: 12.5px; line-height: 1.2; color: #d6e3ff; flex-shrink: 0;
+}
+#mega-mode-dialog .mp-notice.error { border-color: #f3b657; background: rgba(11, 24, 56, 0.75); color: #ffe7ae; }
+#mega-mode-dialog .mp-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 11px; flex: 1; min-height: 0; }
+#mega-mode-dialog .mp-catalog { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; }
+#mega-mode-dialog .mp-bar { display: flex; justify-content: space-between; align-items: center; height: 19px; flex-shrink: 0; font-size: 11px; color: #e2ecff; }
+#mega-mode-dialog .mp-filter { padding: 2px 8px; background: #16396a; border: 1px solid #7798d3; border-radius: 4px; }
+#mega-mode-dialog .mp-count { color: #c5d6f4; }
+#mega-mode-dialog .mp-grid {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 7px; flex: 1; min-height: 0;
+}
+#mega-mode-dialog .mp-card {
+  position: relative; display: flex; flex-direction: column; align-items: stretch;
+  min-width: 0; min-height: 0; padding: 5px 4px 6px;
+  border: 2px solid #8ba3cf; border-radius: 7px; background: #142e60;
+  box-shadow: inset 0 0 0 1px #36568d, 0 2px #0b1c3e;
+  color: #fff; font: inherit; text-align: center; cursor: pointer;
+}
+#mega-mode-dialog .mp-card:hover { border-color: #fff; background: #1c3d75; }
+#mega-mode-dialog .mp-card:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#mega-mode-dialog .mp-card.focused { border: 3px solid #ffdc6d; background: #3d4763; box-shadow: 0 0 0 1px #6b5527, inset 0 0 0 1px #ffe9a366; }
+#mega-mode-dialog .mp-card.locked { background: #172c52; border-color: #6e86b1; }
+#mega-mode-dialog .mp-card.unknown { background: #24354f; border-color: #7f93ad; }
+#mega-mode-dialog .mp-no { position: absolute; top: 5px; left: 5px; z-index: 2; font-size: 10px; color: #b5caed; }
+#mega-mode-dialog .mp-badge {
+  position: absolute; top: 4px; right: 4px; z-index: 2; display: grid; place-items: center;
+  min-width: 19px; height: 19px; padding: 0 2px; border: 1px solid #8da9d1; border-radius: 4px;
+  background: #112b55; color: #a9bddd; font-size: 14px; font-weight: 700;
+}
+#mega-mode-dialog .mp-badge.ok { background: #18483f; border-color: #75bfa3; color: #c1ffdc; }
+#mega-mode-dialog .mp-badge.unknown { background: #493e2c; border-color: #cba65c; color: #ffe19e; }
+#mega-mode-dialog .mp-badge .mp-ico { width: 13px; height: 13px; }
+#mega-mode-dialog .mp-stage {
+  position: relative; flex: 1; min-height: 0; margin-bottom: 3px; overflow: hidden;
+  border-radius: 4px; background: radial-gradient(ellipse at 50% 80%, #7898ca25, transparent 60%);
+}
+#mega-mode-dialog .mp-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 2px #0005); }
+#mega-mode-dialog .mp-card.locked .mp-art, #mega-mode-dialog .mp-card.locked .mp-sprite canvas { filter: brightness(0) saturate(0); opacity: .7; }
+#mega-mode-dialog .mp-card.unknown .mp-art, #mega-mode-dialog .mp-card.unknown .mp-sprite canvas { filter: grayscale(1); opacity: .5; }
+#mega-mode-dialog .mp-sprite {
+  position: absolute; right: 0; bottom: 0; display: grid; place-items: center;
+  width: 30px; height: 36px; background: #102851c9; border: 1px solid #6b8bbd; border-radius: 3px;
+}
+#mega-mode-dialog .mp-sprite canvas { max-width: 100%; max-height: 100%; }
+#mega-mode-dialog .mp-name { flex-shrink: 0; font-size: 12.5px; font-weight: 700; line-height: 1.08; overflow-wrap: anywhere; }
+#mega-mode-dialog .mp-detail {
+  display: flex; flex-direction: column; gap: 6px; min-height: 0; padding: 9px 11px;
+  background: #102957; border: 2px solid #91acd9; border-radius: 7px;
+  box-shadow: inset 0 0 0 2px #29467d;
+}
+#mega-mode-dialog .mp-detail-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-shrink: 0; font-size: 11px; color: #bfd2f3; }
+#mega-mode-dialog .mp-own { display: inline-flex; align-items: center; gap: 4px; color: #adf0c3; }
+#mega-mode-dialog .mp-own.closed { color: #d3c5a6; }
+#mega-mode-dialog .mp-own.unknown { color: #ffd994; }
+#mega-mode-dialog .mp-own .mp-ico { width: 12px; height: 12px; }
+#mega-mode-dialog .mp-hero {
+  position: relative; flex: 1 1 auto; min-height: 56px; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 85%, #638adb4d, transparent 62%), linear-gradient(#152c58, #0d1c3e);
+  border: 2px solid #678ac0; border-radius: 8px;
+}
+#mega-mode-dialog .mp-hero canvas { max-width: 100%; max-height: 100%; }
+#mega-mode-dialog .mp-hero.locked canvas { filter: brightness(0); opacity: .8; }
+#mega-mode-dialog .mp-hero.unknown canvas { filter: grayscale(1); opacity: .5; }
+#mega-mode-dialog .mp-hero-mark {
+  position: absolute; right: 6px; bottom: 6px; z-index: 2; display: grid; place-items: center;
+  min-width: 22px; height: 22px; padding: 0 3px; border: 1px solid #a4b8d6; border-radius: 5px;
+  background: #182b4e; color: #dbe6f8; font-size: 15px; font-weight: 700;
+}
+#mega-mode-dialog .mp-hero-mark .mp-ico { width: 14px; height: 14px; }
+#mega-mode-dialog .mp-hero.unknown .mp-hero-mark { color: #ffdd91; }
+#mega-mode-dialog .mp-choose.selected { background: #255a64; color: #c0ffd4; border-color: #9fe6b6; box-shadow: inset 0 0 0 2px #3b7c7f, 0 3px #112f3c; }
+#mega-mode-dialog .mp-title { margin: 0; font-size: 20px; line-height: 1.08; }
+#mega-mode-dialog .mp-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+#mega-mode-dialog .mp-types { display: flex; gap: 4px; }
+#mega-mode-dialog .type { padding: 2px 7px; border-radius: 4px; color: #fff; font-size: 11px; line-height: 1.1; }
+#mega-mode-dialog .mp-region { font-size: 11px; color: #c2d5f6; white-space: nowrap; }
+#mega-mode-dialog .mp-desc { margin: 0; font-size: 12.5px; line-height: 1.22; color: #d7e4ff; overflow: hidden; }
+#mega-mode-dialog .mp-desc.alert { color: #ffe0a1; }
+#mega-mode-dialog .mp-choose { width: 100%; margin-top: auto; flex-shrink: 0; min-height: 44px; }
+#mega-mode-dialog .mp-foot { display: flex; align-items: center; gap: 10px; min-height: 46px; flex-shrink: 0; }
+#mega-mode-dialog .mp-status { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #d1e0fb; }
+#mega-mode-dialog .mp-status b { color: #fff; }
+#mega-mode-dialog .mp-status .mp-ico { width: 16px; height: 16px; color: #b0f7c5; }
+#mega-mode-dialog .mp-back { min-width: 92px; }
+#mega-mode-dialog .mp-play { min-width: 138px; }
+#mega-mode-dialog .mp-ico {
+  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2;
+  stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; flex-shrink: 0;
+}
+#mega-mode-dialog .btn { min-height: 44px; white-space: normal; }
+
+/* Landscape phones: the same grid and details in 390 px of height; every control keeps at least 44 px. */
+@media (max-height: 520px) {
+  #mega-mode-dialog.mega-picker { width: min(1100px, calc(100vw - 16px)); padding: 7px 10px 6px; gap: 4px; border-width: 2px; }
+  #mega-mode-dialog .mp-head { gap: 8px; }
+  #mega-mode-dialog .mp-dex { width: 30px; height: 30px; padding: 2px; }
+  #mega-mode-dialog .mp-eyebrow { font-size: 8.5px; letter-spacing: .7px; }
+  #mega-mode-dialog h2 { font-size: 20px; }
+  #mega-mode-dialog .mp-sub { font-size: 10.5px; }
+  #mega-mode-dialog .mp-notice { min-height: 27px; padding: 3px 8px; font-size: 11px; }
+  #mega-mode-dialog .mp-body { grid-template-columns: minmax(0, 1fr) 252px; gap: 8px; }
+  #mega-mode-dialog .mp-bar { height: 16px; font-size: 10px; }
+  #mega-mode-dialog .mp-grid { gap: 5px; }
+  #mega-mode-dialog .mp-card { padding: 3px 2px 4px; border-radius: 5px; }
+  #mega-mode-dialog .mp-card.focused { border-width: 2px; }
+  #mega-mode-dialog .mp-no { top: 3px; left: 4px; font-size: 8.5px; }
+  #mega-mode-dialog .mp-badge { top: 2px; right: 2px; min-width: 15px; height: 15px; font-size: 11px; }
+  #mega-mode-dialog .mp-badge .mp-ico { width: 10px; height: 10px; }
+  #mega-mode-dialog .mp-sprite { width: 22px; height: 28px; }
+  #mega-mode-dialog .mp-name { font-size: 10px; line-height: 1.05; }
+  #mega-mode-dialog .mp-detail { gap: 3px; padding: 5px 7px; }
+  #mega-mode-dialog .mp-detail-top { font-size: 9.5px; }
+  #mega-mode-dialog .mp-hero { min-height: 44px; }
+  #mega-mode-dialog .mp-title { font-size: 17px; }
+  #mega-mode-dialog .type { padding: 1px 6px; font-size: 9.5px; }
+  #mega-mode-dialog .mp-region { font-size: 9.5px; }
+  #mega-mode-dialog .mp-desc { font-size: 10.5px; line-height: 1.14; }
+  #mega-mode-dialog .mp-choose { min-height: 44px; font-size: 12.5px; }
+  #mega-mode-dialog .mp-foot { min-height: 44px; gap: 8px; }
+  #mega-mode-dialog .btn { min-height: 44px; padding: 5px 11px; font-size: 12.5px; }
+  #mega-mode-dialog .mp-back { min-width: 78px; }
+  #mega-mode-dialog .mp-play { min-width: 112px; }
+  #mega-mode-dialog .mp-status { font-size: 10.5px; }
+}
+
+/* Narrow screens stack the details under the catalogue; the two landscape targets above never take this path. */
+@media (max-width: 700px) and (min-height: 521px) {
+  #mega-mode-dialog.mega-picker { overflow: auto; }
+  #mega-mode-dialog .mp-body { grid-template-columns: minmax(0, 1fr); }
+  #mega-mode-dialog .mp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+#mega-mode-dialog.mega-picker:has(.mp-card:nth-child(11)) { height: min(680px, calc(100dvh - 16px)); }
+#mega-mode-dialog:has(.mp-card:nth-child(11)) .mp-grid {
+  grid-template-rows: none;
+  grid-auto-rows: minmax(120px, max-content);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+  padding: 4px;
+  scrollbar-gutter: stable;
+}
+#mega-mode-dialog:has(.mp-card:nth-child(11)) .mp-stage { min-height: 64px; }
+
+/* Stage 05: the local playtest switch. It is only mounted by js/ui/mega-mode-dev.js on a loopback stand. */
+#mega-mode-dev { position: fixed; left: 12px; bottom: 12px; z-index: 60; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+#mega-mode-dev > button { min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(255, 214, 64, .55);
+  background: rgba(16, 21, 44, .92); color: #ffd640; font: inherit; font-size: 12px; cursor: pointer; }
+#mega-mode-dev-panel { max-width: min(360px, calc(100vw - 24px)); max-height: 70vh; overflow: auto; padding: 12px 14px;
+  border: 1px solid rgba(255, 214, 64, .55); border-radius: 10px; background: rgba(16, 21, 44, .96); color: #f4f8ff;
+  font-size: 12px; line-height: 1.4; }
+#mega-mode-dev-panel h2 { margin: 0 0 8px; font-size: 14px; color: #ffd640; }
+#mega-mode-dev-panel p { margin: 6px 0; white-space: pre-line; }
+#mega-mode-dev-panel .mmd-mode { color: #b9cbf0; }
+#mega-mode-dev-panel .mmd-knobs { margin-top: 10px; color: #ffd640; }
+#mega-mode-dev-panel .mmd-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+#mega-mode-dev-panel .mmd-presets button { padding: 4px 8px; border-radius: 7px; border: 1px solid #71809f;
+  background: #10152c; color: #f4f8ff; font: inherit; font-size: 11px; cursor: pointer; }
+#mega-mode-dev-panel .mmd-presets button.mmd-on { border-color: #ffd640; color: #ffd640; }
+#mega-mode-dev-panel button { min-height: 30px; }
+#mega-mode-dev-panel .mmd-note { color: #9fb0cd; }

@@ -1,0 +1,18 @@
+/* PC card panel as a full-screen detail view (stand 1.44 e605cc46 at 844x390: 20 overlaps, the panel drawn over the flag row
+   and the list). Where css/pc.css turns the open panel into an opaque layer over the whole PC shell (max-width 700px, and
+   short landscape screens when the panel carries Mega help), the controls underneath stayed rendered and reachable by Tab and
+   screen readers while invisible. Under exactly those conditions everything outside the panel is now hidden (visibility, so
+   the layout and scroll position under it do not move); the panel's own Back returns to the list. */
+@media (max-width: 700px) {
+  #scr-pc .pc-shell:has(#pc-body.pc-panel-open) > :not(#pc-body):not(#pc-pending),
+  #scr-pc #pc-body.pc-panel-open > :not(#pc-panel) { visibility: hidden; }
+}
+/* Short landscape (Review B 9835dddf: the stand finding is geometry, the panel must not cover the flag row). The Mega-help
+   panel layer is now confined to the list area: #pc-body becomes its containing block, so the header, search, selects and
+   flag row stay visible and usable above it and only the list it replaces is hidden. Review B fit2: no minimum height, so the
+   bulk-action footer below keeps its full height inside the shell; the panel takes the rest and scrolls. */
+@media (max-width: 1000px) and (max-height: 480px) {
+  #scr-pc #pc-body.pc-panel-open:has(.pc-panel [data-mega-discover]) { position: relative; }
+  #scr-pc .pc-shell:has(#pc-body.pc-panel-open .pc-panel [data-mega-discover]) > .pc-actions { flex-shrink: 0; }
+  #scr-pc #pc-body.pc-panel-open:has(.pc-panel [data-mega-discover]) > :not(#pc-panel) { visibility: hidden; }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "mega-signature-701-v1",
+ "dex": 701,
+ "form": "701/f/0001",
+ "kind": "baked-procedural-effect-clips",
+ "look": "own PokeTide procedural effect (tools/mega-701-art/*.js on the pixelfx core, MIT), designed from the move description",
+ "params": {
+  "scale": 1,
+  "fps": 60,
+  "clips": 4,
+  "slamR": 86,
+  "pixelfxRevision": "5294518ce7c72e48b6100a744596e0acf57f2826"
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-701-v1-frames.json",
+  "indexSha256": "64757478d3b111245c2bfbeb060442d0a9e95fa15f3f413c93715aebb99b5a02",
+  "bin": "assets/mega-signatures/signature-701-v1-frames.bin",
+  "binSha256": "604b9da26508b615af6af82bee702502c88e24185ad4926bfc545eb050daeb35",
+  "binBytes": 254336,
+  "count": 113
+ },
+ "sources": {
+  "mega-701-art/press-twister.js": "ea625c2ea6d8ee4e666fa61be3db61350859b961fb76ddc137e5c19559126be7",
+  "mega-701-art/press-gust.js": "8d42d62d64e798d5243ee1b1afd25b1dcbf05abe3593557ad12a58cf14558590",
+  "mega-701-art/press-slam.js": "8a947ea18d58d06733820de609dc790ce9f304119800a48f62c2b384d79d80bb"
+ },
+ "note": "every pixel is drawn by own code (tools/mega-701-art, rendered with the pixelfx core offline) or at run time by js/entities/mega-701-scene.js; no captured or third-party pixels and no pixelfx code are shipped"
+}

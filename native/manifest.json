@@ -1,0 +1,307 @@
+{
+  "version": 3,
+  "status": "DRAFT_NATIVE_PLACEMENT_FOR_LORCH_REVIEW",
+  "sourceIdentity": {
+    "render": "local-source-bb530b9d1e21d91f538d",
+    "renderHead": "16c20c5dbeab0f24b7d8fd623710d3b729ca6922",
+    "assetsAuthoredAgainst": "local-source-5ab060e3192361e724fe",
+    "paletteMatch": "Hoenn base/looks and goldrock paint identical (palette-compare.mjs exit0)",
+    "tilesManifestSha256": "297bb404de4c4e7e8bbcc3d67bd0080a554ccb9039e2551ddb07862b8f7832d5",
+    "balloonManifestSha256": "af620ef5c4579b1f7564d23745eaa482f7c109729b5996432b87ce743b55c113"
+  },
+  "grid": {
+    "artTile": 16,
+    "gamePX": 2,
+    "worldTile": 32
+  },
+  "groundTiles": [
+    {
+      "file": "/tiles-r2/assets/flood/nw.png",
+      "tx": -33,
+      "ty": -28
+    },
+    {
+      "file": "/tiles-r2/assets/flood/n.png",
+      "tx": -32,
+      "ty": -28
+    },
+    {
+      "file": "/tiles-r2/assets/flood/n.png",
+      "tx": -31,
+      "ty": -28
+    },
+    {
+      "file": "/tiles-r2/assets/flood/ne.png",
+      "tx": -30,
+      "ty": -28
+    },
+    {
+      "file": "/tiles-r2/assets/flood/nw.png",
+      "tx": -34,
+      "ty": -27
+    },
+    {
+      "file": "/tiles-r2/assets/flood/ripple.png",
+      "tx": -33,
+      "ty": -27
+    },
+    {
+      "file": "/tiles-r2/assets/flood/center.png",
+      "tx": -32,
+      "ty": -27
+    },
+    {
+      "file": "/tiles-r2/assets/flood/center.png",
+      "tx": -31,
+      "ty": -27
+    },
+    {
+      "file": "/tiles-r2/assets/flood/center.png",
+      "tx": -30,
+      "ty": -27
+    },
+    {
+      "file": "/tiles-r2/assets/flood/ne.png",
+      "tx": -29,
+      "ty": -27
+    },
+    {
+      "file": "/tiles-r2/assets/flood/sw.png",
+      "tx": -34,
+      "ty": -26
+    },
+    {
+      "file": "/tiles-r2/assets/flood/center.png",
+      "tx": -33,
+      "ty": -26
+    },
+    {
+      "file": "/tiles-r2/assets/flood/center.png",
+      "tx": -32,
+      "ty": -26
+    },
+    {
+      "file": "/tiles-r2/assets/flood/center.png",
+      "tx": -31,
+      "ty": -26
+    },
+    {
+      "file": "/tiles-r2/assets/flood/center.png",
+      "tx": -30,
+      "ty": -26
+    },
+    {
+      "file": "/tiles-r2/assets/flood/se.png",
+      "tx": -29,
+      "ty": -26
+    },
+    {
+      "file": "/tiles-r2/assets/flood/sw.png",
+      "tx": -33,
+      "ty": -25
+    },
+    {
+      "file": "/tiles-r2/assets/flood/s.png",
+      "tx": -32,
+      "ty": -25
+    },
+    {
+      "file": "/tiles-r2/assets/flood/s.png",
+      "tx": -31,
+      "ty": -25
+    },
+    {
+      "file": "/tiles-r2/assets/flood/se.png",
+      "tx": -30,
+      "ty": -25
+    },
+    {
+      "file": "/tiles-r2/assets/amber/embedded-a.png",
+      "tx": -35,
+      "ty": -27
+    },
+    {
+      "file": "/tiles-r2/assets/amber/embedded-b.png",
+      "tx": -35,
+      "ty": -26
+    },
+    {
+      "file": "/tiles-r2/assets/amber/cracked-a.png",
+      "tx": -34,
+      "ty": -25
+    },
+    {
+      "file": "/tiles-r2/assets/amber/dirt-a.png",
+      "tx": -33,
+      "ty": -24
+    }
+  ],
+  "decor": [
+    {
+      "file": "/tiles-r2/assets/decor/amber-rock.png",
+      "tx": -36,
+      "ty": -28,
+      "anchor": [
+        12,
+        19
+      ]
+    },
+    {
+      "file": "/tiles-r2/assets/decor/resin-stump.png",
+      "tx": -29,
+      "ty": -28,
+      "anchor": [
+        12,
+        26
+      ]
+    },
+    {
+      "file": "/tiles-r2/assets/decor/driftwood-reeds.png",
+      "tx": -28,
+      "ty": -26,
+      "anchor": [
+        12,
+        18
+      ]
+    }
+  ],
+  "nativeProps": [
+    {
+      "type": "tree",
+      "tx": -27,
+      "ty": -29,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "tx": -39,
+      "ty": -24,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "tx": -26,
+      "ty": -24,
+      "variant": 0
+    },
+    {
+      "type": "rock",
+      "tx": -37,
+      "ty": -23,
+      "variant": 0
+    },
+    {
+      "type": "grass",
+      "tx": -30,
+      "ty": -23,
+      "variant": 0
+    },
+    {
+      "type": "grass",
+      "tx": -40,
+      "ty": -27,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "tx": -24,
+      "ty": -27,
+      "variant": 0
+    },
+    {
+      "type": "tree",
+      "tx": -41,
+      "ty": -31,
+      "variant": 0
+    },
+    {
+      "type": "rock",
+      "tx": -25,
+      "ty": -24,
+      "variant": 0
+    },
+    {
+      "type": "grass",
+      "tx": -23,
+      "ty": -30,
+      "variant": 0
+    }
+  ],
+  "balloon": {
+    "file": "/balloon-r3/sprites/balloon-idle.png",
+    "frame": {
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        32,
+        90
+      ]
+    },
+    "index": 0,
+    "tx": -44,
+    "ty": -23,
+    "world": {
+      "x": -1468,
+      "y": -900
+    },
+    "screen": {
+      "phone": {
+        "left": 154,
+        "top": 175,
+        "right": 282,
+        "bottom": 367
+      },
+      "desktop": {
+        "left": 52,
+        "top": 340,
+        "right": 180,
+        "bottom": 532
+      }
+    }
+  },
+  "evacRing": {
+    "status": "ready",
+    "file": "/tiles-r2/assets/decor/evac-ring.png",
+    "assetSha256": "950854f141908b818731a38510efdc84a7aef216c3ce303c3e574fb0c334dc55",
+    "frame": {
+      "width": 64,
+      "height": 40,
+      "anchor": [
+        32,
+        36
+      ]
+    },
+    "rects": [
+      [
+        0,
+        0,
+        64,
+        40
+      ],
+      [
+        64,
+        0,
+        64,
+        40
+      ]
+    ],
+    "frames": 2,
+    "durationMs": 400,
+    "index": 0,
+    "flat": true,
+    "ySorted": true,
+    "screen": {
+      "x": 0.55,
+      "y": 0.56
+    },
+    "view": "hud-evacuation",
+    "palette": {
+      "outline": "#17191d",
+      "amberDark": "#8a6416",
+      "amber": "#d1a224",
+      "amberLight": "#ffe27a"
+    },
+    "note": "Accepted amber palette; do not recolor to foam/water. Flat native Y-sorted ground ring, no vector/overlay."
+  },
+  "placementNote": "DRAFT organic placement on the confirmed frame; native capture must confirm composition after the heavy lease."
+}

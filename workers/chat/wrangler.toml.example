@@ -1,0 +1,17 @@
+name = "poketide-chat"
+main = "index.js"
+compatibility_date = "2026-10-19"
+workers_dev = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "poketide"
+database_id = "REPLACE_WITH_RESOURCE_ID"
+
+[durable_objects]
+bindings = [{ name = "CHAT_HUB", class_name = "ChatHub" }]
+[[migrations]]
+tag = "chat-v1"
+new_sqlite_classes = ["ChatHub"]
+[vars]
+CHAT_ENABLED = "false"

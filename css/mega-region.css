@@ -1,0 +1,24 @@
+/* Mega access A2: the Mega Stones strip on a region banner and the Mega level bar in the collection card. Uses the
+   kit tokens (--gold) and the same panel paint as css/mega-menu-kit.css; nothing here applies while the flags are off,
+   because no element with these classes exists then. */
+.mr-strip { margin: 6px 0; padding: 6px 8px; border: 2px solid rgba(244,248,255,.2); border-radius: 10px; background: rgba(0,0,0,.2); font-size: 12px; }
+.mr-head { color: var(--gold); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mr-count { color: inherit; opacity: .8; font-size: 11px; }
+.mr-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; }
+.mr-line { margin: 4px 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mr-error { color: #ff8a8a; }
+.mr-target { max-width: 100%; min-height: 32px; background: rgba(0,0,0,.2); color: inherit; border: 2px solid rgba(244,248,255,.2); border-radius: 10px; }
+.mr-use { min-height: 32px; }
+.mr-info summary { cursor: pointer; display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border: 2px solid rgba(244,248,255,.3); border-radius: 50%; list-style: none; }
+.mr-info summary::-webkit-details-marker { display: none; }
+.mr-info p { margin: 4px 0; }
+.mr-pool { margin: 4px 0; padding-left: 16px; }
+.mr-coming { opacity: .6; }
+.mr-level { margin: 6px 0; }
+.mr-level-head { color: var(--gold); }
+.mr-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-width: 220px; margin: 4px 0; }
+.mr-seg { height: 8px; border-radius: 3px; background: rgba(244,248,255,.18); }
+.mr-seg.on { background: var(--gold); }
+.mr-shadows { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 4px 0 0; padding: 0; }
+.mr-shadow { display: flex; flex-direction: column; align-items: center; font-size: 11px; opacity: .85; }
+.mr-shadow canvas { order: -1; width: 48px; height: 48px; filter: brightness(0); }

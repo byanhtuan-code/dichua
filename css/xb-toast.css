@@ -1,0 +1,10 @@
+/* PKG-B8: run-start banner and pre-evacuation announcement (presentation only). v24: bottom-left of the game area on every size (desktop left 72 / bottom 140, phone left 16 / bottom 36) (clear of Tide plate, HP numbers, Hold plate and the quick bar). */
+.xb8-toast { position: fixed; z-index: 45; left: 72px; bottom: 140px; width: min(430px, 72vw); box-sizing: border-box; padding: 8px 14px; text-align: center; pointer-events: none;
+  border: 2px solid #d9a441; border-radius: 6px; background: rgba(10, 22, 46, 0.94); color: #fff; animation: xb8-in .25s ease-out; }
+.xb8-toast.soon { border-color: #5fd68a; background: rgba(12, 46, 28, 0.94); }
+.xb8-title { font: 700 20px/1.15 Pixelify Sans, system-ui, sans-serif; text-shadow: 0 1px 0 #000; }
+.xb8-sub { margin-top: 4px; font: 600 12px/1.2 Pixelify Sans, system-ui, sans-serif; color: #ffe9a8; }
+.xb8-toast.soon .xb8-sub { color: #c9f5d9; }
+@keyframes xb8-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 1000px) { .xb8-toast { left: 16px; bottom: 46px; width: min(280px, 34vw); padding: 5px 8px; } .xb8-title { font-size: 14px; } .xb8-sub { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .xb8-toast { animation: none; } }

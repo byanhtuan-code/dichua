@@ -1,0 +1,45 @@
+/* Co-op leaderboard V2 (team board, flag COOP_BOARD_V2) in the game's board style (screen owner U1, rule 26; the executor
+   owns logic and markup). Every rule is scoped to the V2-only marker classes the V2 markup carries (coop-team-steps,
+   coop-teams, coop-how, coop-back, coop-run), which the released V1 co-op board never renders: with the flag OFF nothing
+   here matches. Layout only; frames, colours and fonts come from the kit (.on-podium*, .on-table, .btn, .panel). */
+
+/* Podium: a team step has no sprite stage (a team has no single partner); the step keeps its height scale. */
+.coop-team-steps .on-podium { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-end; align-content: flex-end; column-gap: 2px; }
+.coop-team-steps .on-podium > .on-podium-meta, .coop-team-steps .on-podium > .on-podium-step { flex: 0 0 100%; text-align: center; }
+/* Owner item 6 (17.11): one line per member - partner portrait, nick (the kit podium name weight) and that member's knockouts;
+   the team knockouts and the run time stay on the kit meta line below. The portrait is the clearer option at both sizes
+   (reports/ui-u1-coop-lb-item6/ITEM6-PORTRAIT-vs-SPRITE-*). */
+.coop-team-steps .coop-pod-members { flex: 0 0 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 2px; min-width: 0; }
+.coop-team-steps .coop-pod-member { display: flex; align-items: center; gap: 4px; max-width: 100%; white-space: nowrap; }
+.coop-team-steps .coop-pod-member img { flex: none; image-rendering: pixelated; }
+.coop-team-steps .coop-pod-nick { font-weight: 700; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.coop-team-steps .on-podium:hover .coop-pod-nick { color: var(--gold); }
+.coop-team-steps .coop-pod-kos { color: var(--muted); }
+@media (max-height: 520px) { .coop-team-steps .coop-pod-member img { width: 18px; height: 18px; } .coop-team-steps .coop-pod-members { gap: 1px; } }
+/* Tall screens: the #2/#3 steps are about 105 px wide; a 24 px portrait + nick + knockouts at the step font cut the nick ("Ro...").
+   20 px portraits and 13 px member lines keep a short nick whole; a long nick still ends in an ellipsis. */
+@media (min-height: 521px) { .coop-team-steps .coop-pod-member { font-size: 13px; gap: 3px; } .coop-team-steps .coop-pod-member img { width: 20px; height: 20px; } }
+
+/* Team list: portrait, nick and knockouts of each member on one centre line. */
+.coop-teams td img { vertical-align: middle; image-rendering: pixelated; }   /* no extra margin: it widened the member column and wrapped the team names at 1280x720 */
+.coop-run td img { vertical-align: middle; margin-right: 4px; image-rendering: pixelated; }
+
+/* How it is ranked: a kit panel with a gold summary line instead of a bare disclosure triangle in muted text. */
+.coop-how { margin: 6px 0 8px; padding: 6px 10px; background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.2); border-radius: 10px; }
+.coop-how > summary { cursor: pointer; color: var(--gold); font-weight: 700; list-style: none; }
+.coop-how > summary::-webkit-details-marker { display: none; }
+.coop-how > summary::before { content: '+ '; }
+.coop-how[open] > summary::before { content: '- '; }
+.coop-how > p { margin: 6px 0 2px; color: var(--ink); line-height: 1.35; }
+/* Short screens (844x390): the panel takes no more height than the old one-line disclosure (.sub at max-height 520px: 13 px
+   text + 8 px bottom margin), so the third team row stays whole above the "your best team" bar. */
+@media (max-height: 520px) { .coop-how { margin: 0 0 4px; padding: 1px 8px; font-size: 12px; line-height: 15px; } .coop-how > p { margin: 4px 0 2px; } }
+
+/* Run detail: Back on its own line, the two tables spaced, row labels muted like the kit table heads. */
+.coop-back { margin: 0 0 8px; }
+.coop-run { margin: 6px 0 10px; }
+.coop-run th[scope=row] { text-align: left; color: var(--muted); font-weight: 400; }
+
+/* Narrow upright windows (390x844): a third of the window is ~110 px, the 17 px time line ('3,790 · 24:30') was cut at the
+   window edges on the #2 and #3 steps. */
+@media (max-width: 520px) { .coop-team-steps .on-podium-time { font-size: 12px; } }

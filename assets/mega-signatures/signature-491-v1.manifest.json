@@ -1,0 +1,27 @@
+{
+ "id": "mega-signature-491-v1",
+ "dex": 491,
+ "form": "491/f/0002",
+ "kind": "baked-procedural-effect-clips",
+ "look": "own PokeTide procedural effect (tools/mega-491-art/*.js on the pixelfx core, MIT), designed from the move description",
+ "params": {
+  "scale": 1,
+  "fps": 60,
+  "clips": 3,
+  "pixelfxRevision": "5294518ce7c72e48b6100a744596e0acf57f2826"
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-491-v1-frames.json",
+  "indexSha256": "5be2c4c9e8061dd3965a45ebe2f90d0a9e9868ea15d09a48b2b6469a4ef5342b",
+  "bin": "assets/mega-signatures/signature-491-v1-frames.bin",
+  "binSha256": "25a40594f7942b0e3d6f3c22c03de97ab9fbf854905fa9eb4b8bf3d4dee2e309",
+  "binBytes": 334507,
+  "count": 128
+ },
+ "sources": {
+  "mega-491-art/nightmare-spill.js": "45eb07629f94fa840bceed272d13ee2cafdb3dbbca9f1acaf325401bd9684f0f",
+  "mega-491-art/nightmare-hands.js": "ef1ebbba572d14d1502d98f665d59ddfd208edb92f09f1073d9901c1dc2db29d",
+  "mega-491-art/nightmare-mark.js": "0f52ee1e54ff8f21a74ef3850be4e28ceafafaa9aa9730d8926df75fd0ad191d"
+ },
+ "note": "every pixel is drawn by own code (tools/mega-491-art, rendered with the pixelfx core offline) or at run time by js/entities/mega-491-scene.js; no captured or third-party pixels and no pixelfx code are shipped"
+}

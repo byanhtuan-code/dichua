@@ -1,0 +1,16 @@
+/* PKG-B11: quick-use bar (presentation only) */
+.xq-bar { position: fixed; left: calc(50% + 40px); bottom: 8px; z-index: 41; display: flex; gap: 6px; padding: 5px 8px; border: 2px solid #d9a441; border-radius: 8px; background: rgba(10, 22, 46, 0.92); }
+.xq-cell { position: relative; width: 52px; height: 52px; padding: 0; border: 2px solid #3a4b73; border-radius: 6px; background: #141b2e; color: #f4ecd8; font: 700 11px/1.1 Pixelify Sans, system-ui, sans-serif; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; }
+.xq-cell[data-empty="1"] { opacity: 0.45; cursor: default; }
+.xq-cell[data-empty="0"] { border-color: #5fd68a; }
+.xq-cell[data-slot="I"] { border-color: #d9a441; opacity: 1; }
+.xq-cell[data-pending="1"] { filter: grayscale(0.8) brightness(0.7); }
+.xq-key { position: absolute; left: 3px; top: 3px; min-width: 16px; padding: 1px 4px; border-radius: 3px; background: #2a3763; color: #fff; font-size: 12px; text-align: center; }
+.xq-name { position: absolute; left: 2px; right: 2px; top: 20px; text-align: center; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #cfe7ff; }
+.xq-count { margin-bottom: 3px; font-size: 12px; text-shadow: 0 1px 0 #000; }
+/* touch-size cells for phones and coarse-pointer tablets (1024 px wide touch devices included) */
+@media (max-width: 1100px), (pointer: coarse) { .xq-bar { bottom: 6px; gap: 6px; } .xq-cell { width: 56px; height: 56px; } }
+/* short viewports (phone landscape): sit right of the Hold plate and left of DASH, above the footer hint line */
+@media (max-height: 520px) { .xq-bar { left: auto; right: 104px; bottom: 26px; gap: 4px; padding: 4px; } }
+.xq-cell[data-empty="1"] .xq-name { color: #9fb3d9; }
+.xq-cell[data-empty="1"] .xq-key { background: #3a4b73; }

@@ -1,0 +1,5 @@
+# Mega 150 force-field wave: reference-recipe port (no MATCH claimed)
+
+- Look: the procedural recipe in `tools/mega-150-reference/recipe.js` (own code): caster glow and gathering energy, the growing force-field edge with pixel noise, the lifted foes with aura, landing mark and burst. It follows a reference recipe that the owner approved for Mega moves; the internal report `megasrc-150-recipe-20261115/RECIPE.md` records the source and every value.
+- No captured reference pixels or reference files are shipped. Frames are baked by `tools/mega-150-reference-bake.cjs` (page `tools/mega-150-reference/bake.html`, crowd data `tools/mega-150-reference/crowd.json` built by `tools/mega-150-crowd.cjs`) in world pixels (scale 1) into the lazy pack `signature-150-v1-frames.*`. The hook `js/entities/mega-150-scene.js` is gated by the flag `mega150V1` (default OFF).
+- Presentation only: no combat, damage, data, save, reward or resource logic. A Mega is a power boost plus a new sprite and animations, never a resource source.

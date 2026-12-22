@@ -1,0 +1,77 @@
+/* Clans kit screen (css/clans-kit.css, loaded by the kit markup only; css/clans.css stays for a tab still running the old markup): layout only. Panel, buttons, tabs, inputs, rows, bar and table come from the kit in style.css
+   (.scr.dim > .box, .btn, .gen-tab, .field, .fr-row, .stat .bar, .on-table). */
+#clans-dialog{z-index:85}
+.clans-box{width:min(760px,100%);display:flex;flex-direction:column;overflow:hidden}
+/* Header and tabs stay put; the content scrolls inside the box, so the bottom is always reachable (844x390). */
+.clans-body{flex:1 1 auto;min-height:0;overflow:auto;padding:2px 4px 2px 0}
+.clans-box .row.between h2{min-width:0;overflow-wrap:anywhere}
+.clans-header{flex-wrap:nowrap;flex:none}
+.clans-identity{flex:1;min-width:0;margin:0}
+.clans-identity>div{min-width:0}
+.clans-identity img,.clans-header>button{flex:none}
+.clans-identity h2{margin:0}
+.clans-box :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.clans-box button:disabled{cursor:wait}
+.clans-form{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:14px 0}
+.clans-field{display:flex;flex-direction:column;gap:5px;min-width:120px;flex:1}
+.clans-field .field{min-width:0;width:100%;box-sizing:border-box}
+.clans-members{list-style:none;margin:12px 0;padding:0}
+.clans-invite{margin:6px 0}
+.clans-members .fr-row,.clans-invite{flex-wrap:wrap}
+.clans-members span,.clans-invite span{flex:1;min-width:100px;overflow-wrap:anywhere}
+/* Two-line kit row text: name in the row's bold size, details in the kit muted .st line. */
+.clans-row-text{display:flex;flex-direction:column;gap:2px}
+.clans-row-text b{overflow-wrap:anywhere}
+.clans-empty{margin:10px 0}
+.clans-step{margin:8px 0;padding:10px 14px}
+.clans-step>b{font-size:18px}
+.clans-step p{margin:4px 0}
+.clans-step .sub{margin:4px 0}
+.clans-box [role=status]{color:var(--gold);margin:0 0 8px}
+.clans-box [role=status]:empty{display:none}
+.clans-box img{image-rendering:pixelated;object-fit:contain}
+.clans-box form img{flex:none}
+.clans-tabs{flex-wrap:wrap;margin:6px 0 4px}
+.clans-box h3{margin:12px 0 6px}
+.clans-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0}
+.clans-stat-card{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.clans-stat-text{display:flex;flex-direction:column;min-width:0}
+.clans-stat-text b{overflow-wrap:anywhere}
+.clans-stat-text b{font-size:18px}
+.clans-stat-text small{color:var(--muted);font-size:14px}
+.clans-mode-card{margin:8px 0;padding:10px 14px}
+.clans-mode-card .clans-form{margin:0 0 6px;align-items:center}
+.clans-choice{min-width:0}
+.clans-chips{display:flex;flex-wrap:wrap;gap:6px}
+.clans-emblem-pick{width:56px;height:56px;padding:4px;display:flex;align-items:center;justify-content:center}
+.clans-emblem-pick img{width:40px;height:40px}
+.clans-stat{grid-template-columns:1fr;margin:8px 0}
+.clans-stat .bar{height:14px}
+.clans-week-summary{margin:12px 0}
+.clans-week-summary .clans-top{margin:0}
+.clans-week-summary .clans-stat-card{padding:0}
+.clans-week-summary .clans-complete{margin:8px 0 0}
+.clans-complete{color:var(--green);font-weight:700}
+.clans-table-wrap{max-width:100%;overflow:auto}
+.clans-week .on-table{min-width:360px}
+.clans-week .on-table th:nth-child(2),.clans-week .on-table td:nth-child(2){overflow-wrap:anywhere}
+@media(max-height:450px){.clans-dialog{padding:6px}.clans-box{padding:12px}.clans-box h2{font-size:20px}.clans-members .fr-row{padding:4px 8px}}
+/* Create form (owner verdict 17.11, reference = the Pokemon screen): one column read top to bottom - name, emblem cells,
+   then Create - instead of three columns with the name field sunk to the bottom left and Create far right. */
+.clans-create{flex-direction:column;align-items:stretch;gap:12px}
+.clans-create>.clans-field{flex:none;min-width:0}
+.clans-create>.clans-field:first-child{max-width:360px}
+.clans-create>.btn{align-self:flex-start}
+/* Twelve 56 px emblem cells: two even rows of six under the 360 px name field (6 x 56 + 5 x 6 gap = 366). */
+.clans-create .clans-chips{max-width:366px}
+/* Refresh in Find a clan and Expansion is a secondary action: a ghost button at the right of the view (like Back), not a
+   framed primary button sitting first above the content. */
+.clans-refresh{display:block;margin:0 0 8px auto}
+/* The tab row never shrinks: with a long in-clan list the flex column squashed the pills into the body (render 17.11). */
+.clans-tabs{flex:none}
+.panel.clans-founding{
+  background:linear-gradient(180deg,var(--box1),var(--box2));
+  border-color:var(--edge);
+  box-shadow:0 0 0 1px var(--edge-out),inset 0 0 0 1px var(--edge-in);
+}
+.panel.clans-founding>p:first-child{color:var(--gold)}

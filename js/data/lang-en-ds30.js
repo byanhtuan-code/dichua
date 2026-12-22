@@ -1,0 +1,20 @@
+// Bulk PC transaction confirmation and refusal messages.
+G.I18n.register('en', {
+  "pc.bulk.auto": "Auto",
+  "pc.bulk.all": "Rank up all",
+  "pc.bulk.priority": "Priority: one affordable level per upgrade in the displayed order, repeated while affordable.",
+  "pc.bulk.normalOnly": "All owned species, in number order. Normal spare copies only; shiny copies are kept.",
+  "pc.bulk.total": "Total: {0} stardust and {1} copies.",
+  "pc.bulk.star": "Star",
+  "pc.bulk.copy": "{0} copy",
+  "pc.bulk.dust": "{0} stardust",
+  "pc.bulk.cancel": "Cancel",
+  "pc.bulk.confirm": "Confirm purchases",
+  "pc.bulk.unavailable": "Mass purchases are temporarily unavailable. Use individual upgrades.",
+  "pc.bulk.empty": "No available upgrades.",
+  "pc.bulk.changed": "The plan could not be completed. Close this window and check your saved progress before trying again.",
+  "pc.bulk.done": "Upgrades saved.",
+  "pc.bulk.otherTab": "Another tab changed your save. Update that tab before continuing.",
+  "pc.bulk.pending": "Saving is pending. Please wait, then try again.",
+  "pc.bulk.saveUnavailable": "Saving is unavailable. Check your saved progress before trying again.",
+});

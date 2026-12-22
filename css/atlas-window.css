@@ -1,0 +1,11 @@
+/* Atlas as a kit window like the Pokemon screen (1.44 style gap #2, U1). style.css painted the shell flat (#15243c, 2 px grey
+   border) on an opaque near-black screen, under the top bar on tall screens, with a primary Back. Here: the shell takes the
+   kit .box paint (css/style.css .box: gradient, 3 px edge border, radius, edge shadows, text shadow) on the dimmed game,
+   66 px room under the top bar like the other windows, and Back to menu is the ghost button. Layout stays css/atlas.css. */
+#scr-atlas { background: radial-gradient(circle at 50% 40%, rgba(10,20,50,.55), rgba(3,6,16,.88)); }
+#scr-atlas .atlas-shell {
+  background: linear-gradient(180deg, var(--box1), var(--box2)); border: 3px solid var(--edge); border-radius: 12px;
+  box-shadow: 0 0 0 3px var(--edge-out), inset 0 0 0 2px var(--edge-in), 0 18px 50px rgba(0,0,0,.55); text-shadow: 2px 2px 0 var(--shadow);
+}
+#scr-atlas #atlas-back { background: transparent; box-shadow: none; border-color: rgba(244,248,255,.35); padding: 6px 12px; font-size: 14px; }
+@media (min-height: 521px) { #scr-atlas { padding-top: 66px; } }

@@ -1,0 +1,42 @@
+{
+ "id": "mega-signature-94-v73",
+ "dex": 94,
+ "form": "94/f/0001",
+ "kind": "baked-procedural-effect-frames",
+ "look": "procedural shadow-ball recipe (tools/mega-94-reference/recipe.js), reference-recipe port; no MATCH claimed",
+ "params": {
+  "scale": 1,
+  "frames": 51,
+  "fps": 30,
+  "recipe": {
+   "tx": -22.4,
+   "ty": 90.7,
+   "fps": 30,
+   "frames": 51,
+   "seed": 94,
+   "speed": 120,
+   "radius": 24,
+   "count": 8
+  },
+  "crop": [
+   480,
+   328,
+   765,
+   589
+  ]
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-94-v73-frames.json",
+  "indexSha256": "5f9a54cd29ac08012abb0e47f1ec9cee4ab697ac3c30451b15b84054f426a19a",
+  "bin": "assets/mega-signatures/signature-94-v73-frames.bin",
+  "binSha256": "d3c91dfee967c1f8fe69b1de8be8da22f4d209a0ecbea121c6ef0d66524dc71e",
+  "binBytes": 149790,
+  "count": 51
+ },
+ "sources": {
+  "mega-94-reference/bake.html": "89aa23a69757267e184246e91cb2231244bcd08aaaf228bc4fae75b898a1feef",
+  "mega-94-reference/recipe.js": "1505b64fb518839391cbf071c7fc295be7ebc47d0817ef263b4df0a469527914"
+ },
+ "duration": 1.7,
+ "note": "every pixel is drawn by tools/mega-94-reference/recipe.js (own code); no captured reference pixels are shipped"
+}

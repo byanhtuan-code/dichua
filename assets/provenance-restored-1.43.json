@@ -1,0 +1,1531 @@
+{
+ "schema": 1,
+ "purpose": "Art files restored into source for the rc 1.43 package; byte-equal to the shipped rc 1.43 dist (local-source-d4e25b6cc721b54b1592) which carries them from the live 1.42d package.",
+ "count": 254,
+ "files": [
+  {
+   "path": "assets/gift/gift-32.png",
+   "sha256": "7ee50b06e34db3230239f85710bd79f96b237373e386465f9018c0a23fbf7eb4",
+   "bytes": 222,
+   "evidence": "hash recorded in assets/gift/README.md"
+  },
+  {
+   "path": "assets/gift/gift-48.png",
+   "sha256": "f3b987ee68b911553d7de26b7adf6fe6493dddc365da1f9a19b0b7a5bcce197f",
+   "bytes": 257,
+   "evidence": "hash recorded in assets/gift/README.md"
+  },
+  {
+   "path": "assets/gift/gift-64.png",
+   "sha256": "15795d60bc874a9ccf68b665f5ccb73a7dfbaa1e5c1a1b92262d959186df4f6b",
+   "bytes": 286,
+   "evidence": "hash recorded in assets/gift/README.md"
+  },
+  {
+   "path": "assets/gift/gift-open-128.png",
+   "sha256": "224cc71d08d7c528f8544c5029e8e5629af10b28eb42c17a03b0a9dd83defbd2",
+   "bytes": 1993,
+   "evidence": "hash recorded in assets/gift/README.md"
+  },
+  {
+   "path": "assets/gift/gift-open-static-128.png",
+   "sha256": "f1006140d34b0d989974afc366be288975bcb71736b654744466fbcbeb58c3c5",
+   "bytes": 501,
+   "evidence": "hash recorded in assets/gift/README.md"
+  },
+  {
+   "path": "assets/limited/mega-aerodactyl-banner.png",
+   "sha256": "5e3091ec654b7c593354419cb4246c2991b385066257a80f6475aa7bd053a406",
+   "bytes": 492138,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-aerodactyl.png",
+   "sha256": "8293588395c3b912553d840b6782235791cc1dd5d0fdb876d546a8c9dcf61517",
+   "bytes": 605194,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-alakazam-banner.png",
+   "sha256": "5e07e793c7392113521b391678f50796ca37531c3237a251fff1efac974e3002",
+   "bytes": 538486,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-alakazam.png",
+   "sha256": "7149f872eee88569d3fd812c4a4042562fd8eb9ec491ef5d7f8cc1bea8555adc",
+   "bytes": 672562,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-charizard-x-banner.png",
+   "sha256": "e59d916bc59858fc81442f18aa08a638ced4a1dead6f18835502578182c66d64",
+   "bytes": 688849,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-charizard-x.png",
+   "sha256": "9e1f9f493d5f8b06c922b158c88be71540e971a0e3a9658f8dbbccf6f7d73211",
+   "bytes": 1170962,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-gengar-banner.png",
+   "sha256": "be3fba0ee40bc2078d2e942b5ccf3fcbd20ff92b714ca6b673261e1d0e91fddf",
+   "bytes": 227893,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-gengar.png",
+   "sha256": "c65a1dc80ae5144f1182ca67ca58e80b49dab6839b4052e2ec2ca27ecf977e46",
+   "bytes": 253416,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-kangaskhan-banner.png",
+   "sha256": "67eb26aff01c38bdb2f2ae5fb27c4c902bcb0c74649cd81d08c88fe4ae761c72",
+   "bytes": 716740,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-kangaskhan.png",
+   "sha256": "8c4fb723ae341c9049a487b4ac47a62808a3a71977936ff56765936e0a511d56",
+   "bytes": 1214155,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-mewtwo-y-banner.png",
+   "sha256": "27e3025f99250f498349b16e59f3c7b2660fc0c6b8f8835ef191da6f1d70e9e0",
+   "bytes": 326773,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-mewtwo-y.png",
+   "sha256": "4019437628ab4756c0e69c8ce908e59822b66ab85b8761d32d2ac685aee0dd7d",
+   "bytes": 576972,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-tyranitar-banner.png",
+   "sha256": "87c2bd9a7d8e6d6216987d158d5f6686574cd4c2695dcfa31ef8a128afde80e7",
+   "bytes": 579376,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/limited/mega-tyranitar.png",
+   "sha256": "91e3a822c9784fc6bf5e13b0f7e628710e48b0fb7fe8ff73662532778cb92e8b",
+   "bytes": 888887,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/mega-mode/mega-mode-128x64.png",
+   "sha256": "ff422838a3c22a545cc80d3d60496f444115a9560afe4b96b0dd6dd1892a2a50",
+   "bytes": 7162,
+   "evidence": "no hash recorded in the repository; Owner-selected Mega-mode art; assets/mega-mode/OWNER-ART-NOTICE.md and the Mega-mode cut-in notice in CREDITS.md"
+  },
+  {
+   "path": "assets/mega-mode/mega-mode-128x64@2x.png",
+   "sha256": "13989428ec4bb31bb9f5e391be0a7c55eaa86e4018d459e0b855c9a83a9b1c2a",
+   "bytes": 8344,
+   "evidence": "no hash recorded in the repository; Owner-selected Mega-mode art; assets/mega-mode/OWNER-ART-NOTICE.md and the Mega-mode cut-in notice in CREDITS.md"
+  },
+  {
+   "path": "assets/mega-mode/mega-mode-accent-64.png",
+   "sha256": "091a1b210bbce7df7b94a7bce25aa9b9aaca25ddb4e73213bd92b69fa25c586c",
+   "bytes": 293,
+   "evidence": "no hash recorded in the repository; Owner-selected Mega-mode art; assets/mega-mode/OWNER-ART-NOTICE.md and the Mega-mode cut-in notice in CREDITS.md"
+  },
+  {
+   "path": "assets/mega-mode/mega-mode-accent-static-64.png",
+   "sha256": "67ad6a8465ee040f4fb49a492d5b866eb957d71720f086b235bb1c1751a0bfe1",
+   "bytes": 109,
+   "evidence": "no hash recorded in the repository; Owner-selected Mega-mode art; assets/mega-mode/OWNER-ART-NOTICE.md and the Mega-mode cut-in notice in CREDITS.md"
+  },
+  {
+   "path": "assets/mega-mode/mega-mode-badge-16.png",
+   "sha256": "cbdf3cebcdf4f18cd910094f07b9067413606eec8ceeedfeba9bb02f7997e122",
+   "bytes": 164,
+   "evidence": "no hash recorded in the repository; Owner-selected Mega-mode art; assets/mega-mode/OWNER-ART-NOTICE.md and the Mega-mode cut-in notice in CREDITS.md"
+  },
+  {
+   "path": "assets/mega-mode/mega-mode-badge-24.png",
+   "sha256": "e1745aca926baae1eb6d2e7452468b5364552583a372950d0d68391f3e6788d8",
+   "bytes": 178,
+   "evidence": "no hash recorded in the repository; Owner-selected Mega-mode art; assets/mega-mode/OWNER-ART-NOTICE.md and the Mega-mode cut-in notice in CREDITS.md"
+  },
+  {
+   "path": "assets/mega-mode/mega-mode-badge-32.png",
+   "sha256": "21b79efc7b778cfd70355c9a8d514ae234ff209e21f187e2c825228d5d32b149",
+   "bytes": 184,
+   "evidence": "no hash recorded in the repository; Owner-selected Mega-mode art; assets/mega-mode/OWNER-ART-NOTICE.md and the Mega-mode cut-in notice in CREDITS.md"
+  },
+  {
+   "path": "assets/mega-mode/mega-mode-tile-24.png",
+   "sha256": "05e858855a260596054fcee4dc05a7e58e3b9a0a58b137eb6ac3fcc3903587ed",
+   "bytes": 852,
+   "evidence": "no hash recorded in the repository; Owner-selected Mega-mode art; assets/mega-mode/OWNER-ART-NOTICE.md and the Mega-mode cut-in notice in CREDITS.md"
+  },
+  {
+   "path": "assets/mega-mode/mega-mode-tile-32.png",
+   "sha256": "3572643d685714d0570c73140d6f4949ace6fdc7bddb21d2598e1a73bfb6375e",
+   "bytes": 1595,
+   "evidence": "no hash recorded in the repository; Owner-selected Mega-mode art; assets/mega-mode/OWNER-ART-NOTICE.md and the Mega-mode cut-in notice in CREDITS.md"
+  },
+  {
+   "path": "assets/mega-mode/mega-mode-tile-64.png",
+   "sha256": "6504bfae20449dba29fc105dea0a3c7a01dc10ecc8ec802b1024d1756b2d6c6b",
+   "bytes": 6910,
+   "evidence": "no hash recorded in the repository; Owner-selected Mega-mode art; assets/mega-mode/OWNER-ART-NOTICE.md and the Mega-mode cut-in notice in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/aerodactyl-owner.png",
+   "sha256": "8293588395c3b912553d840b6782235791cc1dd5d0fdb876d546a8c9dcf61517",
+   "bytes": 605194,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/mega/alakazam-owner.png",
+   "sha256": "7149f872eee88569d3fd812c4a4042562fd8eb9ec491ef5d7f8cc1bea8555adc",
+   "bytes": 672562,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/mega/charizard-x-owner.png",
+   "sha256": "9e1f9f493d5f8b06c922b158c88be71540e971a0e3a9658f8dbbccf6f7d73211",
+   "bytes": 1170962,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/mega/gengar-owner.png",
+   "sha256": "c65a1dc80ae5144f1182ca67ca58e80b49dab6839b4052e2ec2ca27ecf977e46",
+   "bytes": 253416,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/mega/kangaskhan-owner.png",
+   "sha256": "8c4fb723ae341c9049a487b4ac47a62808a3a71977936ff56765936e0a511d56",
+   "bytes": 1214155,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/mega/mewtwo-y-owner.png",
+   "sha256": "4019437628ab4756c0e69c8ce908e59822b66ab85b8761d32d2ac685aee0dd7d",
+   "bytes": 576972,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/mega/pack2/ampharos-placeholder.svg",
+   "sha256": "4070c07dd048bc80e9fe8091f2f1b19fd05af73cb64206c28c14f5f47cd9dce8",
+   "bytes": 617,
+   "evidence": "no hash recorded in the repository; Original labelled PLACEHOLDER stand-ins; assets/mega/pack2/README.md and the Mega pack2 paragraph in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/pack2/heracross-placeholder.svg",
+   "sha256": "96d58245ea62acef7489d7d2a9798ea034bbca476e7668fd8c7a3d11532ac580",
+   "bytes": 618,
+   "evidence": "no hash recorded in the repository; Original labelled PLACEHOLDER stand-ins; assets/mega/pack2/README.md and the Mega pack2 paragraph in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/pack2/houndoom-owner.png",
+   "sha256": "fd0a7f62ffbf93d7759114969c289a8b5eac49a75e334f5d6aad512d0384f503",
+   "bytes": 811984,
+   "evidence": "hash recorded in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/pack2/houndoom-placeholder.svg",
+   "sha256": "89c9884af383168d006e3a440690ae5129c426c0ccbac11e0291ba3891280efe",
+   "bytes": 617,
+   "evidence": "no hash recorded in the repository; Original labelled PLACEHOLDER stand-ins; assets/mega/pack2/README.md and the Mega pack2 paragraph in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/pack2/meganium-placeholder.svg",
+   "sha256": "75b9a4b43f6d299cb1f807b639291c32f670ea0b64b6fc14a5317e3df428e3b8",
+   "bytes": 617,
+   "evidence": "no hash recorded in the repository; Original labelled PLACEHOLDER stand-ins; assets/mega/pack2/README.md and the Mega pack2 paragraph in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/pack2/scizor-placeholder.svg",
+   "sha256": "58677d72d39ee055867c602a2cd9598d8f6a89074278fb89d2a5ef596daf0fdd",
+   "bytes": 615,
+   "evidence": "no hash recorded in the repository; Original labelled PLACEHOLDER stand-ins; assets/mega/pack2/README.md and the Mega pack2 paragraph in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/pack2/slowbro-owner.png",
+   "sha256": "9fc206e1a8fe3bb406df2f8e425d1fd011dbdd951edebb3592f7968459345fa7",
+   "bytes": 686000,
+   "evidence": "hash recorded in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/pack2/slowbro-placeholder.svg",
+   "sha256": "a0db0f826e55fdf589bf057c758721d9b8e339806266cae9111debaefb38d4e4",
+   "bytes": 615,
+   "evidence": "no hash recorded in the repository; Original labelled PLACEHOLDER stand-ins; assets/mega/pack2/README.md and the Mega pack2 paragraph in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/pack2/steelix-owner.png",
+   "sha256": "0db39261b58919f3c48cb9b6a7f9bd8f91c6b7b2c3f88fcce6369d72f783e9ae",
+   "bytes": 842211,
+   "evidence": "hash recorded in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/pack2/steelix-placeholder.svg",
+   "sha256": "f0ec5a4151bb0387d0dbe633c5c4ebb8356776d1b48bb724e9f0d9a21e8322e7",
+   "bytes": 616,
+   "evidence": "no hash recorded in the repository; Original labelled PLACEHOLDER stand-ins; assets/mega/pack2/README.md and the Mega pack2 paragraph in CREDITS.md"
+  },
+  {
+   "path": "assets/mega/pack3/absol-owner.png",
+   "sha256": "8a555595f421b8e45de8972ac3181bfb9e8bd28701936abc5cb58b799103557d",
+   "bytes": 738688,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/altaria-owner.png",
+   "sha256": "b8c481dc91a0fcec37171c2c4975ddbcab20e591aeced23a895af7f2b93931ae",
+   "bytes": 886674,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/banette-owner.png",
+   "sha256": "11f5fe90996da1d242121663398c7430e3e831131e8a4c0319f33c9999c922ac",
+   "bytes": 998476,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/camerupt-owner.png",
+   "sha256": "d5a8bb6d170d286046fcaaad35e397d6a5a800bcbeb3acd5f96e8c66f9c12f5c",
+   "bytes": 1064193,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/diancie-owner.png",
+   "sha256": "d039508bf63a8d022dcf0b84cd4b0bc973b40370005a4f79f8264f5dffe86b82",
+   "bytes": 1172760,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/excadrill-owner.png",
+   "sha256": "ad3c3d3963bacba21cbf95ab9ca4df33b128bc6801bc0d12489c75c2e3fea8ee",
+   "bytes": 823589,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/gallade-owner.png",
+   "sha256": "c1bdfbe7797373ad41e0256d1c526be8bad9333edab8f3877039f215b5f2e24e",
+   "bytes": 929159,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/gardevoir-owner.png",
+   "sha256": "0222858da3ba071b9e55a0afa98255240bd5bad423f9a190599c0a1f678261cf",
+   "bytes": 772303,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/glalie-owner.png",
+   "sha256": "0415d8e8da1f87596c960c562e965b702aa64c0421399812753079aa58886399",
+   "bytes": 1564118,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/groudon-owner.png",
+   "sha256": "71ca42b247243b14fa4b3e477cffe378029969038ae701f7a6b60e4adc3dee38",
+   "bytes": 1568417,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/latias-owner-r2.png",
+   "sha256": "6de4e9c52bc15c9e69d8a9140f3a5913eb8cf6042d1fd9920b30efe6eaeb66e3",
+   "bytes": 701319,
+   "evidence": "hash recorded in docs/mega-pack3/PROVENANCE.md"
+  },
+  {
+   "path": "assets/mega/pack3/latios-owner.png",
+   "sha256": "2035d53615771512e6034d1bde649e354d15ed0183124c18129d37979fe5c180",
+   "bytes": 580108,
+   "evidence": "hash recorded in docs/mega-pack3/PROVENANCE.md"
+  },
+  {
+   "path": "assets/mega/pack3/lopunny-owner.png",
+   "sha256": "db91fce7ff5f83e37327619d2634296d69c4563eae8631127ba1c8ceb6cec4cc",
+   "bytes": 933631,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/lucario-owner.png",
+   "sha256": "2b289930bdbbc1e125bccd668ba845f78c31c03e54b5388b1b15b314ac3479ee",
+   "bytes": 475866,
+   "evidence": "hash recorded in docs/mega-pack3/PROVENANCE.md"
+  },
+  {
+   "path": "assets/mega/pack3/manectric-owner.png",
+   "sha256": "a4f75bce6004d5ebd9e89c6be495c9ef9cc8cf441b482c7be4ff2e566f71e5f9",
+   "bytes": 992834,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/mawile-owner.png",
+   "sha256": "95c8eeeca19be5a98505a651fe43deb82d10d7da789225de37a6fbbc5ef07a61",
+   "bytes": 1079780,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/rayquaza-owner.png",
+   "sha256": "c456bd514bf02e592f70fa5b9d0ddf586fd2f1b03c33b2e85eaf26f73c6d0a4a",
+   "bytes": 1095065,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/pack3/sableye-owner.png",
+   "sha256": "d8e8335747546491b332d7a93703b1579f66394d2f65fb685c0ff14529154485",
+   "bytes": 1313582,
+   "evidence": "hash recorded in docs/mega-pack3/accepted-art.json"
+  },
+  {
+   "path": "assets/mega/stones/johto-24.png",
+   "sha256": "681ea2823840bef8373b1928d58bb4ca5b6ea08304f5858841f0c541e0b6fd91",
+   "bytes": 1296,
+   "evidence": "no hash recorded in the repository; Mega stone icons made with image generation and mechanically cropped; assets/mega/stones/README.md and CREDITS.md"
+  },
+  {
+   "path": "assets/mega/stones/johto-32.png",
+   "sha256": "db1e21fddd680a4b3bf5f07f542678bc359873ab31071d2510a8986d9648b06f",
+   "bytes": 1874,
+   "evidence": "no hash recorded in the repository; Mega stone icons made with image generation and mechanically cropped; assets/mega/stones/README.md and CREDITS.md"
+  },
+  {
+   "path": "assets/mega/stones/johto-48.png",
+   "sha256": "70802a13c1f8f067794a8c3ad4468c3d0c2a200df4b7f61584474ec234e243f3",
+   "bytes": 4122,
+   "evidence": "no hash recorded in the repository; Mega stone icons made with image generation and mechanically cropped; assets/mega/stones/README.md and CREDITS.md"
+  },
+  {
+   "path": "assets/mega/stones/kanto-24.png",
+   "sha256": "7664e8203b4214a95dd7056d3f0d6d646f9809f460b389ef96f1c1b18c83526b",
+   "bytes": 1277,
+   "evidence": "no hash recorded in the repository; Mega stone icons made with image generation and mechanically cropped; assets/mega/stones/README.md and CREDITS.md"
+  },
+  {
+   "path": "assets/mega/stones/kanto-32.png",
+   "sha256": "6a8b55e75ad8afd1d109c2f88f5d5096b54fe242133d533cb753ea3dda796050",
+   "bytes": 1880,
+   "evidence": "no hash recorded in the repository; Mega stone icons made with image generation and mechanically cropped; assets/mega/stones/README.md and CREDITS.md"
+  },
+  {
+   "path": "assets/mega/stones/kanto-48.png",
+   "sha256": "43d83410966f2bbcbcf639cb447822c8d5b31f6109a6512cdb9c96c1c3c4010e",
+   "bytes": 4101,
+   "evidence": "no hash recorded in the repository; Mega stone icons made with image generation and mechanically cropped; assets/mega/stones/README.md and CREDITS.md"
+  },
+  {
+   "path": "assets/mega/stones/universal-24.png",
+   "sha256": "9d8a9338cc31fa0bcc3530c24241295d5bab3ab86dd29c5ea4c2ece53bf7bdf3",
+   "bytes": 1317,
+   "evidence": "no hash recorded in the repository; Mega stone icons made with image generation and mechanically cropped; assets/mega/stones/README.md and CREDITS.md"
+  },
+  {
+   "path": "assets/mega/stones/universal-32.png",
+   "sha256": "d18362b16dd33acc21d4af10d2fa2f3f9afdf1e20353cdc712ab519a710b4a43",
+   "bytes": 1954,
+   "evidence": "no hash recorded in the repository; Mega stone icons made with image generation and mechanically cropped; assets/mega/stones/README.md and CREDITS.md"
+  },
+  {
+   "path": "assets/mega/stones/universal-48.png",
+   "sha256": "89bbf5650ad71eaf0eb8a4eb032d36dcd6c43707c8982783ab26bf484c3ad0fb",
+   "bytes": 4261,
+   "evidence": "no hash recorded in the repository; Mega stone icons made with image generation and mechanically cropped; assets/mega/stones/README.md and CREDITS.md"
+  },
+  {
+   "path": "assets/mega/tyranitar-owner.png",
+   "sha256": "91e3a822c9784fc6bf5e13b0f7e628710e48b0fb7fe8ff73662532778cb92e8b",
+   "bytes": 888887,
+   "evidence": "hash recorded in assets/limited/README.md"
+  },
+  {
+   "path": "assets/pokemon/227/f/0001/Attack.png",
+   "sha256": "1e462fa17d2a746d310274b2bcd4a847717d68dd36c39d85647b400694a401a7",
+   "bytes": 15452,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/227/f/0001/Charge.png",
+   "sha256": "a8c3d96318c3fe70264f85d1d2eb6ea9eb0df52696b1a26f56ef7589250b242f",
+   "bytes": 5233,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/227/f/0001/Faint.png",
+   "sha256": "7997055e4306c8d8481aeae03990a863fa90059fe60f5ee55c8c9a88e8a3e6e3",
+   "bytes": 4471,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/227/f/0001/Hurt.png",
+   "sha256": "7997055e4306c8d8481aeae03990a863fa90059fe60f5ee55c8c9a88e8a3e6e3",
+   "bytes": 4471,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/227/f/0001/Idle.png",
+   "sha256": "dd5652225aa10a60b25d4fff7aa5c3264c23148d70d8202e067af65167b7d1bc",
+   "bytes": 9923,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/227/f/0001/Shoot.png",
+   "sha256": "239436826a8accc3d3ebc12c6fa8ac6ca869a4a95fd55047a534f740ee829132",
+   "bytes": 11291,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/227/f/0001/Walk.png",
+   "sha256": "db6a8c1f79bbf92489edcd82de1c8bd49a8837954955470e591cce6803e57d4f",
+   "bytes": 8302,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/227/f/0001/portrait.png",
+   "sha256": "31bef84c5997ea9b746ac4ad9b08406e6e025be96bac94e112a81c75358506d1",
+   "bytes": 1225,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/227/f/0001/s/portrait.png",
+   "sha256": "5e6305894b8224a04745ae017f28baeef5e39c8d886eafcddc6f86ee381fc6fc",
+   "bytes": 1283,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/248/f/0001/s/Attack.png",
+   "sha256": "603782308facda93e13f5e3493ece70d62114dc50d1e6c4f40d66b2c0feff7ce",
+   "bytes": 14917,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/248/f/0001/s/Charge.png",
+   "sha256": "e98763c2a0eebb7b3fa256ba9b06fe8d389ace6771d98ecdc1f4fe0a3dad6693",
+   "bytes": 5977,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/248/f/0001/s/Faint.png",
+   "sha256": "eb186574fd28302de1a1c1e56750d39258cd6c0feec8fa9c09ead49908aa997d",
+   "bytes": 4132,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/248/f/0001/s/Hurt.png",
+   "sha256": "eb186574fd28302de1a1c1e56750d39258cd6c0feec8fa9c09ead49908aa997d",
+   "bytes": 4132,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/248/f/0001/s/Idle.png",
+   "sha256": "49199603c35f351cdd31e91c967cb75669dab169f65461804fad69b6b5fe6b67",
+   "bytes": 6302,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/248/f/0001/s/Shoot.png",
+   "sha256": "c976c628cc77c53695c1f621c3edca39226ff4fb90ba92a103dfef0f2f5b2f48",
+   "bytes": 11157,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/248/f/0001/s/Walk.png",
+   "sha256": "8d5975a9243041478bf1d6202626c693b05bf1b7d6a1dc5edba1c6503233655c",
+   "bytes": 6231,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/Attack.png",
+   "sha256": "bcac9ef3c7be11fc8ec394ddbef115251a351c7bd9da5dc4f47b82c0722ca16b",
+   "bytes": 20205,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/Charge.png",
+   "sha256": "d21394afe80920c35b008e408af3d26cb3aaec193e7267fa7872c47a6b2ae3b2",
+   "bytes": 4123,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/Faint.png",
+   "sha256": "ed0bc6d4db3bfead6898c502fdd87d8b3d6cfa482d90f440d3a98cf42442fee0",
+   "bytes": 4640,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/Hurt.png",
+   "sha256": "ed0bc6d4db3bfead6898c502fdd87d8b3d6cfa482d90f440d3a98cf42442fee0",
+   "bytes": 4640,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/Idle.png",
+   "sha256": "ed0bc6d4db3bfead6898c502fdd87d8b3d6cfa482d90f440d3a98cf42442fee0",
+   "bytes": 4640,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/Shoot.png",
+   "sha256": "d21394afe80920c35b008e408af3d26cb3aaec193e7267fa7872c47a6b2ae3b2",
+   "bytes": 4123,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/Walk.png",
+   "sha256": "6cc77ad3df574c3b275c644deeec5ae6f7c279e13d26d1b169dcc8f6b6382bbb",
+   "bytes": 8723,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/portrait.png",
+   "sha256": "127d8fd53094b2a54de86c7291d2c1e52ffffc74a12222477c7231103e03321c",
+   "bytes": 1596,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/s/Attack.png",
+   "sha256": "75c9da41a7a95af93b019ccd16749781d33987819f13574b5c0b1d7583e35923",
+   "bytes": 20205,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/s/Charge.png",
+   "sha256": "e6aa773007f036cc9b332c60211b7d70400ab8929c1919eb6dcae06aadd65cc4",
+   "bytes": 4124,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/s/Faint.png",
+   "sha256": "9a483adccd432599a959d9cf45a99dd7810c7441d00e5440eb44a149c1e9b34c",
+   "bytes": 4640,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/s/Hurt.png",
+   "sha256": "9a483adccd432599a959d9cf45a99dd7810c7441d00e5440eb44a149c1e9b34c",
+   "bytes": 4640,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/s/Idle.png",
+   "sha256": "9a483adccd432599a959d9cf45a99dd7810c7441d00e5440eb44a149c1e9b34c",
+   "bytes": 4640,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/s/Shoot.png",
+   "sha256": "e6aa773007f036cc9b332c60211b7d70400ab8929c1919eb6dcae06aadd65cc4",
+   "bytes": 4124,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/s/Walk.png",
+   "sha256": "a0e97147be7f1ec0fb3f8d63a48986ad46252319a6d07023413f6407c570e13b",
+   "bytes": 8723,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/pokemon/80/f/0002/s/portrait.png",
+   "sha256": "0763e2dcc01702d6df8d09993dfdb4e5eb7ab42318ac306bbb1b2ff8f324c2c0",
+   "bytes": 1576,
+   "evidence": "no hash recorded in the repository; SpriteCollab form sheets (CC BY-NC 4.0); CREDITS.md SpriteCollab and form-sprite notices (Slowbro 80/f/0002, Skarmory 227/f/0001, Tyranitar 248/f/0001)"
+  },
+  {
+   "path": "assets/ui/badge-new-species.png",
+   "sha256": "f8a0847f113137b1a73b7a8b45ff99469dd83d4a9cae7bcc28ba57218595033e",
+   "bytes": 253,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/badge-new-species@2x.png",
+   "sha256": "7c7c2d66cf05ece0a3ed22ef122aafd55ab6dfca9834c8af38ba1b7a34796d97",
+   "bytes": 322,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/banish.png",
+   "sha256": "bd5701a7b3b4f5cf9f62bdf341632e40e04c3ac6d76b36414e5276b47b8e6152",
+   "bytes": 710,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/discord-mark.png",
+   "sha256": "e94f53f0b3a4ddda6e640074216e3462e63d8186c94eac00a990b77487aa016d",
+   "bytes": 424,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/discord-mark@2x.png",
+   "sha256": "e4a7977025c71a22025b593ac92ea1840af7ae1fbfc5a6fb6c2d3592ac3e8bb1",
+   "bytes": 831,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/daily.png",
+   "sha256": "2b1e12d157a8368342a30de16bfccc95bd8e8d55f77a8b8c86683a9f063be3a3",
+   "bytes": 529,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/daily@2x.png",
+   "sha256": "b3dfda4d7fd71414b1ac889e7d9ce8cc95b232c357cc8b11125ed89525aaaef3",
+   "bytes": 750,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/dex100.png",
+   "sha256": "53ee88301599e3a78455364c80a8ac5c3ac08459ac0ad661fc509540c404d66d",
+   "bytes": 4776,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/dex100@2x.png",
+   "sha256": "621ccd0b394c6ad9b44ff7ef6bfcd9dde89a782668f3619c7010ae7f68238e7d",
+   "bytes": 15103,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/hw26-bronze.png",
+   "sha256": "8bb8846bdd1850ab98c424b9b03f0d83899b8eda36eefc039f528959f1dc3caa",
+   "bytes": 742,
+   "evidence": "no hash recorded in the repository; Ghost Night event art; CREDITS.md event art line (characters belong to their respective owners, see Trademarks)"
+  },
+  {
+   "path": "assets/ui/frames/hw26-bronze@2x.png",
+   "sha256": "a4ddeab9d64e1566c457fc4937fc61825f29545fbfb1e69c1290299d11e714f3",
+   "bytes": 1317,
+   "evidence": "no hash recorded in the repository; Ghost Night event art; CREDITS.md event art line (characters belong to their respective owners, see Trademarks)"
+  },
+  {
+   "path": "assets/ui/frames/hw26-gold.png",
+   "sha256": "97066c66589e0bb0b1b825a0c43435f32c75939cf9437ad6c445899f3c094cd7",
+   "bytes": 853,
+   "evidence": "no hash recorded in the repository; Ghost Night event art; CREDITS.md event art line (characters belong to their respective owners, see Trademarks)"
+  },
+  {
+   "path": "assets/ui/frames/hw26-gold@2x.png",
+   "sha256": "8d630a8f1685f5722f66eff5025c5eb150c48cb7fe039875126ab3ad5e128918",
+   "bytes": 1360,
+   "evidence": "no hash recorded in the repository; Ghost Night event art; CREDITS.md event art line (characters belong to their respective owners, see Trademarks)"
+  },
+  {
+   "path": "assets/ui/frames/hw26-silver.png",
+   "sha256": "5d5414630d2b6c8a9ec90ad459d5b06c686b0bf31d76a6417cb49c1f261969c3",
+   "bytes": 862,
+   "evidence": "no hash recorded in the repository; Ghost Night event art; CREDITS.md event art line (characters belong to their respective owners, see Trademarks)"
+  },
+  {
+   "path": "assets/ui/frames/hw26-silver@2x.png",
+   "sha256": "e014e19b13ab6badd10de8867733ca5b72c7f3de0dc60742884809dc41c247f9",
+   "bytes": 1458,
+   "evidence": "no hash recorded in the repository; Ghost Night event art; CREDITS.md event art line (characters belong to their respective owners, see Trademarks)"
+  },
+  {
+   "path": "assets/ui/frames/hw26-top100.png",
+   "sha256": "4d47f8a8b312e4dc0cf2a1d285d1d50d4661e3981d28d1cdcaa79f3bf18bd8f7",
+   "bytes": 579,
+   "evidence": "no hash recorded in the repository; Ghost Night event art; CREDITS.md event art line (characters belong to their respective owners, see Trademarks)"
+  },
+  {
+   "path": "assets/ui/frames/hw26-top100@2x.png",
+   "sha256": "c8ad95ecf633a680df637bbb7937f55639e2a49653f5cc73fe6a1943c08fb8c5",
+   "bytes": 1053,
+   "evidence": "no hash recorded in the repository; Ghost Night event art; CREDITS.md event art line (characters belong to their respective owners, see Trademarks)"
+  },
+  {
+   "path": "assets/ui/frames/hw26-top50.png",
+   "sha256": "e975d01053e25e60d0edf272f41373ee07cf5342110d8d1420a5e34e1ec1a0ae",
+   "bytes": 911,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/hw26-top50@2x.png",
+   "sha256": "76d448fc0dc39ee82a8ec45724357cad51ff3496975bfc09bee60ac7abcf6bba",
+   "bytes": 1432,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/hw26.png",
+   "sha256": "ffd4591bc5581dc6471aed6a79b89993e0b8abb44327d257b1eee7299fd041f1",
+   "bytes": 797,
+   "evidence": "no hash recorded in the repository; Ghost Night event art; CREDITS.md event art line (characters belong to their respective owners, see Trademarks)"
+  },
+  {
+   "path": "assets/ui/frames/hw26@2x.png",
+   "sha256": "e5a3a028000f69022569e2d2f6571d5c2f30a002e46f4f5249c23a7e10414e10",
+   "bytes": 965,
+   "evidence": "no hash recorded in the repository; Ghost Night event art; CREDITS.md event art line (characters belong to their respective owners, see Trademarks)"
+  },
+  {
+   "path": "assets/ui/frames/region-alola.png",
+   "sha256": "4c58be5073bb313e78e800e3f91217eafc398df18f0cc69af6247221941e8c62",
+   "bytes": 1264,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-alola@2x.png",
+   "sha256": "91017b101f0a13fea4846370859762500b6366ffc664d7ffa62a1c1bd7df8b35",
+   "bytes": 1629,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-galar.png",
+   "sha256": "58a495cf43a4fedac6a5c9e12ab5e984b1203111dfa96f9fedc6604c2c9d9a16",
+   "bytes": 1032,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-galar@2x.png",
+   "sha256": "d3f0e333e93d91f259b0b5c855545f859ce917647a2ce50fa31fe53f766caf5d",
+   "bytes": 1341,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-hoenn.png",
+   "sha256": "011ff6a2bfb4e9ef140f2e81bc833fed968cb07f3720e6df1ec6086bf6f8506b",
+   "bytes": 1321,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-hoenn@2x.png",
+   "sha256": "400c5aa4db5804a099308ddf133f56a664688ef5bdf1ace9fcd9636ebfbdeb3c",
+   "bytes": 1704,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-johto.png",
+   "sha256": "ed6ed6c8f75fc9ce78461e1fb0c5d431c379bb7dc3a66998f79d8474475526b6",
+   "bytes": 1353,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-johto@2x.png",
+   "sha256": "2430dbb5bc0a6f269c94c091e9f37712bee433329fcc93d0057ae48b5f74b00f",
+   "bytes": 1731,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-kalos.png",
+   "sha256": "bc4035e48ee1b60fd44509591c0a9384d605d21a6559954d0d2c9b899f1a005b",
+   "bytes": 1209,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-kalos@2x.png",
+   "sha256": "8db0395d82751bc75f7d7c3c4568fb22fa77c8b4a793334f40c6d74507e5fefe",
+   "bytes": 1574,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-kanto.png",
+   "sha256": "b312efd6d0e31723fc063c39a3081708ca6d4ba21e8c4678448271c6770edff6",
+   "bytes": 1319,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-kanto@2x.png",
+   "sha256": "b2224dab91b7e683f97a709b20f54dd1657f88003a15c7ee82c6dba0082b430e",
+   "bytes": 1686,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-paldea.png",
+   "sha256": "6f46bfad0d6a66b11b08a3d4b98e0fa52acf7309aad43e26d4f988394f239a47",
+   "bytes": 1234,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-paldea@2x.png",
+   "sha256": "ad2acaf07f9e1eb5ef45e58061bbfb3233a52d6004cd27342bbe718b3dde2cd4",
+   "bytes": 1623,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-sinnoh.png",
+   "sha256": "a67397775b4b49ccb902fca9dec80380ac7dd10605e7317cdbd8abf2f4ed734d",
+   "bytes": 1196,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-sinnoh@2x.png",
+   "sha256": "c52c023ccc167ff2e425f10ecc52379dc8b0e53852174131083fcafd6a84b8c9",
+   "bytes": 1514,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-unova.png",
+   "sha256": "3cb887e2f070b60612b9aa2659d4635ca6f7662233fb1e53f8d677f70de8846d",
+   "bytes": 1096,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/region-unova@2x.png",
+   "sha256": "b266d90ffe1e79abd069607463f36469bee3f1d24a1beb760941f648a25a95b4",
+   "bytes": 1431,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/season1.png",
+   "sha256": "72764c88de34f6a0b450267ed371e468f3e75f7077dc8ec4eed3408ad0e04ec6",
+   "bytes": 4729,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/season1@2x.png",
+   "sha256": "0b7d2dcfd3a3ca7be0e2d3e69dd49bb54f33d7a4e8e5d0c317e807f3138e8282",
+   "bytes": 15486,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/shiny10.png",
+   "sha256": "337ceed9738349a464d7b2270b19c953dd2c7288a3a28ebbd61a67ec4ae0e18f",
+   "bytes": 4519,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/shiny10@2x.png",
+   "sha256": "47e885126cea57dd31fbaf576d9efab589c2c4bb84747edd7ad6b89965e65f32",
+   "bytes": 14510,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/top100.png",
+   "sha256": "11193200a3c228d887789d7dc4ab180ce7e663672189176238cd0e083226d9d2",
+   "bytes": 4944,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/top100@2x.png",
+   "sha256": "e4e545d4a7884af371932219c98019fb69ca02ada769128ec4225fc211345416",
+   "bytes": 16391,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/top3-1.png",
+   "sha256": "ea84d5d8c0a8eb64424950f232b0c7e8516a35d8067407d9f890282a90cb5c53",
+   "bytes": 572,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/top3-1@2x.png",
+   "sha256": "fb7dfbfa2e13ec8ca3d0426274fdf1897c43d2580fe5b3f878d325d8039a9623",
+   "bytes": 1258,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/top3-2.png",
+   "sha256": "959d677080116723e1dfa56a199d2da60ac2c273275399750058fe8ebcc5a3bb",
+   "bytes": 528,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/top3-2@2x.png",
+   "sha256": "29743cf8ea3de8f3415f898eb894558f2f45b141e76c000e728f053cfc9de925",
+   "bytes": 1153,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/top3-3.png",
+   "sha256": "e83b42c32b898b1579e0d36e8404fef83ec77940c157bf0702c6280d99242ef3",
+   "bytes": 525,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/top3-3@2x.png",
+   "sha256": "8de5322fbcbd98ed3743cc649cae73593b6ab269cc54ffc6a182c7d5e0dc3520",
+   "bytes": 1084,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-bug.png",
+   "sha256": "652cf323b61a21aa33d0f92ff69db83b0b9c83a776d4643253962e403c6df744",
+   "bytes": 4811,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-bug@2x.png",
+   "sha256": "d628ebc3e9ba399b2f97d13107c755d326cbf9a8d9409e2c8f3395988b07e39f",
+   "bytes": 15840,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-dark.png",
+   "sha256": "87d08cb906e2cc12f050af1cb9c3c29a6318c6561badca28cde7c8700540de78",
+   "bytes": 4327,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-dark@2x.png",
+   "sha256": "1b23afe5e1d31dc574ca1f65d76cffc871adcfffd0fa022186b5759cc7f1fdf5",
+   "bytes": 14022,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-dragon.png",
+   "sha256": "c96c97e7a2a808bc8555e19d1986044d76b1aa2183bc60d66637ad0a4e6e72c3",
+   "bytes": 4792,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-dragon@2x.png",
+   "sha256": "aeb4ea6d0dc250e41f885d8a1d63efccc8218d311c3957591a37fefc36977a02",
+   "bytes": 15809,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-electric.png",
+   "sha256": "2c331eb726bf1c05f8b66e00b3bec6f7c0da7a82df2583270de3ca1c0765ff78",
+   "bytes": 4631,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-electric@2x.png",
+   "sha256": "6bc110ac8462a70201a75f49ff6e566f4290173b7b4657dbd1f5a080154cbc0e",
+   "bytes": 14461,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-fairy.png",
+   "sha256": "cce00e0f483ede5e3d62c8206d66ba33375b08691e9c65d46fe1856b5c45c0cc",
+   "bytes": 4473,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-fairy@2x.png",
+   "sha256": "26742980a12feb96044b46ced92573a6fb56bd7733ae1ad9bf613d01a13592b4",
+   "bytes": 14923,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-fighting.png",
+   "sha256": "7ec8c705a60d3e4ecbf76ffe4aa843af8710d401a3b57419b5c318cb83bd4ee2",
+   "bytes": 4622,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-fighting@2x.png",
+   "sha256": "a0301c49a3ff944df7a8905002ded9ffb7262671bd471c0cf02a44bf3a6ac19e",
+   "bytes": 14635,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-fire.png",
+   "sha256": "62c8f16c3f8f96739b22b913193f8495b513f979c61f1510a9e1d8edee83a45b",
+   "bytes": 4122,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-fire@2x.png",
+   "sha256": "0c13247ec1d0d73e7ae03a97f12fd41ce49957af2ff2500dae678379a584033c",
+   "bytes": 12992,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-flying.png",
+   "sha256": "3d9045f5c161f0fec5eba841ae7ac20d55eb7ba89c0efd5b71fa7c601bb513c9",
+   "bytes": 5073,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-flying@2x.png",
+   "sha256": "f284328f837e492ab62460998d32b2cb1b41e3c1780a5f3ba5ed9d7e6ee80154",
+   "bytes": 15946,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-ghost.png",
+   "sha256": "b0f6444c6d798fc2ecde9deb7041e0ea137c63c528c5c2dcc83a8038c94bad28",
+   "bytes": 4665,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-ghost@2x.png",
+   "sha256": "2a7801b33c39e62636eb47a9ed693aa68a149e01b7e4bd804692c286900394ad",
+   "bytes": 15565,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-grass.png",
+   "sha256": "3ab2d22a4086276b847378b7805777b0a174be26d8dfa23a80380ab68a108f6e",
+   "bytes": 4645,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-grass@2x.png",
+   "sha256": "2a4a68b7e0fc7e3aece35a8b249a364261c3f579d2b6d7d3dcdbaa98e80ee40c",
+   "bytes": 15410,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-ground.png",
+   "sha256": "c37d2909afc63a1950cf6927860ae20bae03372a6de9ba35b026fc24e613005f",
+   "bytes": 4757,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-ground@2x.png",
+   "sha256": "e57486fb201d82310a052a5714333acc596c83f88151624eaf0aba61dac0b148",
+   "bytes": 15465,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-ice.png",
+   "sha256": "11dd0896f6e03bf92f31c60b201ad1b5c1503fdcad2ad87b19ea1d70f5d62c94",
+   "bytes": 4759,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-ice@2x.png",
+   "sha256": "b01b5617fc6d5f550322ed51836fdb0ceea8ac93ef873680a15b6d6164ecef4d",
+   "bytes": 15243,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-normal.png",
+   "sha256": "5bf4eda9f508b8a03aecca730faea92e9421bac7649ffc47f779d19d7ddf9b2c",
+   "bytes": 3982,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-normal@2x.png",
+   "sha256": "e5998621dbbc694a39b130079ded7fe4d9e1acd41fa0d7cfeb607706c20ba1ce",
+   "bytes": 12494,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-poison.png",
+   "sha256": "71b2301fb5cbe124a3505ff130ff54bac72d80a2d052d38b074748f0131fba68",
+   "bytes": 4698,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-poison@2x.png",
+   "sha256": "1ac6f09551b835dd0ea2fd1c135b06d1541575c57468efdd4c30a30d1ba20912",
+   "bytes": 15334,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-psychic.png",
+   "sha256": "8dfe196b5068814870467abbf1125e41d1562e41e66c71ca99422daa7fa6b640",
+   "bytes": 4966,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-psychic@2x.png",
+   "sha256": "943f4dc8bc8f210b2d41ec9bdf562f468ca575320e02d15d250e82308b4916f7",
+   "bytes": 16138,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-rock.png",
+   "sha256": "5c87f1f23ddaf49617073f4a1db2bdaab3ed698ec584e59ef89debaa4cb1753f",
+   "bytes": 4693,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-rock@2x.png",
+   "sha256": "fd399f4943928bd6371924d3815f1557c93670e68a49cf07dabbb596c0a15af5",
+   "bytes": 15372,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-steel.png",
+   "sha256": "dc6e21da7618a85a0b4ccd1924b6046019c87840a2f0bf1a77aa27d4530ace58",
+   "bytes": 3973,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-steel@2x.png",
+   "sha256": "f0e85164a34a2d4f26293de7d0900b2c94f00b837ec98082bc8248772175e461",
+   "bytes": 12530,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-water.png",
+   "sha256": "c54164f87ed3633f9e2bb6478ffcc97d6339935197747f3830998967ece016c3",
+   "bytes": 4625,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/frames/type-water@2x.png",
+   "sha256": "a96311a39e0335b9c147e722319441c5334ea5266ce3177892f50c0e4ed9b697",
+   "bytes": 15100,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/gold.png",
+   "sha256": "2a3469032ae36439591fd158862a9fcaa3bb17a4ef873c2a736fc6b98905cc25",
+   "bytes": 722,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/mega-evolution-arrow.png",
+   "sha256": "6e0e7a148c93f984673aef56c09420ec997e9d9b81ed90a079a5feab1d765c97",
+   "bytes": 223,
+   "evidence": "hash recorded in CREDITS.md"
+  },
+  {
+   "path": "assets/ui/menu-atlas.png",
+   "sha256": "e398b1c7331217ef9454d3448dd2e4ab5211666e14019db69ad26730baed91ac",
+   "bytes": 635,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-atlas@2x.png",
+   "sha256": "483db063d227b2299ba556fc8727c2e82b0f4c31859705e9ff676b2f740918cd",
+   "bytes": 802,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-collectibles.png",
+   "sha256": "b9a5bf872866705bb69a017e214cb0b65b1575c389122265dcb421aad40ceae9",
+   "bytes": 556,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-collectibles@2x.png",
+   "sha256": "369529af44fa0899c59a959a566efd030dd8aaeee519508779a87ba2deeebdc4",
+   "bytes": 750,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-dex.png",
+   "sha256": "39154c70da8edad117412e44cc60333434a0f794e79aedb76ef2040137784adc",
+   "bytes": 826,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-dex@2x.png",
+   "sha256": "aff6c0055fe6ffe69522f03b512464b972d8a1261ac4d8af20dfc33701065a36",
+   "bytes": 962,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-discord-frame.png",
+   "sha256": "8a305146647ab025a350915b456038527272145160b2a16169284e10736a5223",
+   "bytes": 287,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-discord-frame@2x.png",
+   "sha256": "3934a5b8889c49ef734949c2e8aede815823d76fea96b37339162b7318c34628",
+   "bytes": 415,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-eggs.png",
+   "sha256": "a6418c6a71d3b925bded36457fca51e384db48b8c816326764521f54c6b00a42",
+   "bytes": 627,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-eggs@2x.png",
+   "sha256": "3a61d2205e2ef50dc24d8e198b77f0ed0307e6bf1762162f5ad296a6920269eb",
+   "bytes": 758,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-endless.png",
+   "sha256": "fef17d1037109859fcae30af6a3c0c9bf0a68f3775081f16d4933ab99916548f",
+   "bytes": 897,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-endless@2x.png",
+   "sha256": "64897e707c302c04ba94ac87e0cd691de6dc829df9bb58defcd1272c4dace1e1",
+   "bytes": 1028,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-gacha.png",
+   "sha256": "05bc86d5ceddd27ecf1b9106b04a9552c23884d5f3cecd15f8125757871da56b",
+   "bytes": 747,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-gacha@2x.png",
+   "sha256": "865d487344b347a122737429d58f2c049d55843c7a8c13f85bc9119ef8b7a672",
+   "bytes": 896,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-homescreen.png",
+   "sha256": "c7b9081c89fc714c88a81318c065d4cf09b169b09249976b4953c028097cf639",
+   "bytes": 339,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-homescreen@2x.png",
+   "sha256": "b444b028125ca8b9447b023f18981375c47bfea6c936e0a499f27ad857ba8e6d",
+   "bytes": 451,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-missions.png",
+   "sha256": "b0098b8bd32b076741757997a8290f8cfc2cbea7297cb1714500580da7676d1e",
+   "bytes": 496,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-missions@2x.png",
+   "sha256": "2882c8f289edea8a484c06655046edaf02e579abf748517382c719bdac147945",
+   "bytes": 632,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-notebook.png",
+   "sha256": "960e0e07b97043046b04f27a557417d1f144d22bb833efdb864923ff92dbeb07",
+   "bytes": 388,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-notebook@2x.png",
+   "sha256": "44848c9e566612438ebec7476d31ee75d72c22a797703f5e9cd8710a04f3f7bd",
+   "bytes": 556,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-play.png",
+   "sha256": "16872fb492c309bc6dad327ce3709efcc4903c77f0cf1a9bdda4296edb6e54e4",
+   "bytes": 524,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-play@2x.png",
+   "sha256": "2dd98123960795605abd8bd350e8459124dd33e23f47f13c20c0c13b20727637",
+   "bytes": 625,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-region.png",
+   "sha256": "b424968639f6d234a7324fafa95aae514da1413810a308693a744ac9706b9874",
+   "bytes": 724,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-region@2x.png",
+   "sha256": "099a066fe6d5663cc39968823ddc8b6fe5144e2b8b4bae1ab19d138b797fc90c",
+   "bytes": 851,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-settings.png",
+   "sha256": "96f0970730b09326356e4e561ca762de9ec421df022b6d7c9b001f4d1ca1f21f",
+   "bytes": 813,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-settings@2x.png",
+   "sha256": "c2ba1a5ef14cae54bc25a170dba24dd638c5b771f899ff8c2b6a135f3da533e8",
+   "bytes": 941,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-species-upgrades.png",
+   "sha256": "f19231d9806e0627aeb7ebdbcf3eb3cc0081d344cb818ebd645cb873ebbfaee7",
+   "bytes": 439,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-species-upgrades@2x.png",
+   "sha256": "18ca65af034b31c11f2e5942fcb87a84b09275128fd140dd2af7c111e490e6e8",
+   "bytes": 633,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-upgrades.png",
+   "sha256": "d9827c0d504a1a65d49a5c0ffa251632c16230cc68da1323b4e8a959e63b8a33",
+   "bytes": 639,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/menu-upgrades@2x.png",
+   "sha256": "0ae3eecf7981955af4b1994b23b5ad5ecee344ae317d1cae9d6484444d4008e8",
+   "bytes": 768,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/rarity-common.png",
+   "sha256": "ba3d62660b5574c588ccb5df18ad6decfdb5cfa41c0d427b43f4f08627953ebd",
+   "bytes": 554,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/rarity-epic.png",
+   "sha256": "c02d552a112b71ecbd965e19585cff420b40b338ba344cf33c78552f27bb0922",
+   "bytes": 516,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/rarity-legendary.png",
+   "sha256": "081313795b60962e79f7b51dc7f2ec3360ea90269914498ace6e6813ebaf73a3",
+   "bytes": 509,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/rarity-rare.png",
+   "sha256": "73c90bba66659ebc5e5bc78bcbfa3152fe768ea2fe4f85dd2c7d6c8df693c3fd",
+   "bytes": 515,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/rarity-uncommon.png",
+   "sha256": "efee3db10fabc3df5c0a90dad274b78385ddda3079e9073a76e46ffbbf4b8ac8",
+   "bytes": 515,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/reroll.png",
+   "sha256": "cebd1c533932812c7d05230eeabb661eb445fbb75377523fd1f7d7a0f7fc4792",
+   "bytes": 666,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/skip.png",
+   "sha256": "b6db1c9c8495e8935ec84519a70064daf2a8d41d26353896c8f68e7bb6599702",
+   "bytes": 465,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/stardust.png",
+   "sha256": "86a73b433248d4ed1903556bc83698662882deb68d7e43845cb39b18c8bd71cd",
+   "bytes": 529,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-contact.png",
+   "sha256": "7bb8c09f947c0fb470bb02d0c161aeae2ae7550e4354dd26d3d01cfcda41f54b",
+   "bytes": 414,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-contact@2x.png",
+   "sha256": "95fe30cf86d0c5830888c69f51aa9ddb0248bb25b63a90dc1ce9ff81939656c6",
+   "bytes": 523,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-discord-frame.png",
+   "sha256": "852f932496aceb2f9e00e4b75dde6cf10afab413ec3af99e74987d0ef39005d6",
+   "bytes": 292,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-discord-frame@2x.png",
+   "sha256": "087d0f963579229edca95300eb751bebac9f0efdbbdbf50b8401a6586e2f9ccb",
+   "bytes": 391,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-fullscreen-exit.png",
+   "sha256": "a2ad8f347a1aae9c062a29d6fa31137b2f5da61c99b86b6698d7fcf6214a69ea",
+   "bytes": 449,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-fullscreen-exit@2x.png",
+   "sha256": "f4f2237103f518e37cec6e82048ca1c6372bd6816a7dba4bc63140855d214d7d",
+   "bytes": 634,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-fullscreen.png",
+   "sha256": "2fcdcc6218cd894fd341c351202eac7fb71130cd17ccb821a1cb0d3a0dace4cb",
+   "bytes": 473,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-fullscreen@2x.png",
+   "sha256": "0bca56bfdb16f4a152b92bdf980cd3b93d3b9c1901248bd8928e42bb9dd802ba",
+   "bytes": 641,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-lang.png",
+   "sha256": "1d716ad55cd2e50b0945593b3e92cba617ae326f44b9ed8f7a6d0ac77efbfb19",
+   "bytes": 503,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-lang@2x.png",
+   "sha256": "db2a6676ff8cd6c9903d7f6865ef033cd8d0f948772c419541358756f00f7b32",
+   "bytes": 655,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-mail.png",
+   "sha256": "f90eea2d660523e25e6d44e36f85e8d88297b782e37ee4b587af4fe832d3b42b",
+   "bytes": 424,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-mail@2x.png",
+   "sha256": "d906ab2a5c50c0970dce77d2e373195cc7c03e45180c892954f59c2f85c6e5f7",
+   "bytes": 533,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-news.png",
+   "sha256": "a11ab7c41aec45461824fd51acdb95281e4324d3d4c09db66694cdfcbd8e4305",
+   "bytes": 503,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-news@2x.png",
+   "sha256": "eed10df8364b984481f52d5d47ebcbd388c8340a1b3c4be3c6172e2cc2565481",
+   "bytes": 619,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-profile.png",
+   "sha256": "c992bfd55f4441aeb102199e12453d7c16c03029c2a4e52406a080fdf97c779e",
+   "bytes": 488,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-profile@2x.png",
+   "sha256": "e03a9e70f5104cca2b79f27f0c6bd5f94c6be05f6157965b90809516ad4e4d6f",
+   "bytes": 605,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-settings.png",
+   "sha256": "67c9d5818d28566fee459465529dd3af1b927a459ee529a42e4bcd325774a4e8",
+   "bytes": 481,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-settings@2x.png",
+   "sha256": "1df0d59d8f6c420ba72139b1135aba9935aed94935f8bd02ef02fd7fee062ea2",
+   "bytes": 631,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-sound-off.png",
+   "sha256": "d400b515dea1c39747e120d1a1aad9b6e1db9b74c119ed544547551fe64ff3c8",
+   "bytes": 470,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-sound-off@2x.png",
+   "sha256": "eccb732cc90aa46694acbd7ad8d18c76973461c2b111b482ab981f68faa11634",
+   "bytes": 590,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-sound-on.png",
+   "sha256": "ddd095226608160fd6d21f806f5774df17004128f79499e98deb0701d10f3e06",
+   "bytes": 467,
+   "evidence": "hash recorded in assets/provenance.json"
+  },
+  {
+   "path": "assets/ui/top-sound-on@2x.png",
+   "sha256": "75f35aff413dec88269b7cc517ebd25008683011887242aa6c1be68c450c7070",
+   "bytes": 581,
+   "evidence": "hash recorded in assets/provenance.json"
+  }
+ ]
+}

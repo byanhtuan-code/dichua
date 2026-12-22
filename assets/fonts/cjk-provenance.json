@@ -1,0 +1,38 @@
+{
+  "release": "2026.09.01",
+  "revision": "51c6d2d54b0dc425dca3c60901d5c969bd101c79",
+  "archive": "https://github.com/TakWolf/fusion-pixel-font/releases/download/2026.09.01/fusion-pixel-font-12px-monospaced-ttf.woff2-v2026.09.01.zip",
+  "archiveSha256": "b264613025d57c793cab0cefc09ae83aa40caafb5155b818d1feb4136340ab66",
+  "license": "OFL-Fusion-Pixel.txt; Fusion-Pixel-LICENSES/",
+  "hanSource": "https://github.com/shengdoushi/common-standard-chinese-characters-table/blob/d9b599a9c9cc0dd2d58cad829e285bc780cd4451/level-1.txt",
+  "hanSha256": "79a6c710013cc86617d5db65871f59b2d67dee72415d380a2cc7145a51450fe4",
+  "toolchain": "fonttools 4.60.1; brotli 1.2.0; Python 3.11",
+  "fonts": {
+    "zh": {
+      "sourceSha256": "44d37bde21189eb78f8e5bf9010e0150ce8d872f027a2a5bd4e32b30c813975d",
+      "sha256": "1336f1e52957474c8b13dd71ebf8d225348e6229feec8eb6cf893440facee79f",
+      "bytes": 129384,
+      "glyphCodepoints": 3791,
+      "localModification": "16 small Ainu katakana derived from upstream outlines at 80%, snapped to 100-unit pixels; derivative family renamed PokeTide CJK",
+      "catalogSha256": "6e1f09045ea76c235d128d5fc69db9d7c36f33d8c4a81f7fa12240b71c60ed0f"
+    },
+    "ja": {
+      "sourceSha256": "488b17b6171d28d8e9f5e834475b828f33d0f5ac1bc62477e85253f2f17ef78d",
+      "sha256": "42da887f47b8acc60de39a784f0f2fabe9dd558213cf7cfb2c74fc90f9fb0e29",
+      "bytes": 137552,
+      "glyphCodepoints": 4014,
+      "localModification": "16 small Ainu katakana derived from upstream outlines at 80%, snapped to 100-unit pixels; derivative family renamed PokeTide CJK",
+      "catalogSha256": "e3cc23084bfd7fd09edd6854c98107ddae7eea9bc4f4e88e72b469945b2128dc"
+    },
+    "zh-Hant": {
+      "sourceSha256": "ecd8a3c8df66522b16167927110fb1e910d8ace02dfeb6a5a6f615408f9d1956",
+      "sha256": "fbc799f2ff100a1489111a28c082141b7ac1005a71321ac70557a4f74596cb08",
+      "bytes": 139116,
+      "glyphCodepoints": 3813,
+      "localModification": "16 small Ainu katakana derived from upstream outlines at 80%, snapped to 100-unit pixels; derivative family renamed PokeTide CJK",
+      "catalogSha256": "7daac9d0842138038a48669a44f38d943a778cf49960c61c544256c74667a6ba",
+      "hanSource": "traditional forms of the same level-1 list, OpenCC s2twp",
+      "toolchain": "fonttools 4.68.0; brotli; Python 3.12; OpenCC s2twp"
+    }
+  }
+}

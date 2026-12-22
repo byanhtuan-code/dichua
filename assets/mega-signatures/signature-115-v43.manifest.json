@@ -1,0 +1,86 @@
+{
+ "id": "mega-signature-115-v43",
+ "dex": 115,
+ "form": "115/f/0001",
+ "kind": "baked-procedural-effect-frames",
+ "look": "procedural rock-slide recipe (tools/mega-115-reference/recipe.js), reference-recipe port; no MATCH claimed",
+ "params": {
+  "scale": 1,
+  "frames": 162,
+  "fps": 60,
+  "recipe": {
+   "sites": [
+    [
+     0.1,
+     118.1
+    ],
+    [
+     -111.8,
+     -110.2
+    ],
+    [
+     125.6,
+     -78
+    ],
+    [
+     -148.2,
+     -77.8
+    ],
+    [
+     128.2,
+     -60
+    ],
+    [
+     156.7,
+     -15
+    ],
+    [
+     -190,
+     36.7
+    ]
+   ],
+   "stones": [
+    [
+     26.3,
+     64.3
+    ],
+    [
+     -21.6,
+     67.2
+    ],
+    [
+     3.8,
+     84.4
+    ],
+    [
+     -59.8,
+     63.8
+    ]
+   ],
+   "fps": 60,
+   "frames": 162,
+   "seed": 115,
+   "radius": 43.7
+  },
+  "crop": [
+   342,
+   18,
+   866,
+   559
+  ]
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-115-v43-frames.json",
+  "indexSha256": "4d147db94178d599cedcc8ef42ae275db6402ff423a6d4fbea133dcf3e8d06de",
+  "bin": "assets/mega-signatures/signature-115-v43-frames.bin",
+  "binSha256": "9b571e06bc53c74eb3c578e12435729105d54ac05f196c105e2a8f8d286b95bb",
+  "binBytes": 1660497,
+  "count": 162
+ },
+ "sources": {
+  "mega-115-reference/bake.html": "d5e622b3b6e8e23e231f3cf873f3fd5daaf2b99aedd11d244a6d2aa7f94b3de8",
+  "mega-115-reference/recipe.js": "7099781c1028be3c82fd6eb858406972f12e47f088634bb0ab37401463671523"
+ },
+ "duration": 2.7,
+ "note": "every pixel is drawn by tools/mega-115-reference/recipe.js (own code); no captured reference pixels are shipped"
+}

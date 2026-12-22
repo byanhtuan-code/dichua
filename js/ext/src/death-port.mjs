@@ -1,0 +1,10 @@
+// Native-owner observation port; no health, reward or inventory mutation.
+export function createDeathPort({enabled=false,transport,owner,runId,epoch,current}={}){
+ let dead=false,task=null,confirmed=null,operationId=null;
+ function scope(){const v=current?.(),id=transport?.identity?.();if(!id||typeof id.accountId!=='string'||!id.accountId||typeof id.sessionId!=='string'||!id.sessionId||!owner||!v||v.owner!==owner||v.epoch!==epoch||v.runId!==runId||v.accountId!==id?.accountId||v.sessionId!==id?.sessionId)throw Error('DEATH_SCOPE');if(!Number.isFinite(owner.hp)||typeof owner.dead!=='boolean')throw Error('NATIVE_LIFE_PORT');return id;}
+ async function settle(){if(!enabled)return {ok:false,error:'OFF'};scope();if(!dead)return {ok:false,error:'NOT_DEAD'};if(confirmed)return confirmed;if(task)return task;operationId??=crypto.randomUUID();
+  task=(async()=>{const id=scope(),e=await transport.call('death',{runId,operationId});scope();const v=e?.run,r=v?.receipt,d=e?.reply?.death;if(e?.accountId!==id.accountId||e.sessionId!==id.sessionId||e.reply?.ok!==true||e.reply.runId!==runId||v?.runId!==runId||v.accountId!==id.accountId||v.sessionId!==id.sessionId||!['lost','extracted'].includes(v.status)||e.reply.status!==v.status||!r||![0,1].includes(r.listed)||!Number.isFinite(r.value)||r.value<0||!Number.isFinite(r.shards)||r.shards<0||JSON.stringify(e.reply.receipt)!==JSON.stringify(r)||d&&(typeof d.eventId!=='string'||!d.eventId||typeof d.operationId!=='string'||!d.operationId||d.kind!=='run.deathObserved'||d.runId!==runId||d.accountId!==id.accountId||d.sessionId!==id.sessionId)||!d&&e.reply.alreadyTerminal!==true)throw Error('DEATH_UNCONFIRMED');confirmed=e;return e;})().finally(()=>{task=null;});return task;
+ }
+ function observe(){if(!enabled)return true;scope();if(owner.hp<=0||owner.dead===true){dead=true;void settle().catch(()=>{});}return !dead;}
+ return Object.freeze({observe,settle,get dead(){return dead;},inspect:()=>({dead,pending:!!task,confirmed:!!confirmed,operationId}),enabled:false,nativeReady:false});
+}

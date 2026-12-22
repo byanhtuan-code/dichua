@@ -1,0 +1,15 @@
+/* Atlas kit layer, loaded after css/atlas.css (frozen by the composition gates). The type filter buttons are kit .btn.small (the pressed one is painted gold by its
+   aria-pressed state, not by a .gold class: the gamepad takes .gold/.on as the first focus) and the catalog entries are kit .cell (selected = the kit .cell.on look).
+   atlas.css keeps the geometry (sizes, grid, padding, font sizes); only the paint is restated here from css/style.css (.btn, .btn.gold, .cell, .cell.on, .cell:hover;
+   tests/atlas-kit-buttons.node.mjs fails if they drift). */
+#scr-atlas .atlas-v2 .atlas-type-button.btn {
+  border: 3px solid var(--edge); border-radius: 9px; background: linear-gradient(180deg, #3d67c0, #26468f); color: inherit;
+  box-shadow: 0 0 0 2px var(--edge-out), 0 4px 0 var(--edge-out); font-weight: 700; text-shadow: 2px 2px 0 var(--shadow);
+}
+#scr-atlas .atlas-v2 .atlas-type-button.btn[aria-pressed=true] {
+  background: linear-gradient(180deg, #ffe37a, #f0a31e); color: #3a2300; text-shadow: 1px 1px 0 rgba(255,255,255,.4); border-color: #fff7d6;
+}
+#scr-atlas .atlas-v2 .atlas-type-button.btn small { color: inherit; opacity: .8; }
+#scr-atlas .atlas-v2 .atlas-entry.cell { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.18); border-radius: 10px; color: inherit; }
+#scr-atlas .atlas-v2 .atlas-entry.cell:hover { border-color: var(--edge); background: rgba(255,255,255,.08); }
+#scr-atlas .atlas-v2 .atlas-entry.cell.selected { border-color: var(--gold); background: rgba(255,210,63,.14); }

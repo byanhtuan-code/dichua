@@ -1,0 +1,27 @@
+/* Native PokéTide panels. The accepted game-frame/HUD geometry is not modified. */
+.extraction-game-screen { z-index:90; overflow:auto; overscroll-behavior:contain; box-sizing:border-box; padding:16px; }
+.extraction-game-screen *, .extraction-game-screen *::before { box-sizing:border-box; }
+.extraction-game-shell { width:100%; max-width:1200px; margin:0 auto; min-width:0; }
+.extraction-game-head { display:flex; align-items:flex-start; flex-wrap:wrap; gap:12px; }
+.extraction-game-head h1 { flex:1 1 240px; }
+.extraction-game-screen h1,.extraction-game-screen h2,.extraction-game-screen h3,.extraction-game-screen p { margin:0 0 12px; overflow-wrap:anywhere; }
+.extraction-game-screen button,.extraction-game-screen a { min-width:44px; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+/* A button that is not available yet (market refresh and buy) keeps the kit blue, only dimmed, instead of the kit grey. */
+.extraction-game-screen .btn:disabled { filter:none; opacity:.7; }
+.extraction-game-screen :focus-visible { outline:3px solid #ffe27a; outline-offset:2px; }
+.extraction-game-nav,.extraction-game-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.extraction-game-nav button { flex:1 1 160px; }
+.extraction-game-screen [aria-current="page"],.extraction-game-screen [aria-selected="true"] { border-color:var(--gold); background:rgba(255,210,63,.14); color:var(--gold); }
+.extraction-game-panel,.extraction-game-hero,.extraction-game-tabpanel,.extraction-game-metrics { margin:12px 0; min-width:0; }
+.extraction-game-track,.extraction-game-offers,.extraction-game-slots { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; padding:0; list-style:none; }
+.extraction-game-card,.extraction-game-slot { padding:12px; min-width:0; }
+.extraction-game-slot { min-height:66px; text-align:left; }
+.extraction-game-slot span { display:block; }
+.extraction-game-stat { grid-template-columns:1fr; }
+.extraction-game-board { width:100%; border-collapse:collapse; table-layout:fixed; }
+.extraction-game-board td,.extraction-game-board th { padding:8px; text-align:left; overflow-wrap:anywhere; }
+.extraction-game-metrics { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+.extraction-game-metrics dd { margin:0; color:var(--gold); }
+.extraction-game-credits { padding:16px 0; overflow-wrap:anywhere; }
+.extraction-game-credits a { display:inline-flex; align-items:center; color:var(--gold); }
+@media(max-width:600px) { .extraction-game-screen { padding:10px; } .extraction-game-head h1 { font-size:22px; } .extraction-game-tabs button { flex:1 1 100%; } }

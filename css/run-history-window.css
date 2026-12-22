@@ -1,0 +1,16 @@
+/* Run history as a kit window like the Pokemon screen (1.44 style gap #1, U1): a framed .box centred on the dimmed game,
+   scrolling inside itself, with Back as the ghost button at the right of the title row. css/run-history.css made it a
+   full-screen flat reading view (and css/run-history-kit.css an opaque full-screen gradient, because the translucent veil
+   let the game show through); with the opaque framed .box the normal .scr.dim veil applies again. Loaded after both. */
+.history-screen.scr.dim { display: flex; align-items: center; justify-content: center; padding: 20px; overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, rgba(10,20,50,.55), rgba(3,6,16,.88)); }
+.history-screen.scr.dim.hidden { display: none; }
+.history-screen .box.history-panel { position: relative; width: min(1000px, 100%); max-width: none; margin: 0; max-height: 100%; overflow: auto; }
+.history-screen .box.history-panel > #history-back { position: absolute; top: 22px; right: 24px; z-index: 1; }
+.history-screen .history-body { padding: 0; }
+.history-screen .history-body > h2:first-child { margin: 0 0 6px; padding-right: 110px; }
+@media (min-height: 521px) { .history-screen.scr.dim { padding-top: 66px; } }
+@media (max-height: 520px), (max-width: 520px) {
+  .history-screen.scr.dim { padding: 8px; }
+  .history-screen .box.history-panel > #history-back { top: 10px; right: 12px; }
+}

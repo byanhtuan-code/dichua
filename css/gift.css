@@ -1,0 +1,58 @@
+/* Gift plaque and window (P1 #6) — VFX Gift package. Presentation only: the ids (#gift-plaque, #gift-modal,
+   #gift-claim) and the class names are the integration point; the claim flow and the reward token live in
+   js/ui/gift-ui.js. The shell uses the shared blue-white tokens; the delivered gift art (indigo/lavender body,
+   cyan lid, gold ribbon) stays in the assets. */
+#gift-plaque {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 16px 6px 10px;
+  border: 3px solid var(--gold); border-radius: 12px; background: linear-gradient(var(--box1), var(--box2));
+  color: var(--ink); font: 700 14px/1 'Pixelify', system-ui, sans-serif; letter-spacing: .04em; cursor: pointer;
+  box-shadow: 0 4px 0 #1a1a1a, 0 0 0 3px #101724, 0 8px 18px rgba(0, 0, 0, .45);
+}
+#gift-plaque:hover { filter: brightness(1.08); }
+#gift-plaque:active { transform: translateX(-50%) translateY(2px); box-shadow: 0 2px 0 #1a1a1a, 0 0 0 3px #101724; }
+#gift-plaque[hidden] { display: none !important; }
+.gift-plaque-icon { display: block; flex: none; width: 32px; height: 32px; image-rendering: pixelated; }
+.gift-plaque-label { display: block; }
+.gift-overlay {
+  position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 12, 20, .62); padding: 16px;
+}
+.gift-overlay[hidden] { display: none !important; }
+.gift-card {
+  width: min(420px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto;
+  padding: 18px 18px 14px; border: 3px solid var(--gold); border-radius: 14px;
+  background: linear-gradient(var(--box1), var(--box2)); color: var(--ink); text-align: center;
+  font: 14px/1.45 system-ui, sans-serif; box-shadow: 0 10px 28px rgba(0, 0, 0, .5);
+}
+.gift-title { margin: 0 0 6px; font: 700 20px/1.2 'Pixelify', system-ui, sans-serif; color: var(--gold); }
+/* The delivered opening: 8 horizontal 128 px frames in one 1024 px sheet. gift-ui.js steps the frame every 90 ms
+   and holds frame 7; Reduce motion/Calm uses the static final frame. No CSS animation, so nothing loops. */
+.gift-reveal {
+  width: 128px; height: 128px; margin: 0 auto 8px; overflow: hidden;
+  background-image: url(../assets/gift/gift-open-128.png);
+  background-repeat: no-repeat; background-position: 0 0; background-size: 1024px 128px;
+  image-rendering: pixelated;
+}
+.gift-reveal.still { background-image: url(../assets/gift/gift-open-static-128.png); background-size: 128px 128px; background-position: 0 0; }
+.gift-text { margin: 0 0 12px; color: var(--muted); }
+.gift-item {
+  display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 12px;
+  padding: 10px; border-radius: 10px; background: rgba(244, 248, 255, .08);
+}
+/* Existing approved stone art: the 32 px source at 64 CSS px, exact 2x nearest-neighbour, no crop. */
+.gift-item-icon { display: block; flex: none; width: 64px; height: 64px; image-rendering: pixelated; }
+.gift-item-text { text-align: left; }
+.gift-item-name { display: block; font-weight: 700; }
+.gift-item-count { display: block; color: var(--gold); font-weight: 700; }
+.gift-actions { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.gift-error { margin: 0 0 10px; color: #ff8a8a; }
+.gift-error[hidden] { display: none !important; }
+/* Safety net if a browser exposes no motion query to the module: the final pose, never the sheet. */
+@media (prefers-reduced-motion: reduce) {
+  .gift-reveal { background-image: url(../assets/gift/gift-open-static-128.png); background-size: 128px 128px; background-position: 0 0 !important; }
+}
+@media (max-width: 480px) {
+  #gift-plaque { top: 8px; min-height: 44px; padding: 4px 12px 4px 8px; }
+  .gift-card { padding: 14px 12px 10px; }
+}

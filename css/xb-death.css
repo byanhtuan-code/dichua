@@ -1,0 +1,27 @@
+/* PKG-B6: fall result card (presentation only) */
+.xc-overlay { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(4, 8, 20, 0.55); }
+.xc-card { width: min(560px, 92vw); max-height: 92vh; overflow: auto; background: #101a2e; border: 2px solid #d9a93a; border-radius: 8px; color: #eaf6ff; font: 14px/1.3 Pixelify Sans, system-ui, sans-serif; }
+.xc-head { display: flex; gap: 12px; justify-content: space-between; padding: 12px 14px; background: repeating-linear-gradient(135deg, #6b1230 0 8px, #7d1636 8px 16px); }
+.xc-title { display: inline-block; padding: 4px 12px; font-weight: 700; font-size: 20px; color: #fff; background: linear-gradient(90deg, #f4a03a, #ef4b6a); border-radius: 6px; text-shadow: 0 2px 0 #0006; }
+.xc-subtitle { margin-top: 6px; font-size: 12px; color: #f0d6dc; }
+.xc-stats { display: flex; gap: 12px; align-items: flex-start; }
+.xc-stat { display: flex; flex-direction: column; align-items: center; min-width: 44px; }
+.xc-stat b { font-size: 16px; }
+.xc-stat span { font-size: 10px; color: #cfd8ea; }
+.xc-sec { padding: 8px 14px 4px; }
+.xc-sub { margin-bottom: 4px; font-size: 12px; }
+.xc-sec.lost .xc-sub { color: #ff6b81; }
+.xc-items { display: flex; flex-wrap: wrap; gap: 6px; }
+.xc-item { padding: 3px 8px; font-size: 12px; background: #1d2b49; border: 1px solid #3a4b73; border-radius: 4px; }
+.xc-sec.lost .xc-item { opacity: 0.6; text-decoration: line-through; }
+.xc-none { font-size: 12px; opacity: 0.6; }
+.xc-btn { display: block; margin: 10px 14px 14px auto; padding: 6px 16px; font: 700 14px Pixelify Sans, system-ui, sans-serif; color: #08210f; background: #5fd68a; border: 0; border-radius: 6px; cursor: pointer; }
+@media (max-width: 1000px) { .xc-head { flex-direction: column; } .xc-title { font-size: 16px; } .xc-card { max-height: 86vh; } }
+/* v23: while the fall card is up, the loose HUD widgets of the other B packages must not sit on top of it (seen at 844x390: Backpack (B) button over the card edge). */
+body:has(#extraction-fall-card) .xb-open, body:has(#extraction-fall-card) .xq-bar, body:has(#extraction-fall-card) .xb8-toast, body:has(#extraction-fall-card) .xb2-strip, body:has(#extraction-fall-card) .xb2-flag, body:has(#extraction-fall-card) .xb3-ring { display: none !important; }
+/* v25: the loot reveal card must not sit over the fall card (seen at 844x390); hide the stand own "You fell..." title (h2.extraction-phase-lost-title) behind it; darker backdrop; the Back button stays reachable when the list is long. */
+body:has(#extraction-fall-card) .xb-reveal, body:has(#extraction-fall-card) .extraction-phase-lost-title { display: none !important; }
+.xc-overlay { background: rgba(4, 8, 20, 0.82); }
+.xc-btn { position: sticky; bottom: 0; box-shadow: 0 0 0 10px #101a2e; }
+/* v26: one Back only: the stand's own phase toolbar (its Back duplicates our Back to menu) is hidden while the card is up (Esc still leaves through the same handler). */
+body:has(#extraction-fall-card) .extraction-phase-toolbar { visibility: hidden; }

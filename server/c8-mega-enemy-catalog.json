@@ -1,0 +1,915 @@
+{
+  "version": 1,
+  "revision": "ac922424532b5e3ff7dcc7ad1aa15c353e8822611063059595433effa83c32be",
+  "sources": [
+    {
+      "path": "js/data/pokedex.js",
+      "sha256": "93fd6047a7e7b2224e4e626c2bddf6dd7d3bc17adb073f19ec57c91599d77202"
+    },
+    {
+      "path": "js/data/sprites-meta.js",
+      "sha256": "58182a5e2703e13eb8036c331dbe5119c86d8f4de8bf4330bf8c94cad943451d"
+    },
+    {
+      "path": "js/data/sprites-forms.js",
+      "sha256": "4e133f27b5ce7a4af726eb54f974c220f446803568dbcc297ee718e2a89a005f"
+    },
+    {
+      "path": "js/data/megas.js",
+      "sha256": "6aac0f2e405458df6ef88d6a348b578eac6a467d6f4a37d6bda18b18f1bed628"
+    },
+    {
+      "path": "js/data/enemies.js",
+      "sha256": "3546cdc8ffc1fa3b0f7a36ed7d0365851629e1484b5750368c79685fd1e15b6c"
+    },
+    {
+      "path": "js/data/regions.js",
+      "sha256": "2633e8dc61a4467857c8fdd0bc7bd6c57d20158c6dc9aeb2c751764d1479ba22"
+    }
+  ],
+  "policy": {
+    "from": 720,
+    "every": 1,
+    "riftFrom": 900,
+    "riftChance": 0.2,
+    "bossSlots": [
+      180,
+      360,
+      540,
+      720,
+      900
+    ],
+    "regions": [
+      "kanto",
+      "johto",
+      "hoenn",
+      "sinnoh",
+      "unova",
+      "kalos",
+      "alola",
+      "galar",
+      "paldea"
+    ]
+  },
+  "forms": [
+    {
+      "dex": 6,
+      "form": "0001",
+      "key": "6/f/0001",
+      "kind": "megaX",
+      "gen": 1,
+      "legendary": false
+    },
+    {
+      "dex": 65,
+      "form": "0001",
+      "key": "65/f/0001",
+      "kind": "mega",
+      "gen": 1,
+      "legendary": false
+    },
+    {
+      "dex": 94,
+      "form": "0001",
+      "key": "94/f/0001",
+      "kind": "mega",
+      "gen": 1,
+      "legendary": false
+    },
+    {
+      "dex": 115,
+      "form": "0001",
+      "key": "115/f/0001",
+      "kind": "mega",
+      "gen": 1,
+      "legendary": false
+    },
+    {
+      "dex": 142,
+      "form": "0001",
+      "key": "142/f/0001",
+      "kind": "mega",
+      "gen": 1,
+      "legendary": false
+    },
+    {
+      "dex": 208,
+      "form": "0001",
+      "key": "208/f/0001",
+      "kind": "mega",
+      "gen": 2,
+      "legendary": false
+    },
+    {
+      "dex": 229,
+      "form": "0001",
+      "key": "229/f/0001",
+      "kind": "mega",
+      "gen": 2,
+      "legendary": false
+    },
+    {
+      "dex": 248,
+      "form": "0001",
+      "key": "248/f/0001",
+      "kind": "mega",
+      "gen": 2,
+      "legendary": false
+    },
+    {
+      "dex": 282,
+      "form": "0001",
+      "key": "282/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": false
+    },
+    {
+      "dex": 302,
+      "form": "0001",
+      "key": "302/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": false
+    },
+    {
+      "dex": 303,
+      "form": "0001",
+      "key": "303/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": false
+    },
+    {
+      "dex": 308,
+      "form": "0001",
+      "key": "308/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": false
+    },
+    {
+      "dex": 310,
+      "form": "0001",
+      "key": "310/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": false
+    },
+    {
+      "dex": 323,
+      "form": "0001",
+      "key": "323/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": false
+    },
+    {
+      "dex": 334,
+      "form": "0001",
+      "key": "334/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": false
+    },
+    {
+      "dex": 354,
+      "form": "0001",
+      "key": "354/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": false
+    },
+    {
+      "dex": 359,
+      "form": "0001",
+      "key": "359/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": false
+    },
+    {
+      "dex": 362,
+      "form": "0001",
+      "key": "362/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": false
+    },
+    {
+      "dex": 428,
+      "form": "0001",
+      "key": "428/f/0001",
+      "kind": "mega",
+      "gen": 4,
+      "legendary": false
+    },
+    {
+      "dex": 448,
+      "form": "0001",
+      "key": "448/f/0001",
+      "kind": "mega",
+      "gen": 4,
+      "legendary": false
+    },
+    {
+      "dex": 475,
+      "form": "0001",
+      "key": "475/f/0001",
+      "kind": "mega",
+      "gen": 4,
+      "legendary": false
+    },
+    {
+      "dex": 530,
+      "form": "0001",
+      "key": "530/f/0001",
+      "kind": "mega",
+      "gen": 5,
+      "legendary": false
+    },
+    {
+      "dex": 604,
+      "form": "0001",
+      "key": "604/f/0001",
+      "kind": "mega",
+      "gen": 5,
+      "legendary": false
+    },
+    {
+      "dex": 670,
+      "form": "0006",
+      "key": "670/f/0006",
+      "kind": "mega",
+      "gen": 6,
+      "legendary": false
+    },
+    {
+      "dex": 691,
+      "form": "0001",
+      "key": "691/f/0001",
+      "kind": "mega",
+      "gen": 6,
+      "legendary": false
+    },
+    {
+      "dex": 780,
+      "form": "0001",
+      "key": "780/f/0001",
+      "kind": "mega",
+      "gen": 7,
+      "legendary": false
+    },
+    {
+      "dex": 978,
+      "form": "0003",
+      "key": "978/f/0003",
+      "kind": "mega",
+      "gen": 9,
+      "legendary": false
+    },
+    {
+      "dex": 150,
+      "form": "0002",
+      "key": "150/f/0002",
+      "kind": "megaY",
+      "gen": 1,
+      "legendary": true
+    },
+    {
+      "dex": 380,
+      "form": "0001",
+      "key": "380/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": true
+    },
+    {
+      "dex": 381,
+      "form": "0001",
+      "key": "381/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": true
+    },
+    {
+      "dex": 382,
+      "form": "0001",
+      "key": "382/f/0001",
+      "kind": "primal",
+      "gen": 3,
+      "legendary": true
+    },
+    {
+      "dex": 383,
+      "form": "0001",
+      "key": "383/f/0001",
+      "kind": "primal",
+      "gen": 3,
+      "legendary": true
+    },
+    {
+      "dex": 384,
+      "form": "0001",
+      "key": "384/f/0001",
+      "kind": "mega",
+      "gen": 3,
+      "legendary": true
+    },
+    {
+      "dex": 491,
+      "form": "0002",
+      "key": "491/f/0002",
+      "kind": "mega",
+      "gen": 4,
+      "legendary": true
+    },
+    {
+      "dex": 719,
+      "form": "0001",
+      "key": "719/f/0001",
+      "kind": "mega",
+      "gen": 6,
+      "legendary": true
+    },
+    {
+      "dex": 807,
+      "form": "0001",
+      "key": "807/f/0001",
+      "kind": "mega",
+      "gen": 7,
+      "legendary": true
+    }
+  ],
+  "legends": [
+    {
+      "dex": 144,
+      "types": [
+        "ice",
+        "flying"
+      ]
+    },
+    {
+      "dex": 145,
+      "types": [
+        "electric",
+        "flying"
+      ]
+    },
+    {
+      "dex": 146,
+      "types": [
+        "fire",
+        "flying"
+      ]
+    },
+    {
+      "dex": 150,
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "dex": 151,
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "dex": 243,
+      "types": [
+        "electric"
+      ]
+    },
+    {
+      "dex": 244,
+      "types": [
+        "fire"
+      ]
+    },
+    {
+      "dex": 245,
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "dex": 249,
+      "types": [
+        "psychic",
+        "flying"
+      ]
+    },
+    {
+      "dex": 250,
+      "types": [
+        "fire",
+        "flying"
+      ]
+    },
+    {
+      "dex": 251,
+      "types": [
+        "psychic",
+        "grass"
+      ]
+    },
+    {
+      "dex": 377,
+      "types": [
+        "rock"
+      ]
+    },
+    {
+      "dex": 378,
+      "types": [
+        "ice"
+      ]
+    },
+    {
+      "dex": 379,
+      "types": [
+        "steel"
+      ]
+    },
+    {
+      "dex": 380,
+      "types": [
+        "dragon",
+        "psychic"
+      ]
+    },
+    {
+      "dex": 381,
+      "types": [
+        "dragon",
+        "psychic"
+      ]
+    },
+    {
+      "dex": 382,
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "dex": 383,
+      "types": [
+        "ground"
+      ]
+    },
+    {
+      "dex": 384,
+      "types": [
+        "dragon",
+        "flying"
+      ]
+    },
+    {
+      "dex": 385,
+      "types": [
+        "steel",
+        "psychic"
+      ]
+    },
+    {
+      "dex": 386,
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "dex": 480,
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "dex": 481,
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "dex": 482,
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "dex": 483,
+      "types": [
+        "steel",
+        "dragon"
+      ]
+    },
+    {
+      "dex": 484,
+      "types": [
+        "water",
+        "dragon"
+      ]
+    },
+    {
+      "dex": 485,
+      "types": [
+        "fire",
+        "steel"
+      ]
+    },
+    {
+      "dex": 486,
+      "types": [
+        "normal"
+      ]
+    },
+    {
+      "dex": 487,
+      "types": [
+        "ghost",
+        "dragon"
+      ]
+    },
+    {
+      "dex": 488,
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "dex": 489,
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "dex": 490,
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "dex": 491,
+      "types": [
+        "dark"
+      ]
+    },
+    {
+      "dex": 492,
+      "types": [
+        "grass"
+      ]
+    },
+    {
+      "dex": 493,
+      "types": [
+        "normal"
+      ]
+    },
+    {
+      "dex": 494,
+      "types": [
+        "psychic",
+        "fire"
+      ]
+    },
+    {
+      "dex": 638,
+      "types": [
+        "steel",
+        "fighting"
+      ]
+    },
+    {
+      "dex": 639,
+      "types": [
+        "rock",
+        "fighting"
+      ]
+    },
+    {
+      "dex": 640,
+      "types": [
+        "grass",
+        "fighting"
+      ]
+    },
+    {
+      "dex": 641,
+      "types": [
+        "flying"
+      ]
+    },
+    {
+      "dex": 642,
+      "types": [
+        "electric",
+        "flying"
+      ]
+    },
+    {
+      "dex": 643,
+      "types": [
+        "dragon",
+        "fire"
+      ]
+    },
+    {
+      "dex": 644,
+      "types": [
+        "dragon",
+        "electric"
+      ]
+    },
+    {
+      "dex": 645,
+      "types": [
+        "ground",
+        "flying"
+      ]
+    },
+    {
+      "dex": 646,
+      "types": [
+        "dragon",
+        "ice"
+      ]
+    },
+    {
+      "dex": 647,
+      "types": [
+        "water",
+        "fighting"
+      ]
+    },
+    {
+      "dex": 648,
+      "types": [
+        "normal",
+        "psychic"
+      ]
+    },
+    {
+      "dex": 649,
+      "types": [
+        "bug",
+        "steel"
+      ]
+    },
+    {
+      "dex": 716,
+      "types": [
+        "fairy"
+      ]
+    },
+    {
+      "dex": 717,
+      "types": [
+        "dark",
+        "flying"
+      ]
+    },
+    {
+      "dex": 718,
+      "types": [
+        "dragon",
+        "ground"
+      ]
+    },
+    {
+      "dex": 719,
+      "types": [
+        "rock",
+        "fairy"
+      ]
+    },
+    {
+      "dex": 720,
+      "types": [
+        "psychic",
+        "ghost"
+      ]
+    },
+    {
+      "dex": 721,
+      "types": [
+        "fire",
+        "water"
+      ]
+    },
+    {
+      "dex": 772,
+      "types": [
+        "normal"
+      ]
+    },
+    {
+      "dex": 773,
+      "types": [
+        "normal"
+      ]
+    },
+    {
+      "dex": 785,
+      "types": [
+        "electric",
+        "fairy"
+      ]
+    },
+    {
+      "dex": 786,
+      "types": [
+        "psychic",
+        "fairy"
+      ]
+    },
+    {
+      "dex": 787,
+      "types": [
+        "grass",
+        "fairy"
+      ]
+    },
+    {
+      "dex": 788,
+      "types": [
+        "water",
+        "fairy"
+      ]
+    },
+    {
+      "dex": 789,
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "dex": 790,
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "dex": 791,
+      "types": [
+        "psychic",
+        "steel"
+      ]
+    },
+    {
+      "dex": 792,
+      "types": [
+        "psychic",
+        "ghost"
+      ]
+    },
+    {
+      "dex": 800,
+      "types": [
+        "psychic"
+      ]
+    },
+    {
+      "dex": 801,
+      "types": [
+        "steel",
+        "fairy"
+      ]
+    },
+    {
+      "dex": 802,
+      "types": [
+        "fighting",
+        "ghost"
+      ]
+    },
+    {
+      "dex": 807,
+      "types": [
+        "electric"
+      ]
+    },
+    {
+      "dex": 808,
+      "types": [
+        "steel"
+      ]
+    },
+    {
+      "dex": 809,
+      "types": [
+        "steel"
+      ]
+    },
+    {
+      "dex": 888,
+      "types": [
+        "fairy"
+      ]
+    },
+    {
+      "dex": 889,
+      "types": [
+        "fighting"
+      ]
+    },
+    {
+      "dex": 890,
+      "types": [
+        "poison",
+        "dragon"
+      ]
+    },
+    {
+      "dex": 891,
+      "types": [
+        "fighting"
+      ]
+    },
+    {
+      "dex": 892,
+      "types": [
+        "fighting",
+        "dark"
+      ]
+    },
+    {
+      "dex": 894,
+      "types": [
+        "electric"
+      ]
+    },
+    {
+      "dex": 895,
+      "types": [
+        "dragon"
+      ]
+    },
+    {
+      "dex": 896,
+      "types": [
+        "ice"
+      ]
+    },
+    {
+      "dex": 897,
+      "types": [
+        "ghost"
+      ]
+    },
+    {
+      "dex": 898,
+      "types": [
+        "psychic",
+        "grass"
+      ]
+    },
+    {
+      "dex": 905,
+      "types": [
+        "fairy",
+        "flying"
+      ]
+    },
+    {
+      "dex": 1004,
+      "types": [
+        "dark",
+        "fire"
+      ]
+    },
+    {
+      "dex": 1007,
+      "types": [
+        "fighting",
+        "dragon"
+      ]
+    },
+    {
+      "dex": 1015,
+      "types": [
+        "poison",
+        "psychic"
+      ]
+    },
+    {
+      "dex": 1016,
+      "types": [
+        "poison",
+        "fairy"
+      ]
+    },
+    {
+      "dex": 1017,
+      "types": [
+        "grass"
+      ]
+    },
+    {
+      "dex": 1024,
+      "types": [
+        "normal"
+      ]
+    }
+  ]
+}

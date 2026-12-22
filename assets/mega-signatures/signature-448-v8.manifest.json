@@ -1,0 +1,34 @@
+{
+ "id": "mega-signature-448-v8",
+ "dex": 448,
+ "form": "448/f/0001",
+ "kind": "baked-procedural-effect-frames",
+ "look": "procedural effect recipe (tools/mega-448-reference/recipe.js), reference-recipe port; no MATCH claimed",
+ "params": {
+  "scale": 1,
+  "frames": 96,
+  "fps": 30,
+  "recipe": "pack-cfg.json",
+  "crop": [
+   462,
+   297,
+   785,
+   585
+  ]
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-448-v8-frames.json",
+  "indexSha256": "48668d3ac6395dad609b9a5a8e4a4ef1f0799cd269449bd96022d4ff9ac8b180",
+  "bin": "assets/mega-signatures/signature-448-v8-frames.bin",
+  "binSha256": "0b2e417b8e8a97e20041d6453856e3268f59e5831032472988e0c1d732b02a2e",
+  "binBytes": 74401,
+  "count": 96
+ },
+ "sources": {
+  "mega-448-reference/pack.html": "b3aa7a943a524abe84572ca6ceddcfa76ca6357170bd162b6b2b06837393e897",
+  "mega-448-reference/recipe.js": "87afad13903e66714db35a5db62d7a27efa42509277b7e30d6b4e1fea5a6b0bf",
+  "mega-448-reference/pack-cfg.json": "656a8368851f26d7c94f019ffe296d0b9d54122901d0a3be14e713a7aea1743d"
+ },
+ "duration": 3.2,
+ "note": "every pixel is drawn by tools/mega-448-reference/recipe.js (own code); no captured reference pixels are shipped"
+}

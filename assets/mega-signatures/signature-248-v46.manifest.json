@@ -1,0 +1,42 @@
+{
+ "id": "mega-signature-248-v46",
+ "dex": 248,
+ "form": "248/f/0001",
+ "kind": "baked-procedural-effect-frames",
+ "look": "procedural crunch recipe (tools/mega-248-reference/recipe.js), reference-recipe port; no MATCH claimed",
+ "params": {
+  "scale": 1,
+  "frames": 80,
+  "fps": 60,
+  "recipe": {
+   "hx": 0,
+   "hy": 0,
+   "tx": -104,
+   "ty": -103,
+   "tcy": -113,
+   "s": 2,
+   "radius": 85,
+   "seed": 248
+  },
+  "crop": [
+   429,
+   160,
+   656,
+   338
+  ]
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-248-v46-frames.json",
+  "indexSha256": "7ee1ad8a4b240baa0676c1b3f2389ef9719a77df1588808fc09c4a973adb1f85",
+  "bin": "assets/mega-signatures/signature-248-v46-frames.bin",
+  "binSha256": "b6bb79139edd568193ce247130179cca3cdfe7eaf95017e5b41eacdf20bb95f7",
+  "binBytes": 199177,
+  "count": 80
+ },
+ "sources": {
+  "bake.html": "31449d7f11763faf2646d7797bf798d2675eb01f8c084a2227fef978931aee9a",
+  "recipe.js": "17283dc2d0db5aa1b4665fc8a9901e268e3993744f651d302299395bbbb9bade"
+ },
+ "duration": 1.3333333333333333,
+ "note": "every pixel is drawn by tools/mega-248-reference/recipe.js (own code); no captured reference pixels are shipped"
+}

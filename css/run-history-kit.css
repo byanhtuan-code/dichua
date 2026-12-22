@@ -1,0 +1,13 @@
+/* Run history kit layer, loaded after css/run-history.css (kept for an old cached tab). The screen is a kit .scr.dim; list rows are kit .cell, summary cards and
+   detail sections are kit .panel; literal blues and the warning gold become kit tokens. run-history.css keeps layout; only paint is restated here from
+   css/style.css (tests/run-history-kit.node.cjs fails if they drift). */
+.history-screen .history-row.cell { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.18); border-radius: 10px; color: inherit; cursor: pointer; text-align: left; }
+.history-screen .history-row.cell:hover { border-color: var(--edge); background: rgba(255,255,255,.08); transform: none; }
+.history-screen .history-summary > .panel, .history-screen .history-section.panel { background: rgba(0,0,0,.2); border: 2px solid rgba(244,248,255,.2); border-radius: 10px; }
+.history-screen .history-summary > .panel { padding: 10px; }
+.history-screen .history-body dt { color: var(--muted); }
+.history-screen .history-body dl { border-left-color: var(--edge-in); }
+.history-screen .history-warning { color: var(--gold); }
+.history-screen button:focus-visible { outline-color: var(--gold); }
+/* Capture finding (packaged 2b0d6513, 1x): .dim alone is a translucent veil, so the live game canvas and its sprites showed through the run list and details. The history screen is a full-screen reading view, so it gets the opaque kit box gradient (--box1/--box2) instead. */
+.history-screen.scr.dim { background: linear-gradient(180deg, var(--box1), var(--box2)); color: var(--edge); }

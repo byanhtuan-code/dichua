@@ -1,0 +1,27 @@
+{
+ "id": "mega-signature-254-v1",
+ "dex": 254,
+ "form": "254/f/0001",
+ "kind": "baked-procedural-effect-clips",
+ "look": "own PokeTide procedural effect (tools/mega-254-art/recipe.js; burst tools/mega-254-art/solar-burst.js on the pixelfx core, MIT), designed from the move description",
+ "params": {
+  "scale": 1,
+  "fps": 60,
+  "clips": 13,
+  "pixelfxRevision": "5294518ce7c72e48b6100a744596e0acf57f2826"
+ },
+ "frames": {
+  "index": "assets/mega-signatures/signature-254-v1-frames.json",
+  "indexSha256": "8860f73084fd27218639c8f2a3dfac8768f1f9c1471733d9c89cfe6488c99e49",
+  "bin": "assets/mega-signatures/signature-254-v1-frames.bin",
+  "binSha256": "6b7af684bcb5346a867e33a4acb640ba0d7190ae1ca234a17c705df8afd71c9f",
+  "binBytes": 558638,
+  "count": 211
+ },
+ "sources": {
+  "mega-254-art/pack.html": "f04651d91099d8edf370eed288f6de85283753e62b731be42343142fd5afda1a",
+  "mega-254-art/recipe.js": "ea81c5f78f12a985baa67a7dcc6de8eeaf55afefd9752ecc86130aafa448ca7b",
+  "mega-254-art/solar-burst.js": "fb888100df95deef777654f249cd8b8d4e5053ce80fe866c26ea87178120ddaf"
+ },
+ "note": "every pixel is drawn by own code (recipe.js, and solar-burst.js rendered with the pixelfx core offline); no captured or third-party pixels and no pixelfx code are shipped"
+}
