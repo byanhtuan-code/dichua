@@ -4487,3 +4487,33 @@ Object.assign(self.PT_LOCALES["vi"], {"about.credit":"PokéTide do Mnilax tạo 
 
 Object.assign(self.PT_LOCALES["vi"], {"changelog.155.chg1":"Giao diện cổ điển lại là mặc định. Bạn có thể bật giao diện mới trong Cài đặt.","changelog.155.chg2":"Giao diện mới có nhãn hệ dễ đọc hơn ở màn hình chính và menu tạm dừng toàn màn hình.","changelog.155.fix1":"Bản lưu đám mây tải lại đúng sau khi xung đột với máy chủ.","changelog.153.fix1":"Bản lưu đám mây ngừng cập nhật sau khi nhận thưởng hằng ngày sẽ được khôi phục khi bạn đăng nhập. Phần thưởng đang chờ được trao một lần.","changelog.153.fix2":"Cổng khe nứt và cổng trùm hiện thông báo chờ trong lúc chuẩn bị.","changelog.152.new1":"Giao diện mới trong toàn bộ trò chơi.","changelog.151.new1":"Chế độ Vô tận giờ có phần thưởng: bụi và vé, với giới hạn mỗi ngày.","changelog.150.new1":"Chế độ Vô tận với bảng xếp hạng riêng.","changelog.150.new2":"Mùa giải.","changelog.150.new3":"Trùm cuối của các vùng.","changelog.150.new4":"Hồ sơ hiển thị mục yêu thích, dạng Mega và thống kê của bạn.","changelog.150.chg1":"Trong chế độ hợp tác, cả hai người chơi đều có thể Tiến hóa Mega, và lượt chơi vẫn tiếp tục nếu chủ phòng rời đi.","changelog.150.chg2":"Trò chuyện hiển thị ảnh đại diện và khung.","changelog.150.fix1":"Cổng khe nứt và cổng trùm không còn làm treo trò chơi."});
 Object.assign(self.PT_LOCALES["vi"], {"uiV2.choice":"Giao diện mới","uiV2.choiceDesc":"Chuyển giữa giao diện cũ và mới. Trò chơi sẽ lưu rồi tải lại. Chỉ dùng ở menu chính, ngoài chế độ co-op và đấu tay đôi."});
+/* === VI_EXTRA_PATCH === */
+;(function () {
+  var extra = {
+    "extractionBag.stackCount": "x{0}",
+    "extractionBag.openLabel": "{0} (B/I) {1} / {2}",
+    "extractionBag.openHint": "Mở ba lô (B hoặc I)",
+    "extractionBag.emptySlot": "Ô ba lô {0}: trống",
+    "extractionBag.savedItem": "{0}: túi an toàn (chỉ xem)",
+    "extractionBag.gearReadOnly": "{0}: chưa trang bị (chỉ xem)",
+    "extractionBag.discardHint": "Bỏ {0}",
+    "extractionBag.confirmHint": "Xác nhận bỏ {0}",
+    "extractionBag.useHint": "Dùng {0}",
+    "extractionBar.shortcut": "{0}: {1}",
+    "extractionBar.key.Q": "Q",
+    "extractionBar.key.R": "R",
+    "extractionBar.key.I": "I",
+    "extractionBar.emptyHint": "{0}: {1} (trống)",
+    "extractionUI.escapeKey": "Esc",
+    "extractionResult.pending": "Chưa có kết quả. Chưa có phần thưởng nào được xác nhận.",
+    "extractionResult.itemsUnavailable": "Biên nhận kết quả không có danh sách vật phẩm.",
+    "extraction.item.salvage.name": "Đồ thu gom",
+    "extraction.item.shard-cache.name": "Hòm mảnh vỡ",
+    "extraction.item.gear-tool.name": "Dụng cụ",
+    "extraction.item.gear-boots.name": "Giày",
+    "extraction.item.gear-charm.name": "Bùa hộ mệnh",
+    "extraction.item.gear-lantern.name": "Đèn lồng"
+  };
+  window.PT_LOCALES = window.PT_LOCALES || {};
+  window.PT_LOCALES.vi = Object.assign(window.PT_LOCALES.vi || {}, extra);
+})();
