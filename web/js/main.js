@@ -28,12 +28,12 @@ async function boot() {
   await init();
   progress(0.1, 'Đang khởi tạo WebGPU…');
   const size = () => {
-    const dpr = Math.min(devicePixelRatio, mobile ? 1.25 : 2);
+    const dpr = Math.min(devicePixelRatio, mobile ? 1.0 : 1.5);
     return [Math.max(1, Math.round(innerWidth * dpr)), Math.max(1, Math.round(innerHeight * dpr)), innerWidth, innerHeight];
   };
   const fit = () => { const s = size(); canvas.width = s[0]; canvas.height = s[1]; return s; };
   const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
-  let guess = mobile ? 0 : 2;
+  let guess = mobile ? 0 : 1;
   let game;
   try {
     game = await Game.boot(canvas, ...fit(), auto(), settings.get('mood'), Math.floor(Math.random() * 2 ** 31));
@@ -42,7 +42,7 @@ async function boot() {
     return fail('Không thể khởi động WebGPU.', 'Hãy cập nhật trình điều khiển card đồ họa hoặc khởi động lại trình duyệt.');
   }
   // The shaders compile while the files come in. ?bare skips the art, for testing connections.
-  const maxTex = settings.get('textures') || (mobile ? 256 : 0);
+  const maxTex = mobile ? 256 : settings.get('textures');
   const { ready, all } = loadAll(game, query.has('bare') ? [] : Game.wanted(), { maxTexture: maxTex, progress: (d, t) => progress(0.1 + 0.9 * d / t, `Đang tải dữ liệu… ${Math.min(99, Math.round(d * 100 / t))}%`) });
   const codex = JSON.parse(Game.codex());
   setStudies(codex.techs);
@@ -158,14 +158,14 @@ async function boot() {
   let last = 0, slow = 0, frames = 0, warm = 0, tried = false, beat = 0, lastBeat = 0, broken = false;
   const judge = (dt) => {
     // Settle on a quality this machine can keep up with.
-    if (settings.get('quality') >= 0 || dt > 250 || ++warm < 90) return;
+    if (settings.get('quality') >= 0 || dt > 250 || ++warm < 30) return;
     slow += dt; frames++;
-    if (frames < 80) return;
+    if (frames < 40) return;
     const mean = slow / frames, card = game.gpu_ms();
     slow = frames = 0;
     const turn = (to) => { guess = to; warm = 0; game.option('quality', guess); };
     // Few frames alone prove nothing: the browser may be saving power.
-    if (guess > 0 && (mean > 24 && card > 14 || mean > 36)) turn(guess - 1);
+    if (guess > 0 && (mean > 22 && card > 12 || mean > 30)) turn(guess - 1);
     else if (guess === 2 && !tried && mean < 19 && card > 0 && card < 4.5) { tried = true; turn(3); }
   };
   const tick = (now) => {

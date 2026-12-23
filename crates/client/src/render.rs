@@ -132,7 +132,7 @@ pub struct Quality {
 impl Quality {
     pub fn preset(i: usize) -> Quality {
         match i {
-            0 => Quality { scale: 0.7, shadow: 1024, ssao: false, high: false, clutter: 0.25, dof: false },
+            0 => Quality { scale: 0.55, shadow: 512, ssao: false, high: false, clutter: 0.0, dof: false },
             1 => Quality { scale: 0.85, shadow: 2048, ssao: false, high: false, clutter: 0.6, dof: false },
             2 => Quality { scale: 1.0, shadow: 4096, ssao: true, high: true, clutter: 1.0, dof: true },
             _ => Quality { scale: 1.25, shadow: 8192, ssao: true, high: true, clutter: 1.0, dof: true },
@@ -873,7 +873,7 @@ impl Renderer {
             return false;
         }
         let px = r * v.proj_scale * self.targets.size.1 as f32 / (c - v.eye).length();
-        let k = if self.filming() { 0.3 } else if self.quality.high { 1.0 } else { 1.6 };
+        let k = if self.filming() { 0.3 } else if self.quality.high { 1.0 } else if self.quality.clutter <= 0.0 { 2.4 } else { 1.6 };
         let lod = if px > m.fine * k { 0 } else if px > 17.0 * k { 1 } else { 2 }.min(m.lods.len() - 1);
         if m.bones > 0 {
             i.mask[1] |= F_SKINNED;
@@ -975,7 +975,7 @@ impl Renderer {
         }
         // --- terrain chunks on screen
         let (mut chunks, mut waters, mut seen_chunks) = (vec![], vec![], vec![]);
-        let quads = if zoom_in > 0.35 { 64 } else if self.quality.high { 32 } else { 16 };
+        let quads = if !self.quality.high { 16 } else if zoom_in > 0.35 { 64 } else { 32 };
         if let Some(l) = &self.land {
             let (cw, ch) = (chunks_in(l.w as i32), chunks_in(l.h as i32));
             let rim = (RIM + CHUNK - 1) / CHUNK;
@@ -1243,8 +1243,12 @@ impl Renderer {
     }
 
     fn post(&self, pipes: &Pipes, enc: &mut CommandEncoder, out: &TextureView, bars: u32) {
-        self.glow(pipes, enc);
         let t = &self.targets;
+        if self.quality.high {
+            self.glow(pipes, enc);
+        } else {
+            drop(full_pass(enc, "nobloom", &t.bloom[0].0, LoadOp::Clear(Color::BLACK)));
+        }
         let mut p = full_pass(enc, "final", out, LoadOp::Clear(Color::BLACK));
         p.set_bind_group(0, &self.lite, &[]);
         p.set_bind_group(1, &self.post_group(&t.resolved, &t.bloom[0].0), &[]);
@@ -1320,6 +1324,7 @@ impl Renderer {
 
     #[allow(clippy::too_many_arguments)]
     fn clutter_pass(&self, p: &mut RenderPass, v: &View, chunks: &[usize], zoom_in: f32, mode: Litter, st: &mut Stats) {
+        if self.quality.clutter <= 0.0 { return; }
         let (Some(c), Some(land)) = (&self.clutter, &self.land) else { return };
         let shadow = mode == Litter::Shadow;
         p.set_bind_group(0, if mode == Litter::Lit { &c.lit } else { &c.geo }, &[]);
