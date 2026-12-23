@@ -1,0 +1,11 @@
+/target
+/build
+/web/pkg
+/.claude
+*.blend1
+__pycache__
+_export
+_backup_en
+all_code.txt
+tree.txt
+viethoa.mjs

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INSTAR: the trailer</title>
+<meta name="description" content="A hundred seconds of insects at war. The game runs in your browser: free, no download, two to eight players.">
+<link rel="icon" href="../assets/ui/icon.svg" type="image/svg+xml">
+<style>
+:root { color-scheme: dark; --honey: #f6e2b8; --amber: #dd9434; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: clamp(1rem, 3vh, 2rem); padding: 1rem;
+  background: radial-gradient(ellipse at 50% 35%, #2b1608, #0b0603 70%) fixed; color: var(--honey); font: 1rem/1.5 "Segoe UI", system-ui, sans-serif; }
+video { display: block; width: min(96vw, 1500px, calc(74dvh * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 6px; background: #000; box-shadow: 0 1rem 4rem #000c, 0 0 0 1px #f6e2b81f; }
+a.play { font: 1.35rem "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; letter-spacing: .06em; color: #2a1405; background: linear-gradient(#ffd68a, #dd9434); padding: .55em 1.5em; border-radius: 6px; text-decoration: none; }
+a.play:hover { filter: brightness(1.1); }
+a:focus-visible, video:focus-visible { outline: 3px solid #ffcd74; outline-offset: 3px; }
+p { margin: 0; text-align: center; max-width: 60ch; color: #c9b48c; }
+p a { color: inherit; }
+</style>
+</head>
+<body>
+<video src="instar-trailer.mp4" poster="trailer.jpg" controls playsinline preload="metadata" aria-label="Trailer of INSTAR: Kingdoms of the Leaf Litter"></video>
+<a class="play" href="../">Play it in your browser</a>
+<p>Filmed in the game’s own engine. Every model, texture, sound and note comes out of a script: <a href="https://github.com/SamG-Coder/instar">see for yourself</a>.</p>
+</body>
+</html>

@@ -1,0 +1,36 @@
+name: CI
+
+# Words alone build nothing.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+    paths-ignore: ["**.md", "docs/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.130
+      - name: Test
+        run: cargo test --workspace --release
+      - name: Build
+        run: sh tools/build.sh
+      # A saved battle only fits the rules it was fought under.
+      - name: The battles behind the title are up to date
+        run: git diff --exit-code web/assets/title
+      - name: Pack it and start the package
+        run: |
+          python3 tools/release.py package linux-x64
+          python3 tools/release.py check build/release/*

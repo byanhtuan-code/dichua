@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = ["crates/sim", "crates/net", "crates/client", "crates/server", "crates/headless"]
+
+[workspace.package]
+version = "1.0.1"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+postcard = { version = "1", default-features = false, features = ["alloc", "use-std"] }
+bytemuck = { version = "1.25", features = ["derive"] }
+glam = { version = "0.30", features = ["bytemuck"] }
+wgpu = { version = "31.0.1", default-features = false, features = ["wgsl", "std"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Quicker to build, for iterating in the browser.
+[profile.wasm-dev]
+inherits = "release"
+opt-level = 2
+lto = false
+codegen-units = 16
+incremental = true

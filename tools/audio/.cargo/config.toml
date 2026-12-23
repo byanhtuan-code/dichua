@@ -1,0 +1,3 @@
+# Relative to tools/audio/, so target/audio beside the game.
+[build]
+target-dir = "../../target/audio"

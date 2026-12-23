@@ -1,0 +1,18 @@
+# Stands alone: the empty [workspace] keeps it out of the game's workspace.
+[workspace]
+
+[package]
+name = "instar-audio"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+opt-level = 2

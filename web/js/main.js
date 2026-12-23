@@ -1,0 +1,265 @@
+import init, { Game } from '../pkg/instar.js';
+import { loadAll } from './assets.js';
+import { $, el } from './util.js';
+import { settings, saves, lastMatch, identify } from './store.js';
+import { loadAtlas, setStudies, pointers } from './icons.js';
+import { Audio } from './audio.js';
+import { Hud } from './hud.js';
+import { Menu } from './menu.js';
+import { Steps } from './steps.js';
+import { Wire } from './net.js';
+import { wireInput } from './input.js';
+
+const canvas = $('#view'), veil = $('#veil'), query = new URLSearchParams(location.search);
+const fail = (title, text) => {
+  veil.classList.add('failed');
+  $('p', veil).replaceChildren(el('b', {}, title), ' ', text);
+};
+
+async function boot() {
+  if (!navigator.gpu) return fail('Trình duyệt không hỗ trợ hiển thị trò chơi.', 'INSTAR sử dụng công nghệ WebGPU. Hãy mở bằng Chrome, Edge, Firefox bản mới trên Windows/Mac hoặc Safari 26+.');
+  const bar = $('.bar i', veil), sign = $('p', veil);
+  const progress = (f, t) => { bar.style.width = `${f * 100}%`; if (t) sign.textContent = t; };
+  progress(0.03, 'Đang đánh thức đàn kiến…');
+
+  const atlas = loadAtlas(), known = identify();
+  await init();
+  progress(0.1);
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio, 2);
+    return [Math.max(1, Math.round(innerWidth * dpr)), Math.max(1, Math.round(innerHeight * dpr)), innerWidth, innerHeight];
+  };
+  const fit = () => { const s = size(); canvas.width = s[0]; canvas.height = s[1]; return s; };
+  const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
+  let guess = 2;
+  let game;
+  try {
+    game = await Game.boot(canvas, ...fit(), auto(), settings.get('mood'), Math.floor(Math.random() * 2 ** 31));
+  } catch (e) {
+    console.error(e);
+    return fail('Không thể khởi động WebGPU.', 'Hãy cập nhật trình điều khiển card đồ họa hoặc khởi động lại trình duyệt.');
+  }
+  // The shaders compile while the files come in. ?bare skips the art, for testing connections.
+  const { ready, all } = loadAll(game, query.has('bare') ? [] : Game.wanted(), { maxTexture: settings.get('textures'), progress: (d, t) => progress(0.1 + 0.9 * d / t) });
+  const codex = JSON.parse(Game.codex());
+  setStudies(codex.techs);
+  document.head.append(el('style', {}, pointers()));
+
+  // ---------------------------------------------------------- pieces
+
+  const now0 = { game: false, online: false, over: false, winner: null, saved: 0, lesson: false };
+  const st = { ...now0 };
+  const audio = new Audio();
+  const wire = new Wire(game);
+  const sound = (k) => audio.play(k, 0.7);
+  const hooks = {
+    sound,
+    inGame: () => st.game, online: () => st.online, over: () => st.over,
+    menu: () => { if (!st.online && !hud.d.state.paused) { game.pause(true); st.held = true; } menu.show('pause'); },
+    resume: () => { menu.show(null); if (st.held) { game.pause(false); st.held = false; } canvas.focus({ preventScroll: true }); },
+    pause: () => game.pause(!hud.d.state.paused),
+    chat: () => hud.talk(true),
+    player: (i) => { const p = hud.d.score[i]; if (p && i !== me() && p.alive && hud.d.state.alive && !st.over) menu.tribute(i, p, hud.d.top.have[12] > 0); },
+    quit: async () => { wire.leave(); st.game = false; hud.root.hidden = true; steps.end(); await curtain(); menu.show('main'); },
+    save: () => save(`Trận tại ${codex.maps[mapNow()]?.name ?? 'sàn rừng'}`, `m${Date.now()}`),
+    load: (m) => { game.load(m.data); game.option('speed', m.speed ?? 1.5); },
+    sample: (kind) => Game.sample_map(kind),
+    // Let the computer play my seat in the next match against the computer.
+    watching: (on) => { if (on !== undefined) st.watch = on; return !!st.watch; },
+    tutorial: () => { settings.set('first', false); st.lesson = true; game.tutorial(); },
+  };
+  const me = () => game.who();
+  const mapNow = () => game.map_kind();
+  await atlas;
+  const hud = new Hud($('#hud'), game, codex, hooks);
+  hud.me = me;
+  const menu = new Menu($('#menu'), game, codex, wire, hooks);
+  const steps = new Steps($('#hud'), sound);
+  const steer = wireInput({ canvas, game, hud, menu, hooks });
+  audio.load();
+
+  // Behind the menu rages one of the battles kept for it; two young colonies will do if there is none.
+  let bill = Math.floor(Math.random() * 5);
+  const curtain = async () => {
+    try {
+      const r = await fetch(`assets/title/${bill}.sav`);
+      bill = (bill + 1) % 5;
+      if (r.ok && game.stage(new Uint8Array(await r.arrayBuffer()))) return;
+    } catch { /* on to the colonies */ }
+    game.show_menu();
+    for (let i = 0; i < 8; i++) { game.fast_forward(500); await new Promise((f) => setTimeout(f)); }
+  };
+  const save = async (title, id) => {
+    const data = game.save();
+    if (data.length) await saves.put({ id, title, map: codex.maps[mapNow()].name, time: hud.d.top?.time ?? 0, speed: hud.d.state?.speed, at: Date.now(), data });
+  };
+
+  // ---------------------------------------------------------- settings
+
+  const scale = () => document.documentElement.style.setProperty('--scale', settings.get('scale'));
+  scale();
+  game.option('spiders', +settings.get('spiders'));
+  game.option('bars', +settings.get('bars'));
+  settings.watch((k, v) => {
+    if (k === 'quality') game.option('quality', auto());
+    else if (['mood', 'spiders', 'bars'].includes(k)) game.option(k, +v);
+    else if (k === 'scale') scale();
+  });
+  addEventListener('resize', () => { game.resize(...fit()); });
+
+  // ---------------------------------------------------------- happenings
+
+  const enter = (online, fresh) => {
+    const held = st.lesson, { watch } = st;
+    Object.assign(st, now0, { game: true, online, saved: performance.now(), lesson: held });
+    if (watch && !online && !held && fresh) game.watch();
+    hud.clear();
+    hud.root.hidden = false;
+    menu.show(null);
+    if (online && wire.code) lastMatch.set(wire.code);
+    if (held) { st.lesson = false; steps.begin(); } else steps.end();
+    canvas.focus({ preventScroll: true });
+  };
+  const happen = {
+    table: () => menu.draw_table(),
+    chat: (m) => { hud.heard(m); menu.heard(m); },
+    note: (m) => hud.note(m),
+    spot: (m) => hud.spot(m),
+    signal: (m) => wire.signal(m.seat, m.data),
+    start: (m) => enter(m.online, !m.loaded),
+    refused: (m) => {
+      wire.reset();
+      game.table_forget();
+      if (st.game && st.online) { lastMatch.clear(); hud.note({ text: m.why, kind: 'alarm' }); return; }
+      if (menu.name === 'busy') lastMatch.clear();
+      menu.show('online');
+      menu.trouble(m.why);
+    },
+    hostlost: () => {},
+    newhost: (m) => { if (m.mine) wire.crowned(); },
+    cut: async () => {
+      hud.note({ text: 'Mất kết nối. Đang kết nối lại…', kind: 'warn' });
+      wire.cut();
+      if (!(await wire.rejoin(wire.code, true))) game.play_on();
+    },
+  };
+  const attend = () => {
+    const ev = game.events();
+    if (ev) for (const m of JSON.parse(ev)) happen[m.t]?.(m);
+    wire.weave(performance.now());
+    wire.flush();
+  };
+
+  // ---------------------------------------------------------- time
+
+  let last = 0, slow = 0, frames = 0, warm = 0, tried = false, beat = 0, lastBeat = 0, broken = false;
+  const judge = (dt) => {
+    // Settle on a quality this machine can keep up with.
+    if (settings.get('quality') >= 0 || dt > 250 || ++warm < 90) return;
+    slow += dt; frames++;
+    if (frames < 80) return;
+    const mean = slow / frames, card = game.gpu_ms();
+    slow = frames = 0;
+    const turn = (to) => { guess = to; warm = 0; game.option('quality', guess); };
+    // Few frames alone prove nothing: the browser may be saving power.
+    if (guess > 0 && (mean > 24 && card > 14 || mean > 36)) turn(guess - 1);
+    else if (guess === 2 && !tried && mean < 19 && card > 0 && card < 4.5) { tried = true; turn(3); }
+  };
+  const tick = (now) => {
+    steer();
+    game.frame(now);
+    attend();
+    const h = game.hud(now);
+    if (h) {
+      const d = JSON.parse(h);
+      if (st.game) {
+        hud.update(d);
+        steps.watch(hud.d, game.outline());
+        if (d.state) outcome(d.state);
+      }
+    }
+    if (st.game) hud.frame(now);
+    const q = game.cues();
+    if (q && (st.game || menu.name === 'main')) for (const [k, g, p] of JSON.parse(q)) audio.play(k, st.game ? g : g * 0.35, p);
+    if (beat++ % 20 === 0) tones();
+  };
+  const tones = () => {
+    const s = hud.d.state;
+    audio.mood(!st.game ? 'menu' : (s.war ?? 0) > 0.45 ? 'war' : (s.war ?? 0) < 0.15 || audio.tune?.mood !== 'war' ? 'peace' : 'war');
+    const sky = settings.get('mood'), rain = sky === 5 ? 1 : 0;
+    const night = sky < 2 ? 0 : sky === 3 ? 1 : 0.3;
+    const last = Math.min(...(st.over ? [] : s.races ?? []).map((r) => r.left));
+    if (st.game && last <= 10 && last !== lastBeat) sound('countdown');
+    lastBeat = last;
+    audio.nature({ amb_fire: st.game ? game.blaze() : 0, amb_rain: rain * 0.9, amb_day: (1 - night) * 0.9 * (1 - rain * 0.8), amb_dusk: (night * 0.9 + (sky === 1 ? 0.4 : 0)) * (1 - rain), amb_water: st.game ? game.near_water() : 0 });
+  };
+  const outcome = (s) => {
+    if (st.over || (s.winner == null && s.alive)) return;
+    st.over = true;
+    lastMatch.clear();
+    sound(s.won || s.watch ? 'victory' : 'defeat');
+    setTimeout(() => { if (st.game && !menu.name) menu.show('end'); }, 3500);
+  };
+  const loop = (now) => {
+    if (broken) return;
+    requestAnimationFrame(loop);
+    if (last) judge(now - last);
+    last = now;
+    try { tick(now); } catch (e) {
+      broken = true;
+      console.error(e);
+      veil.hidden = false; veil.classList.remove('gone');
+      fail('Đã xảy ra sự cố khi chạy trò chơi.', 'Hãy tải lại trang. Bản lưu gần nhất vẫn an toàn.');
+    }
+  };
+  // In the background only the match itself goes on.
+  const timer = new Worker(new URL('ticker.js', import.meta.url));
+  timer.onmessage = () => {
+    const now = performance.now();
+    if (broken || now - last < 200) return;
+    game.pump(now);
+    attend();
+  };
+  setInterval(() => {
+    if (st.game && !st.online && !st.over && !document.hidden && performance.now() - st.saved > 180_000 && !hud.d.state.paused) {
+      st.saved = performance.now();
+      const n = (settings.get('auto') ?? 0) % 3;
+      settings.set('auto', n + 1);
+      save('Tự động lưu', `auto${n}`);
+    }
+  }, 5000);
+  addEventListener('beforeunload', (e) => { if (st.game && !st.over && st.online) e.preventDefault(); });
+
+  // ---------------------------------------------------------- go
+
+  await Promise.all([ready, game.awake()]);
+  sign.textContent = 'Đang gieo cỏ…';
+  await Promise.race([all, new Promise((r) => setTimeout(r, 4000))]); // On a slow line the last colours follow later.
+  if (!query.has('still')) await curtain();
+  await known;
+  menu.show('main');
+  requestAnimationFrame(loop);
+  setTimeout(() => { veil.classList.add('gone'); setTimeout(() => (veil.hidden = true), 900); }, 250);
+  // A link can carry a room code or a whole invitation.
+  const invited = () => {
+    const code = /^#([A-Za-z]{4})$/.exec(location.hash)?.[1], invitation = /^#(INSTAR-[\w-]+)$/.exec(location.hash)?.[1];
+    if (!code && !invitation) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    if (st.game) return;
+    if (code) menu.join(code.toUpperCase()); else menu.show('online', { invitation });
+  };
+  invited();
+  addEventListener('hashchange', invited);
+  all.then((missing) => { if (missing.length) console.info('Not there yet:', missing.join(', ')); window.loaded = true; window.missing = missing; });
+
+  if (query.has('dev')) {
+    // Drive the game by hand: step(frames, ms), go(x, y, zoom).
+    let clock = performance.now();
+    const step = (n = 1, ms = 16.7) => { for (let i = 0; i < n; i++) { clock = Math.max(clock + ms, 0); last = clock; tick(clock); } return game.stats(); };
+    const go = (x, y, z, n = 30) => { game.look_now(x, y, z); return step(n); };
+    // Every model side by side, without the interface in front.
+    const parade = () => { game.parade(); step(2); hud.root.hidden = true; };
+    Object.assign(window, { game, hud, menu, wire, audio, st, step, go, parade });
+  }
+}
+boot().catch((e) => { console.error(e); fail('Lỗi khi khởi động trò chơi.', String(e?.message ?? e)); });

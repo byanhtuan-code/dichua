@@ -1,0 +1,10 @@
+target
+build
+_export
+_backup_en
+.git
+tools
+docs
+*.txt
+*.mjs
+*.ps1

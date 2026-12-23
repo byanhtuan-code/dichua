@@ -1,0 +1,83 @@
+name: Release
+
+# A tag builds the packages, starts each one on its own system, and leaves a
+# draft of the release. Somebody looks at it and publishes it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.130
+      - run: sh tools/build.sh
+      - run: python3 tools/release.py web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pkg
+          path: web/pkg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-web
+          path: build/release
+          compression-level: 0
+
+  package:
+    needs: client
+    strategy:
+      matrix:
+        include:
+          - { on: windows-latest, kind: windows-x64 }
+          - { on: ubuntu-22.04, kind: linux-x64 }
+          - { on: macos-latest, kind: macos-arm64 }
+    runs-on: ${{ matrix.on }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.95.0
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: pkg
+          path: web/pkg
+      - run: cargo build --release -p instar-server
+      - run: python tools/release.py package ${{ matrix.kind }}
+      - run: python tools/release.py check build/release/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.kind }}
+          path: build/release
+          compression-level: 0
+
+  draft:
+    needs: [client, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: package-*
+          path: out
+          merge-multiple: true
+      - run: cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - run: gh release create "$GITHUB_REF_NAME" out/* --draft --verify-tag --title "INSTAR ${GITHUB_REF_NAME#v}" --notes-file "docs/releases/${GITHUB_REF_NAME#v}.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
