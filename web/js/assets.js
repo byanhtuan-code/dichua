@@ -59,12 +59,12 @@ export function loadAll(game, wanted, { maxTexture = 0, progress = () => {} } = 
         game.model_texture(ids.get(name), 0, c);
         game.model_texture(ids.get(name), 1, n);
         c.close(); n.close();
-        await new Promise((r) => setTimeout(r, 16));
+        await new Promise((r) => setTimeout(r, 8));
       } catch (e) { missing.push(name + ' textures'); }
     }
     tick();
   });
   const ready = pool([...shapes, ...grounds, ...leaves], 6);
-  const all = ready.then(() => pool(skins, 2)).then(() => missing);
+  const all = ready.then(() => pool(skins, 3)).then(() => missing);
   return { ready, all };
 }

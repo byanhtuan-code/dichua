@@ -40,9 +40,10 @@ async function detectHardware() {
   else if (strong && !mobile && ram >= 8) tier = 2;
   else if (mobile) tier = 1;
 
-  const baseDpr = [mobile ? 0.9 : 1.0, mobile ? 1.1 : 1.25, 1.5, 1.75][tier];
-  const maxTexture = [256, 512, 0, 0][tier];
-  const maxTier = mobile ? 1 : 3;
+  // Uu tien sac net: khong ha DPR xuong duoi 1.15 va khong dung texture 256 gay mo
+  const baseDpr = [mobile ? 1.15 : 1.25, mobile ? 1.35 : 1.5, 1.75, 2.0][tier];
+  const maxTexture = [512, mobile ? 512 : 0, 0, 0][tier];
+  const maxTier = mobile ? 2 : 3;
   const gpuName = raw ? raw.slice(0, 38) : (mobile ? 'GPU di động' : 'GPU tích hợp');
   return { tier, maxTier, baseDpr, maxTexture, mobile, gpuName, cores, ram, isSoftware };
 }
@@ -63,7 +64,7 @@ async function boot() {
   const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
   const size = () => {
     const cap = settings.get('quality') >= 2 ? 2 : hw.baseDpr;
-    const dpr = Math.max(0.55, Math.min(devicePixelRatio || 1, cap) * resScale);
+    const dpr = Math.max(0.85, Math.min(devicePixelRatio || 1, cap) * resScale);
     return [Math.max(1, Math.round(innerWidth * dpr)), Math.max(1, Math.round(innerHeight * dpr)), innerWidth, innerHeight];
   };
   const fit = () => { const s = size(); canvas.width = s[0]; canvas.height = s[1]; return s; };
@@ -95,7 +96,7 @@ async function boot() {
   const hooks = {
     sound,
     hw: () => settings.get('quality') < 0
-      ? `Tự chọn: ${QNAMES[auto()]} (${Math.round(resScale * 100)}% độ phân giải · ${Math.round(fpsNow)} FPS) — ${hw.gpuName}`
+      ? `Tự chọn (ưu tiên nét): ${QNAMES[auto()]} (${Math.round(resScale * 100)}% độ phân giải · ${Math.round(fpsNow)} FPS) — ${hw.gpuName}`
       : `Thiết bị: ${hw.gpuName} (${Math.round(fpsNow)} FPS)`,
     inGame: () => st.game, online: () => st.online, over: () => st.over,
     menu: () => { if (!st.online && !hud.d.state.paused) { game.pause(true); st.held = true; } menu.show('pause'); },
@@ -192,26 +193,26 @@ async function boot() {
     wire.flush();
   };
 
-  // ---------------------------------------------------------- time & adaptive FPS
+  // ---------------------------------------------------------- time & adaptive FPS (uu tien sac net)
 
   let last = 0, slow = 0, frames = 0, warm = 0, downs = 0, upStreak = 0, coolUntil = 0, beat = 0, lastBeat = 0, broken = false;
   const judge = (dt, now) => {
     if (dt > 0 && dt < 250) fpsNow = fpsNow * 0.92 + (1000 / dt) * 0.08;
-    if (settings.get('quality') >= 0 || dt > 250 || now < coolUntil || ++warm < 30) return;
+    if (settings.get('quality') >= 0 || dt > 250 || now < coolUntil || ++warm < 35) return;
     slow += dt; frames++;
-    if (frames < 45) return;
+    if (frames < 50) return;
     const mean = slow / frames, card = game.gpu_ms();
     slow = frames = 0;
     const turn = (to) => { guess = to; warm = 0; game.option('quality', guess); };
 
-    if (mean > 23.5 || (card > 13 && mean > 20)) {
-      upStreak = 0; downs++; coolUntil = now + 3500;
+    if (mean > 26 || (card > 15 && mean > 22)) {
+      upStreak = 0; downs++; coolUntil = now + 4000;
       if (guess > 0) turn(guess - 1);
-      else if (resScale > 0.72) { resScale = Math.max(0.72, +(resScale - 0.14).toFixed(2)); game.resize(...fit()); warm = 0; }
-    } else if (mean < 17.5 && (card === 0 || card < 6.5)) {
+      else if (resScale > 0.86) { resScale = Math.max(0.86, +(resScale - 0.07).toFixed(2)); game.resize(...fit()); warm = 0; }
+    } else if (mean < 17.5 && (card === 0 || card < 7.5)) {
       upStreak++;
       if (resScale < 1.0 && upStreak >= 2) {
-        resScale = Math.min(1.0, +(resScale + 0.14).toFixed(2)); game.resize(...fit()); upStreak = 0; coolUntil = now + 5000;
+        resScale = Math.min(1.0, +(resScale + 0.07).toFixed(2)); game.resize(...fit()); upStreak = 0; coolUntil = now + 5000;
       } else if (guess < hw.maxTier && downs < 2 && upStreak >= 3) {
         turn(guess + 1); upStreak = 0; coolUntil = now + 6000;
       }
@@ -287,7 +288,7 @@ async function boot() {
 
   await Promise.all([ready, game.awake()]);
   sign.textContent = 'Đang gieo cỏ…';
-  await Promise.race([all, new Promise((r) => setTimeout(r, hw.mobile ? 1000 : 3500))]);
+  await Promise.race([all, new Promise((r) => setTimeout(r, hw.mobile ? 1200 : 3500))]);
   if (!query.has('still')) await curtain();
   menu.show('main');
   requestAnimationFrame(loop);

@@ -132,10 +132,10 @@ pub struct Quality {
 impl Quality {
     pub fn preset(i: usize) -> Quality {
         match i {
-            0 => Quality { scale: 0.58, shadow: 512, ssao: false, high: false, clutter: 0.0, dof: false },
-            1 => Quality { scale: 0.80, shadow: 1024, ssao: false, high: false, clutter: 0.35, dof: false },
-            2 => Quality { scale: 1.0, shadow: 4096, ssao: true, high: true, clutter: 1.0, dof: true },
-            _ => Quality { scale: 1.25, shadow: 8192, ssao: true, high: true, clutter: 1.0, dof: true },
+            0 => Quality { scale: 0.80, shadow: 1024, ssao: false, high: false, clutter: 0.30, dof: false },
+            1 => Quality { scale: 0.90, shadow: 2048, ssao: false, high: false, clutter: 0.65, dof: false },
+            2 => Quality { scale: 1.0, shadow: 4096, ssao: true, high: true, clutter: 1.0, dof: false },
+            _ => Quality { scale: 1.15, shadow: 4096, ssao: true, high: true, clutter: 1.0, dof: true },
         }
     }
 }
@@ -873,7 +873,7 @@ impl Renderer {
             return false;
         }
         let px = r * v.proj_scale * self.targets.size.1 as f32 / (c - v.eye).length();
-        let k = if self.filming() { 0.3 } else if self.quality.high { 1.0 } else if self.quality.clutter <= 0.0 { 2.4 } else { 1.6 };
+        let k = if self.filming() { 0.3 } else if self.quality.high { 1.0 } else { 1.35 };
         let lod = if px > m.fine * k { 0 } else if px > 17.0 * k { 1 } else { 2 }.min(m.lods.len() - 1);
         if m.bones > 0 {
             i.mask[1] |= F_SKINNED;
@@ -975,7 +975,7 @@ impl Renderer {
         }
         // --- terrain chunks on screen
         let (mut chunks, mut waters, mut seen_chunks) = (vec![], vec![], vec![]);
-        let quads = if !self.quality.high { 16 } else if zoom_in > 0.35 { 64 } else { 32 };
+        let quads = if !self.quality.high { if zoom_in > 0.55 { 32 } else { 16 } } else if zoom_in > 0.35 { 64 } else { 32 };
         if let Some(l) = &self.land {
             let (cw, ch) = (chunks_in(l.w as i32), chunks_in(l.h as i32));
             let rim = (RIM + CHUNK - 1) / CHUNK;
@@ -1067,7 +1067,7 @@ impl Renderer {
                 p.draw_indexed(0..grid.2, 0, 0..land_count);
             }
             p.set_pipeline(&pipes.shadow_model);
-            self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Shadow, &mut st);
+            if q.high { self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Shadow, &mut st); }
             p.set_bind_group(0, &self.geo, &[]);
             self.models_pass(&mut p, &draws[Pass::Solid as usize], 1, &mut st);
             self.models_pass(&mut p, &draws[Pass::Unit as usize], 1, &mut st);
@@ -1243,12 +1243,8 @@ impl Renderer {
     }
 
     fn post(&self, pipes: &Pipes, enc: &mut CommandEncoder, out: &TextureView, bars: u32) {
+        self.glow(pipes, enc);
         let t = &self.targets;
-        if self.quality.high {
-            self.glow(pipes, enc);
-        } else {
-            drop(full_pass(enc, "nobloom", &t.bloom[0].0, LoadOp::Clear(Color::BLACK)));
-        }
         let mut p = full_pass(enc, "final", out, LoadOp::Clear(Color::BLACK));
         p.set_bind_group(0, &self.lite, &[]);
         p.set_bind_group(1, &self.post_group(&t.resolved, &t.bloom[0].0), &[]);
