@@ -11,6 +11,8 @@ import { Wire } from './net.js';
 import { wireInput } from './input.js';
 
 const canvas = $('#view'), veil = $('#veil'), query = new URLSearchParams(location.search);
+const mobile = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 820;
+navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
 const fail = (title, text) => {
   veil.classList.add('failed');
   $('p', veil).replaceChildren(el('b', {}, title), ' ', text);
@@ -20,18 +22,18 @@ async function boot() {
   if (!navigator.gpu) return fail('Trình duyệt không hỗ trợ hiển thị trò chơi.', 'INSTAR sử dụng công nghệ WebGPU. Hãy mở bằng Chrome, Edge, Firefox bản mới trên Windows/Mac hoặc Safari 26+.');
   const bar = $('.bar i', veil), sign = $('p', veil);
   const progress = (f, t) => { bar.style.width = `${f * 100}%`; if (t) sign.textContent = t; };
-  progress(0.03, 'Đang đánh thức đàn kiến…');
+  progress(0.03, 'Đang nạp lõi WebAssembly…');
 
   const atlas = loadAtlas(), known = identify();
   await init();
-  progress(0.1);
+  progress(0.1, 'Đang khởi tạo WebGPU…');
   const size = () => {
-    const dpr = Math.min(devicePixelRatio, 2);
+    const dpr = Math.min(devicePixelRatio, mobile ? 1.25 : 2);
     return [Math.max(1, Math.round(innerWidth * dpr)), Math.max(1, Math.round(innerHeight * dpr)), innerWidth, innerHeight];
   };
   const fit = () => { const s = size(); canvas.width = s[0]; canvas.height = s[1]; return s; };
   const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
-  let guess = 2;
+  let guess = mobile ? 0 : 2;
   let game;
   try {
     game = await Game.boot(canvas, ...fit(), auto(), settings.get('mood'), Math.floor(Math.random() * 2 ** 31));
@@ -40,7 +42,8 @@ async function boot() {
     return fail('Không thể khởi động WebGPU.', 'Hãy cập nhật trình điều khiển card đồ họa hoặc khởi động lại trình duyệt.');
   }
   // The shaders compile while the files come in. ?bare skips the art, for testing connections.
-  const { ready, all } = loadAll(game, query.has('bare') ? [] : Game.wanted(), { maxTexture: settings.get('textures'), progress: (d, t) => progress(0.1 + 0.9 * d / t) });
+  const maxTex = settings.get('textures') || (mobile ? 256 : 0);
+  const { ready, all } = loadAll(game, query.has('bare') ? [] : Game.wanted(), { maxTexture: maxTex, progress: (d, t) => progress(0.1 + 0.9 * d / t, `Đang tải dữ liệu… ${Math.min(99, Math.round(d * 100 / t))}%`) });
   const codex = JSON.parse(Game.codex());
   setStudies(codex.techs);
   document.head.append(el('style', {}, pointers()));
@@ -87,7 +90,7 @@ async function boot() {
       if (r.ok && game.stage(new Uint8Array(await r.arrayBuffer()))) return;
     } catch { /* on to the colonies */ }
     game.show_menu();
-    for (let i = 0; i < 8; i++) { game.fast_forward(500); await new Promise((f) => setTimeout(f)); }
+    if (!mobile) for (let i = 0; i < 3; i++) { game.fast_forward(200); await new Promise((f) => setTimeout(f)); }
   };
   const save = async (title, id) => {
     const data = game.save();
@@ -234,7 +237,7 @@ async function boot() {
 
   await Promise.all([ready, game.awake()]);
   sign.textContent = 'Đang gieo cỏ…';
-  await Promise.race([all, new Promise((r) => setTimeout(r, 4000))]); // On a slow line the last colours follow later.
+  await Promise.race([all, new Promise((r) => setTimeout(r, mobile ? 1000 : 4000))]); // On a slow line the last colours follow later.
   if (!query.has('still')) await curtain();
   await known;
   menu.show('main');

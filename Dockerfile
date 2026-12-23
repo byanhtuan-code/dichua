@@ -8,7 +8,6 @@ RUN rustup target add wasm32-unknown-unknown
 
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
-COPY web ./web
 
 RUN WB_VER=$(awk '/^name = "wasm-bindgen"$/{f=1;next} f && /^version = /{gsub(/"/,"",$3); print $3; exit}' Cargo.lock) \
     && [ -n "$WB_VER" ] || WB_VER=0.2.130 \
@@ -16,12 +15,13 @@ RUN WB_VER=$(awk '/^name = "wasm-bindgen"$/{f=1;next} f && /^version = /{gsub(/"
     && cargo install wasm-bindgen-cli --version "=${WB_VER}" --locked
 
 RUN cargo build --release --target wasm32-unknown-unknown -p instar-client \
-    && mkdir -p web/pkg \
+    && cargo build --release -p instar-server
+
+COPY web ./web
+RUN mkdir -p web/pkg \
     && wasm-bindgen --target web --no-typescript --out-name instar --out-dir web/pkg \
        target/wasm32-unknown-unknown/release/instar_client.wasm \
     && gzip -9 -k -f web/pkg/instar_bg.wasm web/pkg/instar.js
-
-RUN cargo build --release -p instar-server
 
 FROM debian:bookworm-slim
 WORKDIR /app
