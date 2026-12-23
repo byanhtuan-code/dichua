@@ -39,6 +39,8 @@ export class Hud {
         <button data-do="pause" data-tip="pause">${glyph('pause')}</button>
         <button data-do="speed" data-tip="speed" class="speed"></button>
         <button data-do="chat" data-tip="chat">${glyph('chat')}</button>
+        <button class="mob-only" data-toggle="scores" data-tip="scores_tog">${glyph('crown')}</button>
+        <button class="mob-only" data-toggle="map" data-tip="map_tog">${glyph('eye')}</button>
         <button data-do="menu" data-tip="menu">${glyph('menu')}</button>
       </nav>
       <div id="race"></div>
@@ -72,6 +74,7 @@ export class Hud {
     this.feed.addEventListener('click', (e) => { const at = e.target.closest('p')?.at; if (at) this.game.look(at[0], at[1]); });
     this.wireMap();
     this.wireChat();
+    this.initMobileToggles();
   }
 
   clear() {
@@ -205,7 +208,7 @@ export class Hud {
   // ---------------------------------------------------------- pressing
 
   press(e) {
-    const t = e.target.closest('[data-slot],[data-act],[data-do],[data-player]');
+    const t = e.target.closest('[data-slot],[data-act],[data-do],[data-player],[data-toggle]');
     if (!t || e.button) return;
     if (t.dataset.slot) {
       const it = this.slots[t.dataset.slot].item;
@@ -220,6 +223,10 @@ export class Hud {
     } else if (t.dataset.do) {
       this.hooks.sound('click');
       this.hooks[t.dataset.do]();
+    } else if (t.dataset.toggle) {
+      this.hooks.sound('click');
+      const k = t.dataset.toggle;
+      this.setToggle(k, !this.root.classList.contains('hide-' + k));
     } else this.hooks.player(+t.dataset.player);
     e.preventDefault();
   }
@@ -281,6 +288,8 @@ export class Hud {
       case 'pause': return box(d.state.paused ? 'Tiếp tục' : 'Tạm dừng', d.state.online ? 'Tạm dừng trận cho tất cả mọi người.' : 'Vẫn có thể quan sát và ra lệnh khi tạm dừng.', this.label('P'));
       case 'speed': return box('Tốc độ', 'Nhấp để đổi nấc tốc độ.', '+ −');
       case 'chat': return box('Trò chuyện', 'Nhắn tin cho người chơi khác.', 'Enter');
+      case 'scores_tog': return box('Bảng điểm', 'Thu gọn hoặc mở rộng bảng xếp hạng.');
+      case 'map_tog': return box('Bản đồ mini', 'Thu gọn hoặc mở rộng bản đồ góc dưới.');
       case 'menu': return box('Menu', 'Lưu trận, cài đặt, cẩm nang, rời trận.', 'F10');
       case 'queue': { const q = d.sel?.queue?.[t.dataset.n]; return q ? box(q.n, 'Nhấp để hủy. Hoàn lại toàn bộ tài nguyên.') : ''; }
       case 'one': return box(this.codex.units[t.dataset.kind].name, 'Nhấp để chỉ chọn con này, Shift + nhấp để bỏ ra khỏi nhóm.');
