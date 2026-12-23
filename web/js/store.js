@@ -6,12 +6,13 @@ const FIRST = ['Rêu', 'Gai', 'Sương', 'Vỏ', 'Nhựa', 'Dương', 'Mờ', 'C
 const LAST = ['Xanh', 'Đen', 'Vàng', 'Sắt', 'Gió', 'Bóng', 'Kim', 'Ngà', 'Đỏ', 'Sáng'];
 
 const defaults = {
-  name: '', quality: -1, textures: 0, mood: 0, spiders: true, bars: false, scale: 1,
+  name: '', quality: -1, textures: -1, mood: 0, spiders: true, bars: false, scale: 1,
   edge: true, pace: 1, sound: 0.8, music: 0.5, nature: 0.7, stun: true, ice: '', meet: '', first: true, chat: 'all',
 };
 
 let data;
 try { data = { ...defaults, ...JSON.parse(localStorage.getItem('instar.settings') || '{}') }; } catch { data = { ...defaults }; }
+if (!data.autoV2) { data.autoV2 = 1; if (data.textures === 0) data.textures = -1; try { localStorage.setItem('instar.settings', JSON.stringify(data)); } catch {} }
 
 const heard = [];
 export const settings = {

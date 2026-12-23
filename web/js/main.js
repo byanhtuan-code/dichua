@@ -11,29 +11,63 @@ import { Wire } from './net.js';
 import { wireInput } from './input.js';
 
 const canvas = $('#view'), veil = $('#veil'), query = new URLSearchParams(location.search);
-const mobile = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 820;
 navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
+
 const fail = (title, text) => {
   veil.classList.add('failed');
   $('p', veil).replaceChildren(el('b', {}, title), ' ', text);
 };
 
+async function detectHardware() {
+  const mobile = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 820 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  const cores = navigator.hardwareConcurrency || 4;
+  const ram = navigator.deviceMemory || (mobile ? 4 : 8);
+  let info = {}, isSoftware = false;
+  try {
+    const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+    isSoftware = !!adapter?.isFallbackAdapter;
+    info = adapter?.info ?? (await adapter?.requestAdapterInfo?.().catch(() => null)) ?? {};
+  } catch { /* fallback */ }
+  const raw = [info.vendor, info.device, info.description, info.architecture].filter(Boolean).join(' ').trim();
+  const s = raw.toLowerCase();
+  isSoftware ||= /swiftshader|llvmpipe|basic render|software|lavapipe/.test(s);
+  const strong = /rtx\s*(20|30|40|50|60)|rx\s*(6[6-9]|7[6-9]|8[0-9]|9[0-9])|radeon\s*pro|apple\s*m[1-9]|gtx\s*(10[78]|166)|arc\s*a7|b580/.test(s);
+  const mid = /gtx|rtx|rx\s*[4567]|radeon|geforce|arc\s*a[35]|iris\s*xe|mali-g7[89]|mali-g71|immortalis|adreno\s*(7[3-5]|8)|apple\s*a1[6-9]/.test(s);
+  const weak = /uhd|hd\s*graphics|vega\s*[368]|mali-g[56]|mali-t|adreno\s*[3456]|powervr|xclipse/.test(s);
+
+  let tier = 1;
+  if (isSoftware || (mobile && !mid) || ram <= 4 || cores <= 4 || (weak && !mid)) tier = 0;
+  else if (strong && !mobile && ram >= 8) tier = 2;
+  else if (mobile) tier = 1;
+
+  const baseDpr = [mobile ? 0.9 : 1.0, mobile ? 1.1 : 1.25, 1.5, 1.75][tier];
+  const maxTexture = [256, 512, 0, 0][tier];
+  const maxTier = mobile ? 1 : 3;
+  const gpuName = raw ? raw.slice(0, 38) : (mobile ? 'GPU di động' : 'GPU tích hợp');
+  return { tier, maxTier, baseDpr, maxTexture, mobile, gpuName, cores, ram, isSoftware };
+}
+
 async function boot() {
   if (!navigator.gpu) return fail('Trình duyệt không hỗ trợ hiển thị trò chơi.', 'INSTAR sử dụng công nghệ WebGPU. Hãy mở bằng Chrome, Edge, Firefox bản mới trên Windows/Mac hoặc Safari 26+.');
   const bar = $('.bar i', veil), sign = $('p', veil);
   const progress = (f, t) => { bar.style.width = `${f * 100}%`; if (t) sign.textContent = t; };
-  progress(0.03, 'Đang nạp lõi WebAssembly…');
+  progress(0.03, 'Đang nhận diện cấu hình máy…');
 
-  const atlas = loadAtlas(), known = identify();
+  const [hw, atlas, known] = await Promise.all([detectHardware(), loadAtlas(), identify()]);
+  progress(0.06, 'Đang nạp lõi WebAssembly…');
   await init();
   progress(0.1, 'Đang khởi tạo WebGPU…');
+
+  let guess = hw.tier, resScale = 1.0, fpsNow = 60;
+  const QNAMES = ['Thấp', 'Trung bình', 'Cao', 'Tối đa'];
+  const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
   const size = () => {
-    const dpr = Math.min(devicePixelRatio, mobile ? 1.0 : 1.5);
+    const cap = settings.get('quality') >= 2 ? 2 : hw.baseDpr;
+    const dpr = Math.max(0.55, Math.min(devicePixelRatio || 1, cap) * resScale);
     return [Math.max(1, Math.round(innerWidth * dpr)), Math.max(1, Math.round(innerHeight * dpr)), innerWidth, innerHeight];
   };
   const fit = () => { const s = size(); canvas.width = s[0]; canvas.height = s[1]; return s; };
-  const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
-  let guess = mobile ? 0 : 1;
+
   let game;
   try {
     game = await Game.boot(canvas, ...fit(), auto(), settings.get('mood'), Math.floor(Math.random() * 2 ** 31));
@@ -41,9 +75,12 @@ async function boot() {
     console.error(e);
     return fail('Không thể khởi động WebGPU.', 'Hãy cập nhật trình điều khiển card đồ họa hoặc khởi động lại trình duyệt.');
   }
-  // The shaders compile while the files come in. ?bare skips the art, for testing connections.
-  const maxTex = mobile ? 256 : settings.get('textures');
-  const { ready, all } = loadAll(game, query.has('bare') ? [] : Game.wanted(), { maxTexture: maxTex, progress: (d, t) => progress(0.1 + 0.9 * d / t, `Đang tải dữ liệu… ${Math.min(99, Math.round(d * 100 / t))}%`) });
+  const texChoice = settings.get('textures');
+  const maxTex = texChoice < 0 ? hw.maxTexture : texChoice;
+  const { ready, all } = loadAll(game, query.has('bare') ? [] : Game.wanted(), {
+    maxTexture: maxTex,
+    progress: (d, t) => progress(0.1 + 0.9 * d / t, `Đang tải dữ liệu… ${Math.min(99, Math.round(d * 100 / t))}%`),
+  });
   const codex = JSON.parse(Game.codex());
   setStudies(codex.techs);
   document.head.append(el('style', {}, pointers()));
@@ -57,6 +94,9 @@ async function boot() {
   const sound = (k) => audio.play(k, 0.7);
   const hooks = {
     sound,
+    hw: () => settings.get('quality') < 0
+      ? `Tự chọn: ${QNAMES[auto()]} (${Math.round(resScale * 100)}% độ phân giải · ${Math.round(fpsNow)} FPS) — ${hw.gpuName}`
+      : `Thiết bị: ${hw.gpuName} (${Math.round(fpsNow)} FPS)`,
     inGame: () => st.game, online: () => st.online, over: () => st.over,
     menu: () => { if (!st.online && !hud.d.state.paused) { game.pause(true); st.held = true; } menu.show('pause'); },
     resume: () => { menu.show(null); if (st.held) { game.pause(false); st.held = false; } canvas.focus({ preventScroll: true }); },
@@ -67,13 +107,11 @@ async function boot() {
     save: () => save(`Trận tại ${codex.maps[mapNow()]?.name ?? 'sàn rừng'}`, `m${Date.now()}`),
     load: (m) => { game.load(m.data); game.option('speed', m.speed ?? 1.5); },
     sample: (kind) => Game.sample_map(kind),
-    // Let the computer play my seat in the next match against the computer.
     watching: (on) => { if (on !== undefined) st.watch = on; return !!st.watch; },
     tutorial: () => { settings.set('first', false); st.lesson = true; game.tutorial(); },
   };
   const me = () => game.who();
   const mapNow = () => game.map_kind();
-  await atlas;
   const hud = new Hud($('#hud'), game, codex, hooks);
   hud.me = me;
   const menu = new Menu($('#menu'), game, codex, wire, hooks);
@@ -81,7 +119,6 @@ async function boot() {
   const steer = wireInput({ canvas, game, hud, menu, hooks });
   audio.load();
 
-  // Behind the menu rages one of the battles kept for it; two young colonies will do if there is none.
   let bill = Math.floor(Math.random() * 5);
   const curtain = async () => {
     try {
@@ -90,7 +127,9 @@ async function boot() {
       if (r.ok && game.stage(new Uint8Array(await r.arrayBuffer()))) return;
     } catch { /* on to the colonies */ }
     game.show_menu();
-    if (!mobile) for (let i = 0; i < 3; i++) { game.fast_forward(200); await new Promise((f) => setTimeout(f)); }
+    if (!hw.mobile && hw.tier > 0) {
+      for (let i = 0; i < 2; i++) { game.fast_forward(150); await new Promise((f) => setTimeout(f)); }
+    }
   };
   const save = async (title, id) => {
     const data = game.save();
@@ -104,7 +143,7 @@ async function boot() {
   game.option('spiders', +settings.get('spiders'));
   game.option('bars', +settings.get('bars'));
   settings.watch((k, v) => {
-    if (k === 'quality') game.option('quality', auto());
+    if (k === 'quality') { resScale = 1.0; game.resize(...fit()); game.option('quality', auto()); }
     else if (['mood', 'spiders', 'bars'].includes(k)) game.option(k, +v);
     else if (k === 'scale') scale();
   });
@@ -153,20 +192,32 @@ async function boot() {
     wire.flush();
   };
 
-  // ---------------------------------------------------------- time
+  // ---------------------------------------------------------- time & adaptive FPS
 
-  let last = 0, slow = 0, frames = 0, warm = 0, tried = false, beat = 0, lastBeat = 0, broken = false;
-  const judge = (dt) => {
-    // Settle on a quality this machine can keep up with.
-    if (settings.get('quality') >= 0 || dt > 250 || ++warm < 30) return;
+  let last = 0, slow = 0, frames = 0, warm = 0, downs = 0, upStreak = 0, coolUntil = 0, beat = 0, lastBeat = 0, broken = false;
+  const judge = (dt, now) => {
+    if (dt > 0 && dt < 250) fpsNow = fpsNow * 0.92 + (1000 / dt) * 0.08;
+    if (settings.get('quality') >= 0 || dt > 250 || now < coolUntil || ++warm < 30) return;
     slow += dt; frames++;
-    if (frames < 40) return;
+    if (frames < 45) return;
     const mean = slow / frames, card = game.gpu_ms();
     slow = frames = 0;
     const turn = (to) => { guess = to; warm = 0; game.option('quality', guess); };
-    // Few frames alone prove nothing: the browser may be saving power.
-    if (guess > 0 && (mean > 22 && card > 12 || mean > 30)) turn(guess - 1);
-    else if (guess === 2 && !tried && mean < 19 && card > 0 && card < 4.5) { tried = true; turn(3); }
+
+    if (mean > 23.5 || (card > 13 && mean > 20)) {
+      upStreak = 0; downs++; coolUntil = now + 3500;
+      if (guess > 0) turn(guess - 1);
+      else if (resScale > 0.72) { resScale = Math.max(0.72, +(resScale - 0.14).toFixed(2)); game.resize(...fit()); warm = 0; }
+    } else if (mean < 17.5 && (card === 0 || card < 6.5)) {
+      upStreak++;
+      if (resScale < 1.0 && upStreak >= 2) {
+        resScale = Math.min(1.0, +(resScale + 0.14).toFixed(2)); game.resize(...fit()); upStreak = 0; coolUntil = now + 5000;
+      } else if (guess < hw.maxTier && downs < 2 && upStreak >= 3) {
+        turn(guess + 1); upStreak = 0; coolUntil = now + 6000;
+      }
+    } else {
+      upStreak = 0;
+    }
   };
   const tick = (now) => {
     steer();
@@ -206,7 +257,7 @@ async function boot() {
   const loop = (now) => {
     if (broken) return;
     requestAnimationFrame(loop);
-    if (last) judge(now - last);
+    if (last) judge(now - last, now);
     last = now;
     try { tick(now); } catch (e) {
       broken = true;
@@ -215,7 +266,6 @@ async function boot() {
       fail('Đã xảy ra sự cố khi chạy trò chơi.', 'Hãy tải lại trang. Bản lưu gần nhất vẫn an toàn.');
     }
   };
-  // In the background only the match itself goes on.
   const timer = new Worker(new URL('ticker.js', import.meta.url));
   timer.onmessage = () => {
     const now = performance.now();
@@ -237,13 +287,12 @@ async function boot() {
 
   await Promise.all([ready, game.awake()]);
   sign.textContent = 'Đang gieo cỏ…';
-  await Promise.race([all, new Promise((r) => setTimeout(r, mobile ? 1000 : 4000))]); // On a slow line the last colours follow later.
+  await Promise.race([all, new Promise((r) => setTimeout(r, hw.mobile ? 1000 : 3500))]);
   if (!query.has('still')) await curtain();
-  await known;
   menu.show('main');
   requestAnimationFrame(loop);
   setTimeout(() => { veil.classList.add('gone'); setTimeout(() => (veil.hidden = true), 900); }, 250);
-  // A link can carry a room code or a whole invitation.
+
   const invited = () => {
     const code = /^#([A-Za-z]{4})$/.exec(location.hash)?.[1], invitation = /^#(INSTAR-[\w-]+)$/.exec(location.hash)?.[1];
     if (!code && !invitation) return;
@@ -256,13 +305,11 @@ async function boot() {
   all.then((missing) => { if (missing.length) console.info('Not there yet:', missing.join(', ')); window.loaded = true; window.missing = missing; });
 
   if (query.has('dev')) {
-    // Drive the game by hand: step(frames, ms), go(x, y, zoom).
     let clock = performance.now();
     const step = (n = 1, ms = 16.7) => { for (let i = 0; i < n; i++) { clock = Math.max(clock + ms, 0); last = clock; tick(clock); } return game.stats(); };
     const go = (x, y, z, n = 30) => { game.look_now(x, y, z); return step(n); };
-    // Every model side by side, without the interface in front.
     const parade = () => { game.parade(); step(2); hud.root.hidden = true; };
-    Object.assign(window, { game, hud, menu, wire, audio, st, step, go, parade });
+    Object.assign(window, { game, hud, menu, wire, audio, st, hw, step, go, parade });
   }
 }
 boot().catch((e) => { console.error(e); fail('Lỗi khi khởi động trò chơi.', String(e?.message ?? e)); });
