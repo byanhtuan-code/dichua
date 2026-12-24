@@ -77,6 +77,18 @@ export class Hud {
     this.initMobileToggles();
   }
 
+  initMobileToggles() {
+    const get = (k, def) => { try { const v = localStorage.getItem('instar.mob.' + k); return v == null ? def : v === '1'; } catch { return def; } };
+    this.setToggle('scores', get('scores', true), false);
+    this.setToggle('map', get('map', false), false);
+  }
+  setToggle(kind, hide, save = true) {
+    this.root.classList.toggle('hide-' + kind, hide);
+    const b = $('[data-toggle=' + kind + ']', this.tools);
+    if (b) b.classList.toggle('off', hide);
+    if (save) { try { localStorage.setItem('instar.mob.' + kind, hide ? '1' : '0'); } catch {} }
+  }
+
   clear() {
     this.d = { top: null, sel: null, card: [], score: [], state: {} };
     this.feed.replaceChildren();
