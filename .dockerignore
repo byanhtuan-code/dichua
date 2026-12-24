@@ -1,10 +1,28 @@
+# Git & CI
+.git
+.gitignore
+.github
+
+# Thu muc build cuc bo & phu thuoc khong can trong Docker context
 target
 build
-_export
-_backup_en
-.git
-tools
+dist
+node_modules
+web/pkg
+
+# Tai lieu & script cong cu ngoai Dockerfile
 docs
-*.txt
-*.mjs
-*.ps1
+tools
+
+# File tam, log, script va cac file ra soat o thu muc goc
+/*.txt
+/*.md
+/*.mjs
+/*.ps1
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.vscode
+.idea
