@@ -132,10 +132,10 @@ pub struct Quality {
 impl Quality {
     pub fn preset(i: usize) -> Quality {
         match i {
-            0 => Quality { scale: 0.78, shadow: 768, ssao: false, high: false, clutter: 0.25, dof: false },
-            1 => Quality { scale: 0.90, shadow: 1024, ssao: false, high: false, clutter: 0.50, dof: false },
-            2 => Quality { scale: 1.0, shadow: 1536, ssao: false, high: true, clutter: 0.75, dof: false },
-            _ => Quality { scale: 1.1, shadow: 2048, ssao: true, high: true, clutter: 1.0, dof: true },
+            0 => Quality { scale: 0.85, shadow: 768, ssao: false, high: false, clutter: 0.20, dof: false },
+            1 => Quality { scale: 1.0, shadow: 1024, ssao: false, high: false, clutter: 0.35, dof: false },
+            2 => Quality { scale: 1.0, shadow: 1280, ssao: false, high: true, clutter: 0.45, dof: false },
+            _ => Quality { scale: 1.0, shadow: 2048, ssao: true, high: true, clutter: 0.85, dof: true },
         }
     }
 }
@@ -522,7 +522,7 @@ impl Renderer {
         let dt = gpu.texture("dapple", &Tex::data(512, 512, 1, TextureFormat::R8Unorm));
         gpu.write_texture(&dt, 0, 0, (512, 512), 1, &sky::dapple(512));
         let ground_id = gpu.texture("ground id", &Tex::data(1, 1, 1, TextureFormat::R8Uint));
-        let (smp_a, smp_b) = (smp(AddressMode::ClampToEdge, 1, None), smp(AddressMode::Repeat, 8, None));
+        let (smp_a, smp_b) = (smp(AddressMode::ClampToEdge, 1, None), smp(AddressMode::Repeat, 4, None));
         let smp_c = smp(AddressMode::ClampToEdge, 1, Some(CompareFunction::LessEqual));
         let targets = make_targets(&gpu, canvas, &quality, &lay, &smp_a, &white);
         let shadow = make_shadow(&gpu, &quality);
@@ -1014,7 +1014,7 @@ impl Renderer {
         }
         // --- terrain chunks on screen
         let (mut chunks, mut waters, mut seen_chunks) = (vec![], vec![], vec![]);
-        let quads = if zoom_in <= 0.52 { 16 } else { 32 };
+        let quads = if !self.quality.high || zoom_in <= 0.68 { 16 } else { 32 };
         if let Some(l) = &self.land {
             let (cw, ch) = (chunks_in(l.w as i32), chunks_in(l.h as i32));
             let rim = (RIM + CHUNK - 1) / CHUNK;
@@ -1113,7 +1113,7 @@ impl Renderer {
                 p.set_index_buffer(sgrid.1.slice(..), IndexFormat::Uint16);
                 p.draw_indexed(0..sgrid.2, 0, 0..land_count);
             }
-            let sc = if q.high { 1 } else { 2 };
+            let sc = if q.ssao { 1 } else { 2 };
             p.set_pipeline(&pipes.shadow_model);
             if q.ssao { self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Shadow, &mut st); }
             p.set_bind_group(0, &self.geo, &[]);
@@ -1343,7 +1343,7 @@ impl Renderer {
         let shadow = mode == Litter::Shadow;
         p.set_bind_group(0, if mode == Litter::Lit { &c.lit } else { &c.geo }, &[]);
         // From above all litter is equally far; a film camera also looks along the ground.
-        let level = if !self.quality.high { 2 } else if zoom_in > 0.55 { 0 } else if zoom_in > 0.12 { 1 } else { 2 };
+        let level = if !self.quality.ssao && zoom_in <= 0.65 { 2 } else if zoom_in > 0.65 { 0 } else if zoom_in > 0.25 { 1 } else { 2 };
         let cw = chunks_in(land.w as i32) as usize;
         let away = |i: usize| {
             let mid = glam::Vec2::new((i % cw) as f32 + 0.5, (i / cw) as f32 + 0.5) * CHUNK as f32;
@@ -1361,7 +1361,7 @@ impl Renderer {
             let m = &self.models[id as usize];
             // Crumbs are invisible from far up.
             let px = m.radius * (0.6 + zoom_in * 3.0);
-            let min_px = if self.quality.high { 0.05 } else { 0.14 };
+            let min_px = if self.quality.ssao { 0.05 } else if self.quality.high { 0.11 } else { 0.16 };
             if px < min_px || (shadow && m.radius < if self.filming() { 0.04 } else { 0.10 }) {
                 continue;
             }
@@ -1492,7 +1492,7 @@ fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &S
     let ao_b = ao("ao b");
     let mut bloom = vec![];
     let mut s = (half.0.div_ceil(2).max(16), half.1.div_ceil(2).max(16));
-    let bloom_n = if q.high { 4 } else { 2 };
+    let bloom_n = if q.ssao { 4 } else { 2 };
     for _ in 0..bloom_n {
         bloom.push((view(&g.texture("bloom", &Tex::target(s.0, s.1, 1, HDR))), s));
         if s.0 <= 16 || s.1 <= 16 {

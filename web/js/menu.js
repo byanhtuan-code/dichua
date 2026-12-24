@@ -311,7 +311,7 @@ export class Menu {
     return this.frame('Cài đặt', el('div.cols', {},
       el('div.card', {}, el('h2', {}, 'Đồ họa'),
         row('Chất lượng', choice('quality', [[-1, 'Tự động'], [0, 'Thấp'], [1, 'Trung bình'], [2, 'Cao'], [3, 'Tối đa']]), this.hooks.hw?.()),
-        row('Độ nét bề mặt', choice('textures', [[-1, 'Tự động'], [0, 'Đầy đủ'], [512, 'Một nửa'], [256, 'Nhỏ']]), 'Có hiệu lực sau khi tải lại trang'),
+        row('Độ nét bề mặt', choice('textures', [[-1, 'Tự động'], [0, 'Đầy đủ (nặng VRAM)'], [1024, 'Nét vừa (1024px)'], [512, 'Nhẹ & nét (512px)'], [256, 'Rất nhẹ (256px)']]), 'Có hiệu lực sau khi tải lại trang'),
         row('Ánh sáng', choice('mood', this.codex.moods.map((m, i) => [i, m]))),
         row('Cỡ giao diện', slide('scale', 1.4, 0.7)),
         row('Luôn hiện thanh máu', tick('bars')),

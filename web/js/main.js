@@ -108,7 +108,7 @@ async function detectHardware() {
     }
 
     const baseDpr = [mobile ? 1.0 : 1.05, mobile ? 1.15 : 1.25, mobile ? 1.35 : 1.45, mobile ? 1.5 : 1.75][tier];
-    const maxTexture = (mobile || tier === 0) ? 512 : 0;
+    const maxTexture = (mobile || tier <= 1) ? 512 : 1024;
     const maxTier = mobile ? 2 : 3;
     const gpuName = raw ? raw.slice(0, 38) : (isIOS ? 'Apple GPU (iOS)' : isAndroid ? 'GPU Android' : 'GPU tích hợp');
     return { tier, maxTier, baseDpr, maxTexture, mobile, isIOS, isAndroid, gpuName, cores, ram, isSoftware };
@@ -147,7 +147,7 @@ async function boot() {
   let guess = hw.tier, resScale = 1.0, fpsNow = 60;
   const QNAMES = ['Thấp', 'Trung bình', 'Cao', 'Tối đa'];
   const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
-  const dprCaps = hw.mobile ? [0.95, 1.1, 1.3, 1.45] : [1.0, 1.2, 1.45, 1.75];
+  const dprCaps = hw.mobile ? [0.95, 1.1, 1.25, 1.4] : [1.0, 1.15, 1.3, 1.55];
   const size = () => {
     const cap = dprCaps[auto()] ?? hw.baseDpr;
     const dpr = Math.max(0.65, Math.min(devicePixelRatio || 1, cap) * resScale);

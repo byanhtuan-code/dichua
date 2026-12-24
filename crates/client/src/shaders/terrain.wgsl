@@ -52,7 +52,7 @@ fn cover_at(p: vec2f) -> Cover {
 }
 // Two copies at different scale and offset, swapped by slow noise, hide the repeat.
 fn swap_at(p: vec2f) -> f32 {
-    return smoothstep(0.46, 0.54, vnoise(p * 0.23 + 7.0) * 0.7 + vnoise(p * 0.9) * 0.3);
+    return smoothstep(0.47, 0.53, vnoise(p * 0.23 + 7.0) * 0.7 + vnoise(p * 0.9) * 0.3);
 }
 fn second(p: vec2f) -> vec2f {
     return p.yx * vec2f(0.87, -0.87) * TILE + vec2f(0.37, 0.61);
@@ -113,7 +113,7 @@ fn sample_ground(p: vec2f, dx: vec2f, dy: vec2f) -> Ground {
     let u2 = second(p);
     let dx2 = dx.yx * vec2f(0.87, -0.87);
     let dy2 = dy.yx * vec2f(0.87, -0.87);
-    let cut = select(0.14, 0.015, frame.opts.w > 0.5);
+    let cut = select(0.18, 0.10, frame.opts.w > 0.5);
     for (var i = 0; i < 4; i++) {
         if (cv.w[i] < cut) { continue; }
         let id = cv.id[i];
@@ -265,7 +265,7 @@ fn fs_ground(o: TOut) -> @location(0) vec4f {
         s.albedo *= mix(vec3f(1.0), vec3f(0.30, 0.21, 0.15), ring.x);
         s.albedo = mix(s.albedo, vec3f(0.012, 0.007, 0.004), ring.y * 0.9);
     }
-    let drift = fbm2(o.world.xz * 0.09);
+    let drift = vnoise(o.world.xz * 0.09);
     s.albedo *= mix(vec3f(0.80, 0.84, 0.80), vec3f(1.20, 1.12, 1.02), drift);
     s.albedo = mix(s.albedo, vec3f(luma(s.albedo)) * vec3f(1.42, 1.18, 0.90) + 0.012, trail * 0.6);
     s.rough = g.n.z;
