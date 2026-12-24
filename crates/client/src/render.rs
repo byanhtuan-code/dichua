@@ -132,9 +132,9 @@ pub struct Quality {
 impl Quality {
     pub fn preset(i: usize) -> Quality {
         match i {
-            0 => Quality { scale: 0.85, shadow: 1024, ssao: false, high: false, clutter: 0.30, dof: false },
-            1 => Quality { scale: 0.95, shadow: 1536, ssao: false, high: false, clutter: 0.65, dof: false },
-            2 => Quality { scale: 1.0, shadow: 2048, ssao: true, high: true, clutter: 1.0, dof: false },
+            0 => Quality { scale: 0.85, shadow: 1024, ssao: false, high: false, clutter: 0.35, dof: false },
+            1 => Quality { scale: 0.95, shadow: 1536, ssao: false, high: false, clutter: 0.70, dof: false },
+            2 => Quality { scale: 1.0, shadow: 2048, ssao: false, high: true, clutter: 1.0, dof: false },
             _ => Quality { scale: 1.15, shadow: 4096, ssao: true, high: true, clutter: 1.0, dof: true },
         }
     }
@@ -975,7 +975,7 @@ impl Renderer {
         }
         // --- terrain chunks on screen
         let (mut chunks, mut waters, mut seen_chunks) = (vec![], vec![], vec![]);
-        let quads = if !self.quality.high { if zoom_in > 0.55 { 32 } else { 16 } } else if zoom_in > 0.35 { 64 } else { 32 };
+        let quads = if !self.quality.high && zoom_in <= 0.45 { 16 } else { 32 };
         if let Some(l) = &self.land {
             let (cw, ch) = (chunks_in(l.w as i32), chunks_in(l.h as i32));
             let rim = (RIM + CHUNK - 1) / CHUNK;
@@ -1067,14 +1067,14 @@ impl Renderer {
                 p.draw_indexed(0..grid.2, 0, 0..land_count);
             }
             p.set_pipeline(&pipes.shadow_model);
-            if q.high { self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Shadow, &mut st); }
+            if q.ssao { self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Shadow, &mut st); }
             p.set_bind_group(0, &self.geo, &[]);
             self.models_pass(&mut p, &draws[Pass::Solid as usize], 1, &mut st);
             self.models_pass(&mut p, &draws[Pass::Unit as usize], 1, &mut st);
             p.set_pipeline(&pipes.shadow_cut);
             self.models_pass(&mut p, &draws[Pass::Cut as usize], 1, &mut st);
         }
-        {
+        if q.ssao {
             let mut p = enc.begin_render_pass(&RenderPassDescriptor {
                 label: Some("depth"),
                 depth_stencil_attachment: Some(depth_clear(&self.targets.depth, true)),
@@ -1121,7 +1121,7 @@ impl Renderer {
                 })],
                 depth_stencil_attachment: Some(RenderPassDepthStencilAttachment {
                     view: &self.targets.depth,
-                    depth_ops: Some(Operations { load: LoadOp::Load, store: StoreOp::Store }),
+                    depth_ops: Some(Operations { load: if q.ssao { LoadOp::Load } else { LoadOp::Clear(1.0) }, store: if q.dof || filming { StoreOp::Store } else { StoreOp::Discard } }),
                     stencil_ops: Some(Operations { load: LoadOp::Clear(0), store: StoreOp::Discard }),
                 }),
                 ..Default::default()
@@ -1132,13 +1132,6 @@ impl Renderer {
             if let Some(f) = &self.film {
                 f.backdrop(&mut p);
             }
-            p.set_pipeline(&pipes.model);
-            self.models_pass(&mut p, &draws[Pass::Solid as usize], 0, &mut st);
-            p.set_stencil_reference(1);
-            self.models_pass(&mut p, &draws[Pass::Unit as usize], 0, &mut st);
-            p.set_stencil_reference(0);
-            p.set_pipeline(&pipes.cut);
-            self.models_pass(&mut p, &draws[Pass::Cut as usize], 0, &mut st);
             if land_count > 0 {
                 p.set_pipeline(&pipes.ground);
                 p.set_bind_group(1, &self.ground_bg, &[]);
@@ -1146,6 +1139,13 @@ impl Renderer {
                 p.draw_indexed(0..grid.2, 0, 0..land_count);
                 st.tris += grid.2 / 3 * land_count;
             }
+            p.set_pipeline(&pipes.model);
+            self.models_pass(&mut p, &draws[Pass::Solid as usize], 0, &mut st);
+            p.set_stencil_reference(1);
+            self.models_pass(&mut p, &draws[Pass::Unit as usize], 0, &mut st);
+            p.set_stencil_reference(0);
+            p.set_pipeline(&pipes.cut);
+            self.models_pass(&mut p, &draws[Pass::Cut as usize], 0, &mut st);
             // Fallen leaves lie under the loose litter.
             let decal = |b: &Pool| {
                 let (c, n) = match (&self.leaf_c, &self.leaf_n) {

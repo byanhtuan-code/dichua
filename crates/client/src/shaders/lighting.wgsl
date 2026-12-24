@@ -51,23 +51,23 @@ fn dapple(p: vec3f) -> f32 {
 fn sun_shadow(p: vec3f, n: vec3f, px: vec2f) -> f32 {
     let ndl = saturate(dot(n, frame.sun.xyz));
     let texel = frame.shadow.y;
-    // Push along the normal more when the light grazes.
     let q = p + n * texel * (1.0 + 2.2 * (1.0 - ndl)) + frame.sun.xyz * texel * 0.6;
     let c = frame.light_vp * vec4f(q, 1.0);
     let uv = c.xy * vec2f(0.5, -0.5) + 0.5;
     if (any(uv < vec2f(0.002)) || any(uv > vec2f(0.998)) || c.z <= 0.0 || c.z >= 1.0) { return 1.0; }
     let a = ign(px) * TAU;
     let rot = mat2x2f(cos(a), sin(a), -sin(a), cos(a));
-    if (frame.opts.w < 0.5) {
-        let rad = frame.shadow.x * 1.65;
+    if (frame.opts.x < 0.5) {
+        let taps = select(4, 6, frame.opts.w > 0.5);
+        let rad = frame.shadow.x * select(1.5, 1.8, frame.opts.w > 0.5);
         var lit = 0.0;
-        for (var i = 0; i < 4; i++) {
-            let r = sqrt((f32(i) + 0.5) / 4.0);
+        for (var i = 0; i < taps; i++) {
+            let r = sqrt((f32(i) + 0.5) / f32(taps));
             let th = f32(i) * 2.39996;
             let o = rot * vec2f(cos(th), sin(th)) * r * rad;
             lit += textureSampleCompareLevel(shadow_map, smp_cmp, uv + o, c.z);
         }
-        return lit * 0.25;
+        return lit / f32(taps);
     }
     let size = 1.0 / frame.shadow.x;
     var sum = 0.0;

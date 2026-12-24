@@ -19,9 +19,10 @@ const fail = (title, text) => {
 };
 
 async function detectHardware() {
-  const mobile = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 820 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const mobile = isIOS || matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 820 || /Mobi|Android/i.test(navigator.userAgent);
   const cores = navigator.hardwareConcurrency || 4;
-  const ram = navigator.deviceMemory || (mobile ? 4 : 8);
+  const ram = navigator.deviceMemory ?? null;
   let info = {}, isSoftware = false;
   try {
     const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
@@ -32,20 +33,27 @@ async function detectHardware() {
   const s = raw.toLowerCase();
   isSoftware ||= /swiftshader|llvmpipe|basic render|software|lavapipe/.test(s);
   const strong = /rtx\s*(20|30|40|50|60)|rx\s*(6[6-9]|7[6-9]|8[0-9]|9[0-9])|radeon\s*pro|apple\s*m[1-9]|gtx\s*(10[78]|166)|arc\s*a7|b580/.test(s);
-  const mid = /gtx|rtx|rx\s*[4567]|radeon|geforce|arc\s*a[35]|iris\s*xe|mali-g7[89]|mali-g71|immortalis|adreno\s*(7[3-5]|8)|apple\s*a1[6-9]/.test(s);
+  const mid = /gtx|rtx|rx\s*[4567]|radeon|geforce|arc\s*a[35]|iris\s*xe|mali-g7[89]|mali-g71|immortalis|adreno\s*(7[3-5]|8)|apple\s*a1[6-9]|apple\s*a2\d/.test(s);
   const weak = /uhd|hd\s*graphics|vega\s*[368]|mali-g[56]|mali-t|adreno\s*[3456]|powervr|xclipse/.test(s);
 
   let tier = 1;
-  if (isSoftware || (mobile && !mid) || ram <= 4 || cores <= 4 || (weak && !mid)) tier = 0;
-  else if (strong && !mobile && ram >= 8) tier = 2;
-  else if (mobile) tier = 1;
+  if (isSoftware) {
+    tier = 0;
+  } else if (isIOS) {
+    // iPhone/iPad ho tro WebGPU tren iOS 26+ deu co chip Apple GPU manh
+    const highIOS = (devicePixelRatio || 1) >= 3 || Math.max(screen.width, screen.height) >= 840;
+    tier = highIOS ? 2 : 1;
+  } else if ((mobile && !mid) || (ram !== null && ram <= 4) || cores <= 4 || (weak && !mid)) {
+    tier = 0;
+  } else if (strong && !mobile && (ram === null || ram >= 8)) {
+    tier = 2;
+  }
 
-  // Uu tien sac net: khong ha DPR xuong duoi 1.15 va khong dung texture 256 gay mo
-  const baseDpr = [mobile ? 1.15 : 1.25, mobile ? 1.35 : 1.5, 1.75, 2.0][tier];
-  const maxTexture = [512, mobile ? 512 : 0, 0, 0][tier];
+  const baseDpr = [mobile ? 1.15 : 1.25, mobile ? 1.35 : 1.5, mobile ? 1.6 : 1.75, mobile ? 1.75 : 2.0][tier];
+  const maxTexture = tier === 0 ? 512 : 0;
   const maxTier = mobile ? 2 : 3;
-  const gpuName = raw ? raw.slice(0, 38) : (mobile ? 'GPU di động' : 'GPU tích hợp');
-  return { tier, maxTier, baseDpr, maxTexture, mobile, gpuName, cores, ram, isSoftware };
+  const gpuName = isIOS ? 'Apple GPU (iOS)' : (raw ? raw.slice(0, 38) : (mobile ? 'GPU di động' : 'GPU tích hợp'));
+  return { tier, maxTier, baseDpr, maxTexture, mobile, isIOS, gpuName, cores, ram, isSoftware };
 }
 
 async function boot() {
@@ -63,7 +71,7 @@ async function boot() {
   const QNAMES = ['Thấp', 'Trung bình', 'Cao', 'Tối đa'];
   const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
   const size = () => {
-    const cap = settings.get('quality') >= 2 ? 2 : hw.baseDpr;
+    const cap = settings.get('quality') >= 2 ? (hw.mobile ? 1.65 : 2) : hw.baseDpr;
     const dpr = Math.max(0.85, Math.min(devicePixelRatio || 1, cap) * resScale);
     return [Math.max(1, Math.round(innerWidth * dpr)), Math.max(1, Math.round(innerHeight * dpr)), innerWidth, innerHeight];
   };
