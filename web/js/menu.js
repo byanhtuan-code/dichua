@@ -299,33 +299,115 @@ export class Menu {
   page_guide(arg) { return this.frame('Cẩm nang', guide(this.codex, arg), { wide: true }); }
 
   page_settings() {
-    const row = (label, node, hint, cls = '') => el(`label.opt${cls}`, {}, el('span', {}, label, hint ? el('small', {}, hint) : ''), node);
+    this.settingsTab ??= 0;
+    const row = (label, node, hint, cls = '', isLabel = false) =>
+      el(`${isLabel ? 'label' : 'div'}.opt${cls}`, {}, el('span.opt-lbl', {}, el('b', {}, label), hint ? el('small', {}, hint) : ''), node);
     const choice = (k, list) => select(settings.get(k), list, (v) => settings.set(k, isNaN(+v) ? v : +v));
-    const slide = (k, max = 1, min = 0) => el('input', { type: 'range', min, max, step: 0.05, value: settings.get(k), oninput: (e) => settings.set(k, +e.target.value) });
-    const tick = (k) => el('input', { type: 'checkbox', checked: settings.get(k), onchange: (e) => settings.set(k, e.target.checked) });
-    const name = el('input', { value: settings.get('name'), maxlength: 20, onchange: () => settings.set('name', name.value.trim() || settings.get('name')) });
-    const canFull = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
-    const full = canFull ? button(document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình', async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); full.lastChild.textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình'; } catch {} }, '', 'full') : '';
-    const meet = el('input', { spellcheck: false, value: settings.get('meet'), placeholder: 'example.org or 192.168.1.5:8790', onchange: () => settings.set('meet', meet.value.trim()) });
-    const ice = el('textarea', { rows: 2, spellcheck: false, value: settings.get('ice'), placeholder: 'turn:example.org name password', onchange: () => settings.set('ice', ice.value) });
-    return this.frame('Cài đặt', el('div.cols', {},
-      el('div.card', {}, el('h2', {}, 'Đồ họa'),
-        row('Chất lượng', choice('quality', [[-1, 'Tự động'], [0, 'Thấp'], [1, 'Trung bình'], [2, 'Cao'], [3, 'Tối đa']]), this.hooks.hw?.()),
-        row('Độ nét bề mặt', choice('textures', [[-1, 'Tự động'], [0, 'Đầy đủ (nặng VRAM)'], [1024, 'Nét vừa (1024px)'], [512, 'Nhẹ & nét (512px)'], [256, 'Rất nhẹ (256px)']]), 'Có hiệu lực sau khi tải lại trang'),
-        row('Ánh sáng', choice('mood', this.codex.moods.map((m, i) => [i, m]))),
-        row('Cỡ giao diện', slide('scale', 1.4, 0.7)),
-        row('Con trỏ chuột', choice('pointer', Object.entries(POINTERS).map(([k, [name]]) => [k, name]))),
-        row('Cỡ con trỏ', choice('pointersize', [[0.75, 'Nhỏ'], [1, 'Bình thường'], [1.5, 'Lớn'], [2, 'Rất lớn']]), 'Không áp dụng với con trỏ mặc định máy tính'),
-        row('Luôn hiện thanh máu', tick('bars')),
-        row('Hiện bộ đếm FPS & GPU', tick('fps')),
-        row('Hiển thị nhện thật', tick('spiders'), 'Tắt: thay bằng mô hình bọ thân thiện hơn'), full),
-      el('div.card', {}, el('h2', {}, 'Âm thanh'), row('Hiệu ứng', slide('sound')), row('Nhạc nền', slide('music')), row('Âm thanh thiên nhiên', slide('nature')),
-        el('h2', {}, 'Điều khiển'), row('Cuộn khi chạm mép màn hình', tick('edge')), row('Tốc độ cuộn', slide('pace', 2, 0.4)), row('Tên của bạn', name)),
-      el('div.card', {}, el('h2', {}, 'Kết nối mạng'), row('Dùng máy chủ STUN công khai', tick('stun'), 'Cần bật khi chơi qua Internet. Máy chủ chỉ thấy địa chỉ IP để bắt cầu.'),
-        row('Máy chủ bổ sung', ice, 'Mỗi dòng một máy chủ (dùng khi tường lửa chặn)', '.tall'),
-        row('Máy chủ phòng', meet, 'Nơi tạo mã phòng. Để trống sẽ dùng chính địa chỉ trang này.', '.tall'))));
-  }
+    const slide = (k, max = 1, min = 0, fmt = (v) => `${Math.round(v * 100)}%`) => {
+      const val = Number(settings.get(k));
+      const out = el('output.range-val', {}, fmt(val));
+      const inp = el('input', {
+        type: 'range', min, max, step: 0.05, value: val,
+        oninput: () => { const v = +inp.value; out.textContent = fmt(v); settings.set(k, v); },
+      });
+      return el('div.range-wrap', {}, inp, out);
+    };
+    const seg = (k, list) => {
+      const cur = Number(settings.get(k));
+      let bestIdx = 0, bestDiff = Infinity;
+      list.forEach(([v], i) => { const d = Math.abs(v - cur); if (d < bestDiff) { bestDiff = d; bestIdx = i; } });
+      const wrap = el('div.seg');
+      const btns = list.map(([v, text], i) => {
+        const b = el('button', {
+          type: 'button',
+          'aria-pressed': i === bestIdx,
+          onclick: () => {
+            settings.set(k, v);
+            btns.forEach((x, j) => x.setAttribute('aria-pressed', j === i));
+          },
+        }, text);
+        return b;
+      });
+      wrap.append(...btns);
+      return wrap;
+    };
+    const tick = (k) => {
+      const inp = el('input', { type: 'checkbox', checked: !!settings.get(k), onchange: () => settings.set(k, inp.checked) });
+      return el('span.switch', {}, inp, el('i'));
+    };
 
+    const name = el('input', { value: settings.get('name'), maxlength: 20, placeholder: 'Nhập tên đàn của bạn', onchange: () => settings.set('name', name.value.trim() || settings.get('name')) });
+    const canFull = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+    const full = canFull ? button(document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình', async () => {
+      try {
+        document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen();
+        full.lastChild.textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+      } catch {}
+    }, '', 'full') : '';
+    const meet = el('input', { spellcheck: false, value: settings.get('meet'), placeholder: 'example.org hoặc 192.168.1.5:8790', onchange: () => settings.set('meet', meet.value.trim()) });
+    const ice = el('textarea', { rows: 2, spellcheck: false, value: settings.get('ice'), placeholder: 'turn:example.org name password', onchange: () => settings.set('ice', ice.value) });
+
+    const panes = [
+      ['Đồ họa', () => [
+        row('Chất lượng', choice('quality', [[-1, 'Tự động'], [0, 'Thấp'], [1, 'Trung bình'], [2, 'Cao'], [3, 'Tối đa']]), this.hooks.hw?.(), '.stack-mob'),
+        row('Độ nét bề mặt', choice('textures', [[-1, 'Tự động'], [0, 'Đầy đủ (nặng VRAM)'], [1024, 'Nét vừa (1024px)'], [512, 'Nhẹ & nét (512px)'], [256, 'Rất nhẹ (256px)']]), 'Có hiệu lực sau khi tải lại trang', '.stack-mob'),
+        row('Ánh sáng', choice('mood', this.codex.moods.map((m, i) => [i, m])), '', '.stack-mob'),
+        row('Cỡ giao diện HUD', seg('scale', [[0.8, '80%'], [0.9, '90%'], [1, '100%'], [1.15, '115%'], [1.3, '130%']]), 'Chỉnh cỡ thanh tài nguyên, bản đồ và bảng lệnh trong trận', '.stack-mob'),
+        row('Luôn hiện thanh máu', tick('bars'), 'Hiện thanh máu trên mọi đơn vị và công trình', '.tog', true),
+        row('Hiện bộ đếm FPS & GPU', tick('fps'), 'Theo dõi độ mượt và thời gian xử lý GPU góc màn hình', '.tog', true),
+        row('Hiển thị nhện thật', tick('spiders'), 'Tắt để thay bằng mô hình bọ thân thiện hơn', '.tog', true),
+        full ? row('Chế độ màn hình', full, '', '.act-row') : '',
+      ]],
+      ['Âm thanh', () => [
+        row('Hiệu ứng', slide('sound'), 'Tiếng bước chân, chiến đấu, xây dựng và thông báo', '.stack-mob'),
+        row('Nhạc nền', slide('music'), 'Âm nhạc thay đổi theo nhịp độ trận đấu', '.stack-mob'),
+        row('Âm thanh thiên nhiên', slide('nature'), 'Tiếng gió, suối nước và sàn rừng xung quanh', '.stack-mob'),
+      ]],
+      ['Điều khiển', () => [
+        row('Tên của bạn', name, 'Hiển thị trong bảng điểm và phòng chơi mạng', '.stack-mob'),
+        row('Con trỏ chuột', choice('pointer', Object.entries(POINTERS).map(([k, [n]]) => [k, n])), 'Áp dụng khi chơi bằng chuột trên máy tính', '.stack-mob'),
+        row('Cỡ con trỏ', choice('pointersize', [[0.75, 'Nhỏ'], [1, 'Bình thường'], [1.5, 'Lớn'], [2, 'Rất lớn']]), 'Không áp dụng với con trỏ mặc định máy tính', '.stack-mob'),
+        row('Cuộn khi chạm mép màn hình', tick('edge'), 'Đưa chuột sát viền màn hình để di chuyển góc nhìn', '.tog', true),
+        row('Tốc độ cuộn', slide('pace', 2, 0.4, (v) => `${+v.toFixed(2)}×`), 'Tốc độ di chuyển camera bằng phím mũi tên hoặc mép màn hình', '.stack-mob'),
+      ]],
+      ['Kết nối mạng', () => [
+        row('Dùng máy chủ STUN công khai', tick('stun'), 'Cần bật khi chơi qua Internet. Máy chủ chỉ thấy địa chỉ IP để bắt cầu.', '.tog', true),
+        row('Máy chủ phòng', meet, 'Nơi tạo mã phòng. Để trống sẽ dùng chính địa chỉ trang này.', '.tall'),
+        row('Máy chủ bổ sung (TURN/ICE)', ice, 'Mỗi dòng một máy chủ (dùng khi tường lửa chặn kết nối trực tiếp)', '.tall'),
+      ]],
+    ];
+
+    const body = el('div.settings-pane');
+    const tabBtns = panes.map(([title], i) => el('button', { type: 'button', onclick: () => openTab(i) }, title));
+    const tabs = el('div.tabs.settings-tabs', {}, tabBtns);
+    const openTab = (i) => {
+      this.settingsTab = i;
+      tabBtns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      body.replaceChildren(...panes[i][1]().filter(Boolean));
+    };
+    openTab(Math.min(this.settingsTab, panes.length - 1));
+
+    const resetDefaults = () => this.ask(
+      'Khôi phục Đồ họa, Âm thanh và Điều khiển về mặc định? (Tên của bạn và cài đặt mạng sẽ được giữ nguyên)',
+      'Khôi phục',
+      () => {
+        const def = {
+          quality: -1, textures: -1, mood: 0, spiders: true, bars: false, fps: false,
+          scale: 1, edge: true, pace: 1, sound: 0.8, music: 0.5, nature: 0.7,
+          pointer: 'amber', pointersize: 1,
+        };
+        for (const [k, v] of Object.entries(def)) settings.set(k, v);
+        this.show('settings');
+        this.trouble('Đã khôi phục cài đặt mặc định.');
+      },
+    );
+
+    const sheet = this.frame('Cài đặt', [tabs, body], {
+      foot: [button('Mặc định', resetDefaults), button('Xong', () => this.back(), '.gold')],
+    });
+    sheet.classList.add('settings-sheet');
+    return sheet;
+  }
   page_load() {
     const list = el('div.saves', {}, el('p.dim', {}, 'Đang tìm…'));
     const fill = async () => {
