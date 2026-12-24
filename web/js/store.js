@@ -6,7 +6,7 @@ const FIRST = ['Rêu', 'Gai', 'Sương', 'Vỏ', 'Nhựa', 'Dương', 'Mờ', 'C
 const LAST = ['Xanh', 'Đen', 'Vàng', 'Sắt', 'Gió', 'Bóng', 'Kim', 'Ngà', 'Đỏ', 'Sáng'];
 
 const defaults = {
-  name: '', quality: -1, textures: -1, mood: 0, spiders: true, bars: false, scale: 1,
+  name: '', quality: -1, textures: -1, mood: 0, spiders: true, bars: false, fps: false, scale: 1,
   edge: true, pace: 1, sound: 0.8, music: 0.5, nature: 0.7, stun: true, ice: '', meet: '', first: true, chat: 'all',
 };
 

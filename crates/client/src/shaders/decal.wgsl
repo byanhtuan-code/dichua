@@ -14,6 +14,7 @@ struct COut {
     @location(0) world: vec3f,
     @location(1) uv: vec2f,
     @location(2) @interpolate(flat) i: u32,
+    @location(3) ng: vec3f,
 }
 fn drape(vi: u32, ii: u32, n: u32, up: f32) -> COut {
     let d = decals[ii];
@@ -34,6 +35,11 @@ fn drape(vi: u32, ii: u32, n: u32, up: f32) -> COut {
     o.clip = frame.view_proj * vec4f(o.world + toward, 1.0);
     o.uv = g;
     o.i = ii;
+    if (d.shape.x < 0.5 || (d.shape.x > 4.5 && d.shape.x < 6.5)) {
+        o.ng = slope_at(p);
+    } else {
+        o.ng = vec3f(0.0, 1.0, 0.0);
+    }
     return o;
 }
 @vertex
@@ -46,7 +52,7 @@ fn vs_wide(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> 
 }
 @vertex
 fn vs_leaf(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> COut {
-    return drape(vi, ii, 8u, 0.022);
+    return drape(vi, ii, 4u, 0.022);
 }
 
 @fragment
@@ -107,7 +113,7 @@ fn fs_mark(o: COut) -> @location(0) vec4f {
         // It soaks into the ground: that keeps its grain, and tips stand out of it dry.
         let g = sample_ground(o.world.xz, dx, dy);
         a *= mix(0.35, 1.0, smoothstep(0.80, 0.42, g.c.a));
-        let up = slope_at(o.world.xz);
+        let up = normalize(o.ng);
         let t = normalize(vec3f(1.0, 0.0, 0.0) - up * up.x);
         var tn = vec3f((g.n.xy * 2.0 - 1.0) * 0.8, 0.0);
         tn.z = sqrt(max(1.0 - dot(tn.xy, tn.xy), 0.05));
@@ -129,10 +135,17 @@ fn fs_leaf(o: COut) -> @location(0) vec4f {
     let c = textureSample(leaf_c, smp_rep, uv, id);
     let m = textureSample(leaf_n, smp_rep, uv, id);
     let soft = textureSampleLevel(leaf_c, smp, uv + vec2f(0.012, -0.012), id, 3.0).a;
-    let ng = slope_at(o.world.xz);
+    let a = smoothstep(0.35, 0.65, c.a);
+    let sh = (1.0 - a) * soft * 0.45;
+    if (max(a, sh) * d.color.a <= 0.01) { discard; }
+    let fow = textureSampleLevel(fow_map, smp, o.world.xz * frame.map.zw, 0.0);
+    if (fow.g < 0.05) { discard; }
+    if (a <= 0.004) {
+        return vec4f(0.0, 0.0, 0.0, sh * d.color.a);
+    }
+    let ng = normalize(o.ng);
     let ca = cos(d.at.w);
     let sa = sin(d.at.w);
-    // Picture right and picture up, turned with the leaf.
     let tx = normalize(vec3f(ca, 0.0, sa) - ng * dot(ng, vec3f(ca, 0.0, sa)));
     let ty = cross(tx, ng);
     var tn = vec3f(m.xy * 2.0 - 1.0, 0.0);
@@ -147,9 +160,6 @@ fn fs_leaf(o: COut) -> @location(0) vec4f {
     let soaked = bitcast<f32>(frame.counts.z);
     s.albedo *= 1.0 - 0.30 * soaked;
     s.rough = mix(s.rough, s.rough * 0.35 + 0.05, soaked);
-    let a = smoothstep(0.35, 0.65, c.a);
     let lit = haze(veil(shade(s), o.world), o.world);
-    // A thin contact shadow around the rim.
-    let sh = (1.0 - a) * soft * 0.45;
     return vec4f(lit * a, max(a, sh)) * d.color.a;
 }

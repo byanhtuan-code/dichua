@@ -108,7 +108,7 @@ async function detectHardware() {
     }
 
     const baseDpr = [mobile ? 1.0 : 1.05, mobile ? 1.15 : 1.25, mobile ? 1.35 : 1.45, mobile ? 1.5 : 1.75][tier];
-    const maxTexture = tier === 0 || (isAndroid && tier === 1 && ram !== null && ram <= 6) ? 512 : 0;
+    const maxTexture = (mobile || tier === 0) ? 512 : 0;
     const maxTier = mobile ? 2 : 3;
     const gpuName = raw ? raw.slice(0, 38) : (isIOS ? 'Apple GPU (iOS)' : isAndroid ? 'GPU Android' : 'GPU tích hợp');
     return { tier, maxTier, baseDpr, maxTexture, mobile, isIOS, isAndroid, gpuName, cores, ram, isSoftware };
@@ -140,9 +140,10 @@ async function boot() {
   let guess = hw.tier, resScale = 1.0, fpsNow = 60;
   const QNAMES = ['Thấp', 'Trung bình', 'Cao', 'Tối đa'];
   const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
+  const dprCaps = hw.mobile ? [0.95, 1.1, 1.3, 1.45] : [1.0, 1.2, 1.45, 1.75];
   const size = () => {
-    const cap = settings.get('quality') >= 2 ? (hw.mobile ? 1.4 : 1.75) : hw.baseDpr;
-    const dpr = Math.max(0.7, Math.min(devicePixelRatio || 1, cap) * resScale);
+    const cap = dprCaps[auto()] ?? hw.baseDpr;
+    const dpr = Math.max(0.65, Math.min(devicePixelRatio || 1, cap) * resScale);
     return [Math.max(1, Math.round(innerWidth * dpr)), Math.max(1, Math.round(innerHeight * dpr)), innerWidth, innerHeight];
   };
   const fit = () => { const s = size(); canvas.width = s[0]; canvas.height = s[1]; return s; };
@@ -161,6 +162,7 @@ async function boot() {
   const maxTex = texChoice < 0 ? hw.maxTexture : texChoice;
   const { ready, all } = loadAll(game, query.has('bare') ? [] : Game.wanted(), {
     maxTexture: maxTex,
+    mobile: hw.mobile,
     progress: (d, t) => progress(0.12 + 0.88 * d / t, `Đang tải… ${Math.min(99, Math.round(d * 100 / t))}%`),
   });
 
@@ -214,6 +216,9 @@ async function boot() {
 
   // ---------------------------------------------------------- settings
 
+  const fpsBadge = el('div', { id: 'fps-badge', hidden: !settings.get('fps') });
+  document.body.append(fpsBadge);
+  let fpsUiAt = 0;
   const scale = () => document.documentElement.style.setProperty('--scale', settings.get('scale'));
   scale();
   game.option('spiders', +settings.get('spiders'));
@@ -222,6 +227,7 @@ async function boot() {
     if (k === 'quality') { resScale = 1.0; game.resize(...fit()); game.option('quality', auto()); }
     else if (['mood', 'spiders', 'bars'].includes(k)) game.option(k, +v);
     else if (k === 'scale') scale();
+    else if (k === 'fps') fpsBadge.hidden = !v;
   });
   let resizeT = 0;
   addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => game.resize(...fit()), 120); });
@@ -280,7 +286,7 @@ async function boot() {
     if (frames < 30) return;
     const mean = slow / frames, card = game.gpu_ms();
     slow = frames = 0;
-    const turn = (to) => { guess = to; warm = 0; game.option('quality', guess); };
+    const turn = (to) => { guess = to; warm = 0; game.resize(...fit()); game.option('quality', guess); };
 
     if (mean > 24 || (card > 14 && mean > 20)) {
       upStreak = 0; downs++; coolUntil = now + 3000;

@@ -113,7 +113,7 @@ fn sample_ground(p: vec2f, dx: vec2f, dy: vec2f) -> Ground {
     let u2 = second(p);
     let dx2 = dx.yx * vec2f(0.87, -0.87);
     let dy2 = dy.yx * vec2f(0.87, -0.87);
-    let cut = select(0.08, 0.015, frame.opts.w > 0.5);
+    let cut = select(0.14, 0.015, frame.opts.w > 0.5);
     for (var i = 0; i < 4; i++) {
         if (cv.w[i] < cut) { continue; }
         let id = cv.id[i];
@@ -222,31 +222,39 @@ fn caustic(p: vec2f) -> f32 {
 
 @fragment
 fn fs_ground(o: TOut) -> @location(0) vec4f {
+    let dx = dpdx(o.world.xz);
+    let dy = dpdy(o.world.xz);
+    let bey = beyond(o.world.xz);
+    if (bey <= 0.001) { return vec4f(0.0, 0.0, 0.0, 1.0); }
+    let fow_uv = o.world.xz * frame.map.zw;
+    let fow = textureSampleLevel(fow_map, smp, fow_uv, 0.0);
+    if (fow.g < 0.02) {
+        let w_fow = (vnoise(o.world.xz * 1.3 + frame.eye.w * 0.05) - 0.5) * 0.7;
+        let f2 = textureSampleLevel(fow_map, smp, fow_uv + w_fow * frame.map.zw, 0.0);
+        if (f2.g <= 0.1) {
+            return vec4f(haze(vec3f(0.0035, 0.0045, 0.0050), o.world) * bey, 1.0);
+        }
+    }
     var p = o.world.xz;
     let level = frame.opts.y;
     let depth = level - o.world.y;
     if (depth > 0.0) {
-        // Look through moving water: the bed wanders.
         let v = normalize(o.world - frame.eye.xyz);
         p += ripple_n(p) * min(depth, 0.7) * 0.10 - v.xz * min(depth, 0.7) * 0.28;
     }
-    let dx = dpdx(o.world.xz);
-    let dy = dpdy(o.world.xz);
     let g = sample_ground(p, dx, dy);
     var ring = vec4f(0.0);
     if (g.wood > 0.0) {
         ring = growth(p, g.c.a, max(length(dx), length(dy))) * g.wood;
     }
-    let fow = textureSampleLevel(fow_map, smp, o.world.xz * frame.map.zw, 0.0);
 
     let ng = normalize(o.ng);
     var tn = vec3f(g.n.xy * 2.0 - 1.0, 0.0);
-    // Well-trodden trails are packed smooth and pale.
     let trail = smoothstep(0.12, 0.75, fow.b + (g.c.a - 0.5) * 0.3) * select(0.0, 1.0, depth < 0.0);
     tn = vec3f(tn.xy * (1.0 - trail * 0.55), 0.0);
     tn.z = sqrt(max(1.0 - dot(tn.xy, tn.xy), 0.05));
     let t = normalize(vec3f(1.0, 0.0, 0.0) - ng * ng.x);
-    let b = cross(t, ng);                         // towards -z: "up" in the picture
+    let b = cross(t, ng);
     var s: Surface;
     s.pos = o.world;
     s.ng = ng;
@@ -257,7 +265,6 @@ fn fs_ground(o: TOut) -> @location(0) vec4f {
         s.albedo *= mix(vec3f(1.0), vec3f(0.30, 0.21, 0.15), ring.x);
         s.albedo = mix(s.albedo, vec3f(0.012, 0.007, 0.004), ring.y * 0.9);
     }
-    // Broad tonal drift so no two clearings match.
     let drift = fbm2(o.world.xz * 0.09);
     s.albedo *= mix(vec3f(0.80, 0.84, 0.80), vec3f(1.20, 1.12, 1.02), drift);
     s.albedo = mix(s.albedo, vec3f(luma(s.albedo)) * vec3f(1.42, 1.18, 0.90) + 0.012, trail * 0.6);
@@ -268,14 +275,12 @@ fn fs_ground(o: TOut) -> @location(0) vec4f {
     s.f0 = vec3f(0.03);
     s.px = o.clip.xy;
     s.contact = 1.0;
-    // Damp margin.
     let wet = smoothstep(0.34, 0.03, -depth + (g.c.a - 0.5) * 0.12);
     s.albedo *= mix(1.0, 0.52, wet);
     s.rough = mix(s.rough, 0.22, wet * 0.8);
     s.f0 = mix(s.f0, vec3f(0.045), wet);
     let soaked = bitcast<f32>(frame.counts.z);
     if (soaked > 0.0 && depth < 0.0) {
-        // Rain soaks in, then stands in the hollows.
         let low = g.c.a + (fbm2(o.world.xz * 0.40 + 3.0) - 0.5) * 1.7;
         let pool = smoothstep(0.36, 0.22, low) * smoothstep(0.93, 0.995, ng.y) * smoothstep(0.35, 0.9, soaked);
         s.albedo *= mix(mix(1.0, 0.60, soaked), 0.46, pool);
@@ -291,7 +296,7 @@ fn fs_ground(o: TOut) -> @location(0) vec4f {
         let far = depth / max(normalize(frame.eye.xyz - o.world).y, 0.3) + depth;
         c = c * exp(-far * vec3f(1.35, 0.62, 0.95)) + vec3f(0.018, 0.034, 0.022) * irradiance(vec3f(0.0, 1.0, 0.0)) * (1.0 - exp(-far * 1.1));
     }
-    return vec4f(haze(veil(c, s.pos), s.pos) * beyond(s.pos.xz), 1.0);
+    return vec4f(haze(veil(c, s.pos), s.pos) * bey, 1.0);
 }
 
 // --- water surface
@@ -309,14 +314,18 @@ fn vs_water(@builtin(vertex_index) vi: u32, @builtin(instance_index) ci: u32) ->
 }
 @fragment
 fn fs_water(o: WOut) -> @location(0) vec4f {
-    let depth = frame.opts.y - height_at(o.world.xz) - lift(o.world.xz);
+    let depth = frame.opts.y - height_at(o.world.xz);
     if (depth <= 0.0) { discard; }
+    let fow = textureSampleLevel(fow_map, smp, o.world.xz * frame.map.zw, 0.0);
+    if (fow.g < 0.02) { discard; }
     let v = normalize(frame.eye.xyz - o.world);
     let calm = smoothstep(0.0, 0.25, depth);
     let r2 = ripple_n(o.world.xz) * 0.11 * calm + rings(o.world.xz) * 0.30 * smoothstep(0.0, 0.06, depth);
-    // Surface tension climbs the shore.
     let edge = exp(-depth * 26.0);
-    let shore = slope_at(o.world.xz).xz;
+    var shore = vec2f(0.0);
+    if (depth < 0.22) {
+        shore = slope_at(o.world.xz).xz;
+    }
     let n = normalize(vec3f(r2.x, 1.0, r2.y) + vec3f(shore.x, 0.0, shore.y) * edge * 1.6);
     let ndv = max(dot(n, v), 0.03);
     let f = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
@@ -325,7 +334,6 @@ fn fs_water(o: WOut) -> @location(0) vec4f {
     let h = normalize(v + frame.sun.xyz);
     let sh = sun_shadow(o.world, vec3f(0.0, 1.0, 0.0), o.clip.xy) * dapple(o.world);
     c += frame.sun_color.rgb * min(d_ggx(saturate(dot(n, h)), 0.012) * 0.02, 12.0) * sh;
-    // Fine dust and pollen gathered along the edge.
     let scum = edge * smoothstep(0.45, 0.75, vnoise(o.world.xz * 7.0)) * 0.35;
     c = mix(c, vec3f(0.40, 0.36, 0.22) * irradiance(n) * 0.35, scum);
     let a = saturate(f + scum);

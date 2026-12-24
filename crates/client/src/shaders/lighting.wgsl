@@ -58,7 +58,7 @@ fn sun_shadow(p: vec3f, n: vec3f, px: vec2f) -> f32 {
     let a = ign(px) * TAU;
     let rot = mat2x2f(cos(a), sin(a), -sin(a), cos(a));
     if (frame.opts.x < 0.5) {
-        let taps = 4;
+        let taps = select(2, 4, frame.opts.w > 0.5);
         let rad = frame.shadow.x * select(1.5, 1.8, frame.opts.w > 0.5);
         var lit = 0.0;
         for (var i = 0; i < taps; i++) {
@@ -159,7 +159,11 @@ fn shade(s: Surface) -> vec3f {
     let h = normalize(v + l);
     let ndh = saturate(dot(n, h));
     let vdh = saturate(dot(v, h));
-    let sh = sun_shadow(s.pos, s.ng, s.px) * dapple(s.pos);
+    let need_sun = (ndl > -0.05) || (s.kind != EARTH && s.kind != STONE && s.kind != METAL);
+    var sh = 0.0;
+    if (need_sun) {
+        sh = sun_shadow(s.pos, s.ng, s.px) * dapple(s.pos);
+    }
     let sun = frame.sun_color.rgb * sh;
 
     var ao = s.ao * s.contact;

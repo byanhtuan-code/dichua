@@ -1642,7 +1642,8 @@ impl Scene {
             d.color[3] = k.alpha * (k.age * 6.0).min(1.0) * ((k.life - k.age) / (k.life * 0.4)).min(1.0);
             self.lists.marks.push(d);
         }
-        for d in &self.leaves {
+        let leaf_step = if c.r.quality.high { 1 } else if c.r.quality.clutter >= 0.45 { 2 } else { 4 };
+        for d in self.leaves.iter().step_by(leaf_step) {
             if c.v.sees(Vec3::new(d.at[0], 1.0, d.at[1]), d.at[2] * 1.5 + 1.0) {
                 self.lists.leaves.push(*d);
             }
@@ -1710,7 +1711,7 @@ impl Scene {
             self.parts.air(Vec2::new(f.x, f.z), f.y, reach, c.dt, 9.0, [0.55, 1.5, 0.35], 0.045);
         }
         let size = (0.006 + c.v.focus * 0.00035).min(0.03);
-        self.parts.air(Vec2::new(f.x, f.z), f.y, reach, c.dt, 16.0, [0.95, 0.85, 0.60], size);
+        self.parts.air(Vec2::new(f.x, f.z), f.y, reach, c.dt, if c.r.quality.high { 16.0 } else { 6.0 }, [0.95, 0.85, 0.60], size);
     }
 }
 

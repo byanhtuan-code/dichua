@@ -912,7 +912,7 @@ impl Renderer {
             return false;
         }
         let px = r * v.proj_scale * self.targets.size.1 as f32 / (c - v.eye).length();
-        let k = if self.filming() { 0.3 } else if self.quality.high { 1.0 } else { 1.35 };
+        let k = if self.filming() { 0.3 } else if self.quality.high { 1.0 } else if self.quality.clutter <= 0.3 { 1.8 } else { 1.4 };
         let lod = if px > m.fine * k { 0 } else if px > 17.0 * k { 1 } else { 2 }.min(m.lods.len() - 1);
         if m.bones > 0 {
             i.mask[1] |= F_SKINNED;
@@ -1099,6 +1099,7 @@ impl Renderer {
         self.tally.borrow_mut().clear();
         let mut enc = self.gpu.device.create_command_encoder(&Default::default());
         let grid = self.grids.iter().find(|g| g.0 == quads).unwrap();
+        let sgrid = self.grids.iter().find(|g| g.0 == 16).unwrap();
         {
             let mut p = enc.begin_render_pass(&RenderPassDescriptor {
                 label: Some("shadow"),
@@ -1109,16 +1110,17 @@ impl Renderer {
                 p.set_bind_group(0, &self.geo, &[]);
                 p.set_pipeline(&pipes.shadow_ground);
                 p.set_bind_group(1, &self.ground_bg, &[]);
-                p.set_index_buffer(grid.1.slice(..), IndexFormat::Uint16);
-                p.draw_indexed(0..grid.2, 0, 0..land_count);
+                p.set_index_buffer(sgrid.1.slice(..), IndexFormat::Uint16);
+                p.draw_indexed(0..sgrid.2, 0, 0..land_count);
             }
+            let sc = if q.high { 1 } else { 2 };
             p.set_pipeline(&pipes.shadow_model);
             if q.ssao { self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Shadow, &mut st); }
             p.set_bind_group(0, &self.geo, &[]);
-            self.models_pass(&mut p, &draws[Pass::Solid as usize], 1, &mut st);
-            self.models_pass(&mut p, &draws[Pass::Unit as usize], 1, &mut st);
+            self.models_pass(&mut p, &draws[Pass::Solid as usize], sc, &mut st);
+            self.models_pass(&mut p, &draws[Pass::Unit as usize], sc, &mut st);
             p.set_pipeline(&pipes.shadow_cut);
-            self.models_pass(&mut p, &draws[Pass::Cut as usize], 1, &mut st);
+            self.models_pass(&mut p, &draws[Pass::Cut as usize], sc, &mut st);
         }
         if q.ssao {
             let mut p = enc.begin_render_pass(&RenderPassDescriptor {
@@ -1191,7 +1193,7 @@ impl Renderer {
                 p.set_pipeline(&pipes.leaf);
                 p.set_bind_group(1, &self.ground_bg, &[]);
                 p.set_bind_group(2, &self.decal_bgs[0], &[]);
-                p.draw(0..8 * 8 * 6, 0..lists.leaves.len() as u32);
+                p.draw(0..4 * 4 * 6, 0..lists.leaves.len() as u32);
             }
             p.set_pipeline(&pipes.model);
             self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Lit, &mut st);
@@ -1225,7 +1227,7 @@ impl Renderer {
                 p.draw(0..6, 0..lists.motes.len() as u32);
             }
             if self.mood.rain > 0.0 && land_count > 0 {
-                let (drops, crowns) = if q.high { (1500, 420) } else { (600, 160) };
+                let (drops, crowns) = if q.high { (1000, 280) } else { (350, 100) };
                 p.set_pipeline(&pipes.splash);
                 p.draw(0..6, 0..crowns);
                 p.set_pipeline(&pipes.rain);
@@ -1341,7 +1343,7 @@ impl Renderer {
         let shadow = mode == Litter::Shadow;
         p.set_bind_group(0, if mode == Litter::Lit { &c.lit } else { &c.geo }, &[]);
         // From above all litter is equally far; a film camera also looks along the ground.
-        let level = if zoom_in > 0.55 { 0 } else if zoom_in > 0.12 { 1 } else { 2 };
+        let level = if !self.quality.high { 2 } else if zoom_in > 0.55 { 0 } else if zoom_in > 0.12 { 1 } else { 2 };
         let cw = chunks_in(land.w as i32) as usize;
         let away = |i: usize| {
             let mid = glam::Vec2::new((i % cw) as f32 + 0.5, (i / cw) as f32 + 0.5) * CHUNK as f32;
@@ -1359,7 +1361,8 @@ impl Renderer {
             let m = &self.models[id as usize];
             // Crumbs are invisible from far up.
             let px = m.radius * (0.6 + zoom_in * 3.0);
-            if px < 0.05 || (shadow && m.radius < if self.filming() { 0.04 } else { 0.10 }) {
+            let min_px = if self.quality.high { 0.05 } else { 0.14 };
+            if px < min_px || (shadow && m.radius < if self.filming() { 0.04 } else { 0.10 }) {
                 continue;
             }
             if last != id {

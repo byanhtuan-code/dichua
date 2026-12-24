@@ -99,6 +99,7 @@ export class Hud {
     this.draw_sel(null);
     this.race.replaceChildren();
     this.say.hidden = true;
+    this.scoreKey = this.stateBarKey = '';
     this.tipNow = this.hintNow = this.raceNow = this.selKey = '';
     this.mapDrawAt = -1e9;
   }
@@ -137,6 +138,9 @@ export class Hud {
   }
 
   draw_scores(list) {
+    const sk = JSON.stringify(list);
+    if (sk === this.scoreKey) return;
+    this.scoreKey = sk;
     const me = this.me?.();
     this.scores.replaceChildren(...list.map((p, i) => ({ ...p, i })).sort((a, b) => b.score - a.score).map((p) =>
       el('button.row' + (p.alive ? '' : '.dead') + (p.i === me ? '.me' : ''), { data: { player: p.i, tip: 'player' }, style: { '--pc': this.color(p.color) } },

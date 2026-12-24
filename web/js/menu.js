@@ -315,6 +315,7 @@ export class Menu {
         row('Ánh sáng', choice('mood', this.codex.moods.map((m, i) => [i, m]))),
         row('Cỡ giao diện', slide('scale', 1.4, 0.7)),
         row('Luôn hiện thanh máu', tick('bars')),
+        row('Hiện bộ đếm FPS & GPU', tick('fps')),
         row('Hiển thị nhện thật', tick('spiders'), 'Tắt: thay bằng mô hình bọ thân thiện hơn'), full),
       el('div.card', {}, el('h2', {}, 'Âm thanh'), row('Hiệu ứng', slide('sound')), row('Nhạc nền', slide('music')), row('Âm thanh thiên nhiên', slide('nature')),
         el('h2', {}, 'Điều khiển'), row('Cuộn khi chạm mép màn hình', tick('edge')), row('Tốc độ cuộn', slide('pace', 2, 0.4)), row('Tên của bạn', name)),

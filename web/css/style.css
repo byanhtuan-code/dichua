@@ -866,3 +866,21 @@ html, body, #veil, #menu, #hud {
     bottom: calc(18.6em + env(safe-area-inset-bottom, 0px));
   }
 }
+
+#fps-badge {
+  position: fixed;
+  left: calc(.55em + env(safe-area-inset-left, 0px));
+  top: calc(.45em + env(safe-area-inset-top, 0px));
+  z-index: 45;
+  pointer-events: none;
+  padding: .22em .55em;
+  border-radius: .45em;
+  background: rgb(12 8 5 / .78);
+  border: 1px solid rgb(255 210 125 / .4);
+  color: #ffe7a8;
+  font: 700 11px/1.25 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 820px) and (orientation: portrait), (max-width: 640px) {
+  #fps-badge { top: calc(3.85em + env(safe-area-inset-top, 0px)); left: auto; right: calc(.55em + env(safe-area-inset-right, 0px)); }
+}

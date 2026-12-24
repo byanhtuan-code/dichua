@@ -27,7 +27,7 @@ const GROUNDS = ['loam', 'moss', 'litter', 'sand', 'mud', 'shallow', 'deep', 'wo
  * Load everything. `progress(done, total)` is called as files arrive;
  * `ready` resolves when the shapes and the ground are in, textures may follow.
  */
-export function loadAll(game, wanted, { maxTexture = 0, progress = () => {} } = {}) {
+export function loadAll(game, wanted, { maxTexture = 0, mobile = false, progress = () => {} } = {}) {
   let done = 0;
   const missing = [];
   const total = wanted.length * 2 + GROUNDS.length * 2 + 12;
@@ -59,12 +59,12 @@ export function loadAll(game, wanted, { maxTexture = 0, progress = () => {} } = 
         game.model_texture(ids.get(name), 0, c);
         game.model_texture(ids.get(name), 1, n);
         c.close(); n.close();
-        await new Promise((r) => setTimeout(r, 8));
+        await new Promise((r) => setTimeout(r, mobile ? 24 : 12));
       } catch (e) { missing.push(name + ' textures'); }
     }
     tick();
   });
   const ready = pool([...shapes, ...grounds, ...leaves], 6);
-  const all = ready.then(() => pool(skins, 3)).then(() => missing);
+  const all = ready.then(() => pool(skins, mobile ? 1 : 2)).then(() => missing);
   return { ready, all };
 }
