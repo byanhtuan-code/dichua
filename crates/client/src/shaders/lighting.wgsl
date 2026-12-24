@@ -58,7 +58,7 @@ fn sun_shadow(p: vec3f, n: vec3f, px: vec2f) -> f32 {
     let a = ign(px) * TAU;
     let rot = mat2x2f(cos(a), sin(a), -sin(a), cos(a));
     if (frame.opts.x < 0.5) {
-        let taps = select(4, 6, frame.opts.w > 0.5);
+        let taps = 4;
         let rad = frame.shadow.x * select(1.5, 1.8, frame.opts.w > 0.5);
         var lit = 0.0;
         for (var i = 0; i < taps; i++) {

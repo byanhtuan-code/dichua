@@ -81,15 +81,20 @@ fn ground_pos(vi: u32, ci: u32) -> vec3f {
 struct TOut {
     @builtin(position) @invariant clip: vec4f,
     @location(0) world: vec3f,
+    @location(1) ng: vec3f,
 }
 @vertex
 fn vs_ground(@builtin(vertex_index) vi: u32, @builtin(instance_index) ci: u32) -> TOut {
     let p = ground_pos(vi, ci);
-    return TOut(frame.view_proj * vec4f(p, 1.0), p);
+    return TOut(frame.view_proj * vec4f(p, 1.0), p, slope_at(p.xz));
 }
 @vertex
 fn vs_ground_shadow(@builtin(vertex_index) vi: u32, @builtin(instance_index) ci: u32) -> @builtin(position) vec4f {
-    return frame.light_vp * vec4f(ground_pos(vi, ci), 1.0);
+    let c = chunks[ci];
+    let n = u32(c.w);
+    let g = vec2f(f32(vi % (n + 1u)), f32(vi / (n + 1u))) / c.w;
+    let p = c.xy + g * c.z;
+    return frame.light_vp * vec4f(p.x, height_at(p), p.y, 1.0);
 }
 
 struct Ground { c: vec4f, n: vec4f, wood: f32 }
@@ -108,8 +113,9 @@ fn sample_ground(p: vec2f, dx: vec2f, dy: vec2f) -> Ground {
     let u2 = second(p);
     let dx2 = dx.yx * vec2f(0.87, -0.87);
     let dy2 = dy.yx * vec2f(0.87, -0.87);
+    let cut = select(0.08, 0.015, frame.opts.w > 0.5);
     for (var i = 0; i < 4; i++) {
-        if (cv.w[i] < 0.015) { continue; }
+        if (cv.w[i] < cut) { continue; }
         let id = cv.id[i];
         var c = vec4f(0.0);
         var n = vec4f(0.0);
@@ -233,7 +239,7 @@ fn fs_ground(o: TOut) -> @location(0) vec4f {
     }
     let fow = textureSampleLevel(fow_map, smp, o.world.xz * frame.map.zw, 0.0);
 
-    let ng = slope_at(o.world.xz);
+    let ng = normalize(o.ng);
     var tn = vec3f(g.n.xy * 2.0 - 1.0, 0.0);
     // Well-trodden trails are packed smooth and pale.
     let trail = smoothstep(0.12, 0.75, fow.b + (g.c.a - 0.5) * 0.3) * select(0.0, 1.0, depth < 0.0);

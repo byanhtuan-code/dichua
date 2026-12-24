@@ -21,8 +21,8 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
 
   // ---------------------------------------------------------- mobile HUD controls
 
-  let touchTool = null; // null (thong minh) | 'box' (quet chon) | 'order' (ra lenh chuot phai)
-  let lastKey = '', lastMobSync = 0;
+  let touchTool = null;
+  let lastKey = '';
 
   const ripple = (x, y, kind = 'tap') => {
     const r = el(`div.touch-ripple.${kind}`, { style: { left: `${x}px`, top: `${y}px` } });
@@ -99,9 +99,7 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
 
   hud.root.append(mobPad, mobAction);
 
-  const syncMobileUi = (now) => {
-    if (now - lastMobSync < 120) return;
-    lastMobSync = now;
+  const syncMobileUi = () => {
     const hint = hud.d?.state?.hint || '';
     const cur = hud.d?.state?.cursor || '';
     const hasSel = !!hud.d?.sel;
@@ -317,7 +315,7 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
       mobAction.hidden = true;
       return;
     }
-    syncMobileUi(performance.now());
+    syncMobileUi();
     let x = (held.has('ArrowRight') ? 1 : 0) - (held.has('ArrowLeft') ? 1 : 0), y = (held.has('ArrowUp') ? 1 : 0) - (held.has('ArrowDown') ? 1 : 0);
     if (!x && !y && document.hasFocus()) [x, y] = edge;
     const v = 1.15 * settings.get('pace') * (x && y ? 0.75 : 1);

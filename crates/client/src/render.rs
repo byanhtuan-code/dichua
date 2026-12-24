@@ -132,10 +132,10 @@ pub struct Quality {
 impl Quality {
     pub fn preset(i: usize) -> Quality {
         match i {
-            0 => Quality { scale: 0.85, shadow: 1024, ssao: false, high: false, clutter: 0.35, dof: false },
-            1 => Quality { scale: 0.95, shadow: 1536, ssao: false, high: false, clutter: 0.70, dof: false },
-            2 => Quality { scale: 1.0, shadow: 2048, ssao: false, high: true, clutter: 1.0, dof: false },
-            _ => Quality { scale: 1.15, shadow: 4096, ssao: true, high: true, clutter: 1.0, dof: true },
+            0 => Quality { scale: 0.78, shadow: 768, ssao: false, high: false, clutter: 0.25, dof: false },
+            1 => Quality { scale: 0.90, shadow: 1024, ssao: false, high: false, clutter: 0.50, dof: false },
+            2 => Quality { scale: 1.0, shadow: 1536, ssao: false, high: true, clutter: 0.75, dof: false },
+            _ => Quality { scale: 1.1, shadow: 2048, ssao: true, high: true, clutter: 1.0, dof: true },
         }
     }
 }
@@ -1014,7 +1014,7 @@ impl Renderer {
         }
         // --- terrain chunks on screen
         let (mut chunks, mut waters, mut seen_chunks) = (vec![], vec![], vec![]);
-        let quads = if !self.quality.high && zoom_in <= 0.45 { 16 } else { 32 };
+        let quads = if zoom_in <= 0.52 { 16 } else { 32 };
         if let Some(l) = &self.land {
             let (cw, ch) = (chunks_in(l.w as i32), chunks_in(l.h as i32));
             let rim = (RIM + CHUNK - 1) / CHUNK;
@@ -1213,7 +1213,7 @@ impl Renderer {
                 }
             }
             p.set_stencil_reference(0);
-            if !lists.plain {
+            if !lists.plain && (q.high || q.clutter > 0.3) {
                 p.set_pipeline(&pipes.xray);
                 self.models_pass(&mut p, &draws[Pass::Unit as usize], 0, &mut st);
             }
@@ -1489,7 +1489,8 @@ fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &S
     let ao_b = ao("ao b");
     let mut bloom = vec![];
     let mut s = (half.0.div_ceil(2).max(16), half.1.div_ceil(2).max(16));
-    for _ in 0..4 {
+    let bloom_n = if q.high { 4 } else { 2 };
+    for _ in 0..bloom_n {
         bloom.push((view(&g.texture("bloom", &Tex::target(s.0, s.1, 1, HDR))), s));
         if s.0 <= 16 || s.1 <= 16 {
             break;

@@ -99,7 +99,8 @@ export class Hud {
     this.draw_sel(null);
     this.race.replaceChildren();
     this.say.hidden = true;
-    this.tipNow = this.hintNow = this.raceNow = '';
+    this.tipNow = this.hintNow = this.raceNow = this.selKey = '';
+    this.mapDrawAt = -1e9;
   }
 
   /** New values for some sections. */
@@ -168,6 +169,9 @@ export class Hud {
   // ---------------------------------------------------------- selection
 
   draw_sel(s) {
+    const selKey = s ? JSON.stringify(s) : '';
+    if (selKey === this.selKey) return;
+    this.selKey = selKey;
     this.panel.classList.toggle('none', !s);
     if (!s) { this.panel.innerHTML = ''; return; }
     if (s.many) {
@@ -269,7 +273,8 @@ export class Hud {
     this.tip.hidden = false;
     const a = t.getBoundingClientRect(), b = this.tip.getBoundingClientRect(), gap = 10;
     // The command card explains itself above, never under the pointer.
-    const top = t.dataset.slot ? this.card.getBoundingClientRect().top - b.height - gap : a.top > innerHeight / 2 ? a.top - b.height - gap : a.bottom + gap;
+    const anchorTop = !this.panel.classList.contains('none') ? Math.min(this.card.getBoundingClientRect().top, this.panel.getBoundingClientRect().top) : this.card.getBoundingClientRect().top;
+    const top = t.dataset.slot ? anchorTop - b.height - gap : a.top > innerHeight / 2 ? a.top - b.height - gap : a.bottom + gap;
     const mid = t.dataset.slot ? innerWidth : a.left + a.width / 2 - b.width / 2;
     this.tip.style.left = `${Math.max(8, Math.min(innerWidth - b.width - 12, mid))}px`;
     this.tip.style.top = `${Math.max(8, top)}px`;
@@ -405,7 +410,7 @@ export class Hud {
     g.clearRect(0, 0, S, S);
     g.setTransform(k, k, -k, k, S / 2, 0);
     g.beginPath(); g.rect(0, 0, n, n); g.save(); g.clip();
-    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'low';
     g.drawImage(this.low, 0, 0);
     const o = this.game.outline();
     g.beginPath();

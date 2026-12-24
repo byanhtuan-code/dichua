@@ -1196,9 +1196,15 @@ impl Ui {
             _ => None,
         });
         let mut have = [0; BUILDING_KINDS];
-        w.owned_blds(s.me).filter(|b| b.built).for_each(|b| have[b.kind as usize] += 1);
+        let mut placed = [0; BUILDING_KINDS];
+        for b in w.owned_blds(s.me) {
+            placed[b.kind as usize] += 1;
+            if b.built {
+                have[b.kind as usize] += 1;
+            }
+        }
         json!({
-            "have": have, "res": p.res, "crew": crew, "pop": p.pop, "room": p.pop_room.min(w.cfg.pop_cap as i32), "cap": w.cfg.pop_cap,
+            "have": have, "placed": placed, "res": p.res, "crew": crew, "pop": p.pop, "room": p.pop_room.min(w.cfg.pop_cap as i32), "cap": w.cfg.pop_cap,
             "age": p.age, "ageName": AGES[p.age as usize], "moult": moult.map(|m| (m * 100.0) as i32), "idle": idle, "army": army, "foragers": total,
             "time": w.tick / TICKS_PER_SEC, "bell": p.bell, "ready": w.moult_count(s.me).min(2),
         })

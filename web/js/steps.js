@@ -4,17 +4,41 @@ import { $, el } from './util.js';
 import { glyph } from './icons.js';
 
 const touch = () => matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const hasForager = (d) => d.sel?.icon === 'u0' || d.sel?.many?.some((x) => x[1] === 0);
+const orderModeOn = (root) => $('#mob-pad', root)?.dataset.tool === 'order';
 const isPlacing = (d) => Boolean(d.state?.hint) && d.state?.cursor === 'build';
 const isAttacking = (d) => Boolean(d.state?.hint) && d.state?.cursor === 'attack';
+const cardItem = (d, act) => d.card?.find((c) => c.act === act) ?? null;
+const cardSel = (it) => (it ? `#card .cell[data-slot="${it.slot}"]` : null);
+
 const pickWorker = (d, label, stepTip) => (d.top?.idle ?? 0) > 0
   ? { sel: '#mapbox [data-act="idle"]', label, tip: stepTip }
   : { sel: null, tip: 'Không còn Kiến Thợ rảnh: hãy chạm trực tiếp vào 1 Kiến Thợ đang làm việc trên bản đồ.' };
-const hasForager = (d) => d.sel?.icon === 'u0' || d.sel?.many?.some((x) => x[1] === 0);
-const orderModeOn = (root) => $('#mob-pad', root)?.dataset.tool === 'order';
-const cardSlot = (d, act) => {
-  const it = d.card?.find((c) => c.act === act);
-  return it ? `#card .cell[data-slot="${it.slot}"]` : null;
-};
+
+function buildGuide(d, m, { kind, name, pageAct, pageLabel, placeTip, waitTip }) {
+  const placedNow = d.top?.placed?.[kind] ?? d.top?.have?.[kind] ?? 0;
+  const placedStart = m?.startPlaced?.[kind] ?? 0;
+  if (placedNow > placedStart) {
+    return { sel: null, tip: waitTip || `Đã đặt móng ${name}! Đang chờ Kiến Thợ xây xong…` };
+  }
+  if (isPlacing(d)) {
+    return touch()
+      ? { sel: '#mob-action [data-mobact="place"]', label: 'Căn xanh rồi bấm Đặt', tip: `Bước 4/4: ${placeTip}` }
+      : { sel: null, tip: `Bước 4/4: Nhấp vào khoảng đất sáng xanh trên bản đồ để đặt ${name}.` };
+  }
+  const b = cardItem(d, `build:${kind}`);
+  if (b) {
+    if (!b.ok) {
+      return { sel: null, tip: `Đang chờ Kiến Thợ gom đủ tài nguyên để xây ${name}…` };
+    }
+    return { sel: cardSel(b), label: `Chọn ${name}`, tip: `Bước 3/4: Chạm vào ô ${name}.` };
+  }
+  const pg = cardItem(d, pageAct);
+  if (pg) {
+    return { sel: cardSel(pg), label: `Mở ${pageLabel}`, tip: `Bước 2/4: Mở bảng ${pageLabel}.` };
+  }
+  return pickWorker(d, 'Chọn Kiến Thợ', 'Bước 1/4: Chọn một Kiến Thợ trước.');
+}
 
 const STEPS = [
   {
@@ -43,8 +67,11 @@ const STEPS = [
       : 'Chọn Đại Ổ Kiến rồi nhấn ô Kiến Thợ (phím Q) 2–3 lần liên tiếp.',
     done: (d) => (d.sel?.queue?.length ?? 0) >= 2 || (d.top?.foragers ?? 0) >= 9,
     guide: (d) => {
-      const slot = cardSlot(d, 'train:0');
-      if (d.sel?.icon === 'b0' && slot) return { sel: slot, label: 'Ấp Kiến Thợ (2–3 lần)', tip: 'Bước 2/2: Chạm 2–3 lần vào ô Kiến Thợ.' };
+      const tr = cardItem(d, 'train:0');
+      if (d.sel?.icon === 'b0' && tr) {
+        if (!tr.ok) return { sel: null, tip: 'Đang chờ thêm Mật Hoa hoặc chỗ trú để ấp tiếp Kiến Thợ…' };
+        return { sel: cardSel(tr), label: 'Ấp Kiến Thợ (2–3 lần)', tip: 'Bước 2/2: Chạm 2–3 lần vào ô Kiến Thợ.' };
+      }
       return { sel: '#mapbox [data-act="home"]', label: 'Chọn Đại Ổ Kiến', tip: 'Bước 1/2: Chọn lại Đại Ổ Kiến trước.' };
     },
   },
@@ -56,9 +83,9 @@ const STEPS = [
     done: (d) => (d.top?.crew?.[0] ?? 0) >= 3,
     guide: (d, root) => {
       const have = d.top?.crew?.[0] ?? 0;
-      if (!hasForager(d)) return pickWorker(d, `Chọn Kiến Thợ (${have}/3)`, 'Bước 1/3: Chạm nút thợ rảnh để chọn Kiến Thợ.');
+      if (!hasForager(d)) return pickWorker(d, `Chọn Kiến Thợ (${have}/3)`, touch() ? 'Bước 1/3: Chạm nút thợ rảnh để chọn Kiến Thợ.' : 'Bước 1/2: Chọn Kiến Thợ rảnh.');
       if (touch() && !orderModeOn(root)) return { sel: '#mob-pad [data-mob="order"]', label: 'Bật nút Lệnh', tip: 'Bước 2/3: Bật chế độ Lệnh để chạm không bị mất chọn quân.' };
-      return { sel: null, tip: touch() ? `Bước 3/3: Chạm vào bông hoa rụng sáng màu gần ổ (${have}/3 thợ).` : `Chuột phải vào bông hoa rụng gần ổ (${have}/3 thợ).` };
+      return { sel: null, tip: touch() ? `Bước 3/3: Chạm vào bông hoa rụng sáng màu gần ổ (${have}/3 thợ).` : `Bước 2/2: Chuột phải vào bông hoa rụng gần ổ (${have}/3 thợ).` };
     },
   },
   {
@@ -69,61 +96,46 @@ const STEPS = [
     done: (d) => (d.top?.crew?.[1] ?? 0) >= 2,
     guide: (d, root) => {
       const have = d.top?.crew?.[1] ?? 0;
-      if (!hasForager(d)) return pickWorker(d, `Chọn Kiến Thợ (${have}/2)`, 'Bước 1/2: Chọn Kiến Thợ đang rảnh.');
-      if (touch() && !orderModeOn(root)) return { sel: '#mob-pad [data-mob="order"]', label: 'Bật nút Lệnh', tip: 'Bật nút Lệnh để chạm vào bụi cỏ chính xác hơn.' };
-      return { sel: null, tip: touch() ? `Chạm vào bụi cỏ cao gần ổ để cắt Sợi Cỏ (${have}/2 thợ).` : `Chuột phải vào bụi cỏ cao gần ổ (${have}/2 thợ).` };
+      if (!hasForager(d)) return pickWorker(d, `Chọn Kiến Thợ (${have}/2)`, touch() ? 'Bước 1/3: Chọn Kiến Thợ đang rảnh.' : 'Bước 1/2: Chọn Kiến Thợ đang rảnh.');
+      if (touch() && !orderModeOn(root)) return { sel: '#mob-pad [data-mob="order"]', label: 'Bật nút Lệnh', tip: 'Bước 2/3: Bật nút Lệnh để chạm vào bụi cỏ chính xác hơn.' };
+      return { sel: null, tip: touch() ? `Bước 3/3: Chạm vào bụi cỏ cao gần ổ để cắt Sợi Cỏ (${have}/2 thợ).` : `Bước 2/2: Chuột phải vào bụi cỏ cao gần ổ (${have}/2 thợ).` };
     },
   },
   {
     title: 'Xây Buồng Ấp tăng chỗ trú',
     text: () => 'Chọn Kiến Thợ → mở mục Xây: Kinh tế → chọn Buồng Ấp rồi đặt trên khoảng đất trống gần Đại Ổ Kiến.',
     done: (d, m) => (d.top?.have?.[1] ?? 0) > (m.start[1] ?? 0),
-    guide: (d) => {
-      if (isPlacing(d)) {
-        return touch()
-          ? { sel: '#mob-action [data-mobact="place"]', label: 'Căn xanh rồi bấm Đặt', tip: 'Bước 4/4: Kéo map cho bóng nhà sáng xanh rồi bấm Đặt tại đây (hoặc chạm đất).' }
-          : { sel: null, tip: 'Bước 4/4: Nhấp vào khoảng đất sáng màu xanh gần ổ để đặt Buồng Ấp.' };
-      }
-      const b = cardSlot(d, 'build:1');
-      if (b) return { sel: b, label: 'Chọn Buồng Ấp', tip: 'Bước 3/4: Chọn công trình Buồng Ấp.' };
-      const p0 = cardSlot(d, 'page:0');
-      if (p0) return { sel: p0, label: 'Mở Xây: Kinh tế', tip: 'Bước 2/4: Mở bảng công trình Kinh tế.' };
-      return pickWorker(d, 'Chọn Kiến Thợ', 'Bước 1/4: Chọn một Kiến Thợ trước.');
-    },
+    guide: (d, _root, m) => buildGuide(d, m, {
+      kind: 1,
+      name: 'Buồng Ấp',
+      pageAct: 'page:0',
+      pageLabel: 'Xây: Kinh tế',
+      placeTip: 'Kéo bản đồ cho bóng nhà sáng xanh rồi bấm Đặt tại đây (hoặc chạm đất).',
+    }),
   },
   {
     title: 'Xây Kho Mật cạnh hoa',
     text: () => 'Xây Kho Mật ngay sát khóm hoa giúp Kiến Thợ nộp Mật Hoa nhanh hơn nhiều, đồng thời mở khóa Vườn Nấm.',
     done: (d) => (d.top?.have?.[2] ?? 0) > 0,
-    guide: (d) => {
-      if (isPlacing(d)) {
-        return touch()
-          ? { sel: '#mob-action [data-mobact="place"]', label: 'Đặt sát khóm hoa', tip: 'Bước 4/4: Căn bóng xanh sát khóm hoa rồi bấm Đặt tại đây.' }
-          : { sel: null, tip: 'Bước 4/4: Đặt Kho Mật ngay sát khóm hoa để rút ngắn quãng đường.' };
-      }
-      const b = cardSlot(d, 'build:2');
-      if (b) return { sel: b, label: 'Chọn Kho Mật', tip: 'Bước 3/4: Chọn Kho Mật.' };
-      const p0 = cardSlot(d, 'page:0');
-      if (p0) return { sel: p0, label: 'Mở Xây: Kinh tế', tip: 'Bước 2/4: Mở bảng công trình Kinh tế.' };
-      return { sel: '#mapbox [data-act="idle"]', label: 'Chọn Kiến Thợ', tip: 'Bước 1/4: Chọn một Kiến Thợ.' };
-    },
+    guide: (d, _root, m) => buildGuide(d, m, {
+      kind: 2,
+      name: 'Kho Mật',
+      pageAct: 'page:0',
+      pageLabel: 'Xây: Kinh tế',
+      placeTip: 'Căn bóng xanh ngay sát khóm hoa rồi bấm Đặt tại đây (hoặc chạm đất).',
+    }),
   },
   {
     title: 'Xây Hố Luyện Hàm chiêu quân',
     text: () => 'Mở mục Xây: Quân sự để dựng Hố Luyện Hàm. Xây xong bạn có thể huấn luyện Kiến Cắn bảo vệ đàn.',
     done: (d) => (d.top?.have?.[6] ?? 0) > 0,
-    guide: (d) => {
-      if (isPlacing(d)) {
-        return touch()
-          ? { sel: '#mob-action [data-mobact="place"]', label: 'Bấm Đặt tại đây', tip: 'Bước 4/4: Căn vị trí hướng ra ngoài căn cứ rồi bấm Đặt.' }
-          : { sel: null, tip: 'Bước 4/4: Đặt Hố Luyện Hàm ở phía hướng ra ngoài căn cứ.' };
-      }
-      const b = cardSlot(d, 'build:6');
-      if (b) return { sel: b, label: 'Chọn Hố Luyện Hàm', tip: 'Bước 3/4: Chọn Hố Luyện Hàm.' };
-      const p1 = cardSlot(d, 'page:1');
-      if (p1) return { sel: p1, label: 'Mở Xây: Quân sự', tip: 'Bước 2/4: Mở bảng công trình Quân sự.' };
-      return { sel: '#mapbox [data-act="idle"]', label: 'Chọn Kiến Thợ', tip: 'Bước 1/4: Chọn một Kiến Thợ.' };
-    },
+    guide: (d, _root, m) => buildGuide(d, m, {
+      kind: 6,
+      name: 'Hố Luyện Hàm',
+      pageAct: 'page:1',
+      pageLabel: 'Xây: Quân sự',
+      placeTip: 'Căn bóng xanh ở phía hướng ra ngoài căn cứ rồi bấm Đặt tại đây.',
+    }),
   },
   {
     title: 'Lột xác lên Thiếu Trùng',
@@ -131,8 +143,11 @@ const STEPS = [
     done: (d) => (d.top?.age ?? 0) >= 1,
     guide: (d) => {
       if ((d.top?.ready ?? 0) < 2) return { sel: null, tip: `Chờ xây xong 2 loại công trình khác nhau (${d.top?.ready ?? 0}/2), vd: Kho Mật và Hố Luyện Hàm.` };
-      const t0 = cardSlot(d, 'tech:0');
-      if (t0) return { sel: t0, label: 'Lột xác: Thiếu Trùng', tip: 'Bấm Lột xác để lên giai đoạn II và mở khóa quân mới.' };
+      const t0 = cardItem(d, 'tech:0');
+      if (t0) {
+        if (!t0.ok) return { sel: null, tip: 'Đang chờ đủ 500 Mật Hoa để lột xác lên Thiếu Trùng…' };
+        return { sel: cardSel(t0), label: 'Lột xác: Thiếu Trùng', tip: 'Bấm Lột xác để lên giai đoạn II và mở khóa quân mới.' };
+      }
       return { sel: '#mapbox [data-act="home"]', label: 'Chọn Đại Ổ Kiến', tip: 'Chọn Đại Ổ Kiến để mở lệnh Lột xác.' };
     },
   },
@@ -144,8 +159,8 @@ const STEPS = [
     done: (d) => d.state?.winner != null,
     guide: (d) => {
       if (isAttacking(d)) return { sel: '#mapbox', label: 'Chọn hướng địch', tip: 'Chạm vào vùng tối trên bản đồ để điều quân tiến công.' };
-      const am = cardSlot(d, 'amove');
-      if (am) return { sel: am, label: 'Lệnh Tiến công', tip: 'Bấm Tiến công để quân tự đánh mọi kẻ địch gặp trên đường.' };
+      const am = cardItem(d, 'amove');
+      if (am) return { sel: cardSel(am), label: 'Lệnh Tiến công', tip: 'Bấm Tiến công để quân tự đánh mọi kẻ địch gặp trên đường.' };
       if ((d.top?.army ?? 0) > 0) {
         return touch()
           ? { sel: '#mob-pad [data-mob="army"]', label: 'Chọn quân trên màn', tip: 'Bấm nút Quân để chọn nhanh toàn bộ quân chiến đấu trong khung hình.' }
@@ -209,14 +224,19 @@ export class Steps {
     this.n = null;
     this.done = false;
     this.box.hidden = true;
-    this.hidePointer();
+    this.clearPointer();
     removeEventListener('resize', this.onResize);
   }
 
-  hidePointer() {
+  hideArrow() {
     this.ring.hidden = true;
     this.arrow.hidden = true;
+  }
+
+  clearPointer() {
+    this.hideArrow();
     this.curTarget = null;
+    this.curLabel = '';
   }
 
   toggleCollapse() {
@@ -252,7 +272,7 @@ export class Steps {
     if (this.n == null) return;
     if (++this.n >= STEPS.length) return this.end();
     this.lastGuide = '';
-    this.hidePointer();
+    this.clearPointer();
     this.draw();
   }
 
@@ -271,11 +291,11 @@ export class Steps {
 
   position(force = false) {
     const now = performance.now();
-    if (!force && now - this.lastPosAt < 220) return;
+    if (!force && now - this.lastPosAt < 180) return;
     this.lastPosAt = now;
-    if (!this.curTarget) return this.hidePointer();
+    if (!this.curTarget) return this.hideArrow();
     const res = this.resolveTarget(this.curTarget, this.curLabel);
-    if (!res) return this.hidePointer();
+    if (!res) return this.hideArrow();
     const { node, label } = res;
     const r = node.getBoundingClientRect();
     const pad = 4;
@@ -311,7 +331,6 @@ export class Steps {
     this.tag.textContent = label;
     this.tag.hidden = !label;
 
-    // Kep nhan chu vao trong man hinh de khong bao gio bi cat o mep dien thoai
     this.tag.style.setProperty('--tag-shift', '0px');
     if (label && (dir === 'down' || dir === 'up')) {
       const tr = this.tag.getBoundingClientRect();
@@ -324,12 +343,16 @@ export class Steps {
 
   watch(d, outline) {
     if (this.n == null || !d.top?.have) return;
-    this.memo ??= { start: [...d.top.have], from: [...outline] };
+    this.memo ??= {
+      start: [...d.top.have],
+      startPlaced: [...(d.top.placed ?? d.top.have)],
+      from: [...outline],
+    };
     this.memo.moved ||= Math.abs(outline[0] - this.memo.from[0]) + Math.abs(outline[5] - this.memo.from[5]) > 12;
 
     const step = STEPS[this.n];
     if (!this.done) {
-      const g = step.guide?.(d, this.root) ?? { sel: null, tip: '' };
+      const g = step.guide?.(d, this.root, this.memo) ?? { sel: null, tip: '' };
       const key = `${this.n}|${g.sel ?? ''}|${g.label ?? ''}|${g.tip ?? ''}`;
       const changed = key !== this.lastGuide;
       if (changed) {
@@ -344,7 +367,7 @@ export class Steps {
 
     if (this.done || !step.done(d, this.memo)) return;
     this.done = true;
-    this.hidePointer();
+    this.clearPointer();
     this.sound('research_done');
     this.box.querySelector('h3')?.insertAdjacentHTML('afterbegin', glyph('check'));
     this.box.classList.add('done');

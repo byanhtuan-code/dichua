@@ -107,7 +107,7 @@ async function detectHardware() {
       tier = 0;
     }
 
-    const baseDpr = [mobile ? 1.1 : 1.25, mobile ? 1.3 : 1.5, mobile ? 1.55 : 1.75, mobile ? 1.7 : 2.0][tier];
+    const baseDpr = [mobile ? 1.0 : 1.05, mobile ? 1.15 : 1.25, mobile ? 1.35 : 1.45, mobile ? 1.5 : 1.75][tier];
     const maxTexture = tier === 0 || (isAndroid && tier === 1 && ram !== null && ram <= 6) ? 512 : 0;
     const maxTier = mobile ? 2 : 3;
     const gpuName = raw ? raw.slice(0, 38) : (isIOS ? 'Apple GPU (iOS)' : isAndroid ? 'GPU Android' : 'GPU tích hợp');
@@ -141,8 +141,8 @@ async function boot() {
   const QNAMES = ['Thấp', 'Trung bình', 'Cao', 'Tối đa'];
   const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
   const size = () => {
-    const cap = settings.get('quality') >= 2 ? (hw.mobile ? 1.65 : 2) : hw.baseDpr;
-    const dpr = Math.max(0.85, Math.min(devicePixelRatio || 1, cap) * resScale);
+    const cap = settings.get('quality') >= 2 ? (hw.mobile ? 1.4 : 1.75) : hw.baseDpr;
+    const dpr = Math.max(0.7, Math.min(devicePixelRatio || 1, cap) * resScale);
     return [Math.max(1, Math.round(innerWidth * dpr)), Math.max(1, Math.round(innerHeight * dpr)), innerWidth, innerHeight];
   };
   const fit = () => { const s = size(); canvas.width = s[0]; canvas.height = s[1]; return s; };
@@ -275,17 +275,17 @@ async function boot() {
   let last = 0, slow = 0, frames = 0, warm = 0, downs = 0, upStreak = 0, coolUntil = 0, beat = 0, lastBeat = 0, broken = false;
   const judge = (dt, now) => {
     if (dt > 0 && dt < 250) fpsNow = fpsNow * 0.92 + (1000 / dt) * 0.08;
-    if (settings.get('quality') >= 0 || dt > 250 || now < coolUntil || ++warm < 35) return;
+    if (settings.get('quality') >= 0 || dt > 250 || now < coolUntil || ++warm < 20) return;
     slow += dt; frames++;
-    if (frames < 50) return;
+    if (frames < 30) return;
     const mean = slow / frames, card = game.gpu_ms();
     slow = frames = 0;
     const turn = (to) => { guess = to; warm = 0; game.option('quality', guess); };
 
-    if (mean > 26 || (card > 15 && mean > 22)) {
-      upStreak = 0; downs++; coolUntil = now + 4000;
+    if (mean > 24 || (card > 14 && mean > 20)) {
+      upStreak = 0; downs++; coolUntil = now + 3000;
       if (guess > 0) turn(guess - 1);
-      else if (resScale > 0.86) { resScale = Math.max(0.86, +(resScale - 0.07).toFixed(2)); game.resize(...fit()); warm = 0; }
+      else if (resScale > 0.72) { resScale = Math.max(0.72, +(resScale - 0.08).toFixed(2)); game.resize(...fit()); warm = 0; }
     } else if (mean < 17.5 && (card === 0 || card < 7.5)) {
       upStreak++;
       if (resScale < 1.0 && upStreak >= 2) {
