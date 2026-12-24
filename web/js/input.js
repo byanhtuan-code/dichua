@@ -112,7 +112,7 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
     } else {
       if (mode === 'box') game.pointer(4, 0, 0, 0);
       mode = 'pinch';
-      spread = gap();
+      spread = Math.max(gap(), 10);
     }
   }
   function drag(e) {
@@ -125,7 +125,7 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
     if (mode === 'pan' || mode === 'pinch') {
       const now = mid();
       game.pan(-(now.x - before.x) / innerHeight, (now.y - before.y) / innerHeight);
-      if (fingers.size > 1) { const g = gap(); game.zoom(Math.log(g / spread) * 0.45, now.x, now.y); spread = g; }
+      if (fingers.size > 1) { const g = gap(); if (g > 10 && spread > 10) game.zoom(Math.log(g / spread) * 0.45, now.x, now.y); spread = Math.max(g, 10); }
     }
   }
   function up(e, cancelled) {

@@ -120,13 +120,7 @@ async function boot() {
   const steer = wireInput({ canvas, game, hud, menu, hooks });
   audio.load();
 
-  let bill = Math.floor(Math.random() * 5);
   const curtain = async () => {
-    try {
-      const r = await fetch(`assets/title/${bill}.sav`);
-      bill = (bill + 1) % 5;
-      if (r.ok && game.stage(new Uint8Array(await r.arrayBuffer()))) return;
-    } catch { /* on to the colonies */ }
     game.show_menu();
     if (!hw.mobile && hw.tier > 0) {
       for (let i = 0; i < 2; i++) { game.fast_forward(150); await new Promise((f) => setTimeout(f)); }
@@ -258,6 +252,12 @@ async function boot() {
   const loop = (now) => {
     if (broken) return;
     requestAnimationFrame(loop);
+    if (menu.name && menu.name !== 'main' && !st.game) {
+      if (now - last < 66) return;
+      last = now;
+      try { tick(now); } catch (e) { console.error(e); }
+      return;
+    }
     if (last) judge(now - last, now);
     last = now;
     try { tick(now); } catch (e) {

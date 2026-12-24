@@ -58,13 +58,23 @@ fn sun_shadow(p: vec3f, n: vec3f, px: vec2f) -> f32 {
     if (any(uv < vec2f(0.002)) || any(uv > vec2f(0.998)) || c.z <= 0.0 || c.z >= 1.0) { return 1.0; }
     let a = ign(px) * TAU;
     let rot = mat2x2f(cos(a), sin(a), -sin(a), cos(a));
+    if (frame.opts.w < 0.5) {
+        let rad = frame.shadow.x * 1.65;
+        var lit = 0.0;
+        for (var i = 0; i < 4; i++) {
+            let r = sqrt((f32(i) + 0.5) / 4.0);
+            let th = f32(i) * 2.39996;
+            let o = rot * vec2f(cos(th), sin(th)) * r * rad;
+            lit += textureSampleCompareLevel(shadow_map, smp_cmp, uv + o, c.z);
+        }
+        return lit * 0.25;
+    }
     let size = 1.0 / frame.shadow.x;
-    // Blocker search: the further the caster, the softer the edge.
     var sum = 0.0;
     var hits = 0.0;
     let search = 0.16 / texel * frame.shadow.x;
-    for (var i = 0; i < 8; i++) {
-        let r = sqrt((f32(i) + 0.5) / 8.0);
+    for (var i = 0; i < 6; i++) {
+        let r = sqrt((f32(i) + 0.5) / 6.0);
         let th = f32(i) * 2.39996;
         let o = rot * vec2f(cos(th), sin(th)) * r * search;
         let d = textureLoad(shadow_map, vec2i((uv + o) * size), 0);
@@ -74,14 +84,13 @@ fn sun_shadow(p: vec3f, n: vec3f, px: vec2f) -> f32 {
     let gap = (c.z - sum / hits) * frame.shadow.w;
     let rad = clamp(gap * frame.shadow.z, texel * 1.1, 0.45) / texel * frame.shadow.x;
     var lit = 0.0;
-    let taps = select(9, 16, frame.opts.w > 0.5);
-    for (var i = 0; i < taps; i++) {
-        let r = sqrt((f32(i) + 0.5) / f32(taps));
+    for (var i = 0; i < 9; i++) {
+        let r = sqrt((f32(i) + 0.5) / 9.0);
         let th = f32(i) * 2.39996;
         let o = rot * vec2f(cos(th), sin(th)) * r * rad;
         lit += textureSampleCompareLevel(shadow_map, smp_cmp, uv + o, c.z);
     }
-    return lit / f32(taps);
+    return lit / 9.0;
 }
 
 // A single look at the shadow map, for things without a surface.

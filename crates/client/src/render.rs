@@ -132,9 +132,9 @@ pub struct Quality {
 impl Quality {
     pub fn preset(i: usize) -> Quality {
         match i {
-            0 => Quality { scale: 0.80, shadow: 1024, ssao: false, high: false, clutter: 0.30, dof: false },
-            1 => Quality { scale: 0.90, shadow: 2048, ssao: false, high: false, clutter: 0.65, dof: false },
-            2 => Quality { scale: 1.0, shadow: 4096, ssao: true, high: true, clutter: 1.0, dof: false },
+            0 => Quality { scale: 0.85, shadow: 1024, ssao: false, high: false, clutter: 0.30, dof: false },
+            1 => Quality { scale: 0.95, shadow: 1536, ssao: false, high: false, clutter: 0.65, dof: false },
+            2 => Quality { scale: 1.0, shadow: 2048, ssao: true, high: true, clutter: 1.0, dof: false },
             _ => Quality { scale: 1.15, shadow: 4096, ssao: true, high: true, clutter: 1.0, dof: true },
         }
     }
@@ -635,7 +635,7 @@ impl Renderer {
     fn rebind(&mut self) {
         let hv = self.land.as_ref().map(|l| view(&l.height_tex));
         let fv = self.land.as_ref().map(|l| view(&l.fow_tex));
-        let none = view(&self.gpu.texture("no heights", &Tex::data(2, 2, 1, TextureFormat::R32Float)));
+        let none = hv.is_none().then(|| view(&self.gpu.texture("no heights", &Tex::data(2, 2, 1, TextureFormat::R32Float))));
         let res = |insts| SceneRes {
             frame: &self.frame,
             smp: &self.smp,
@@ -644,7 +644,7 @@ impl Renderer {
             shadow: &self.shadow,
             env: &self.env,
             fow: fv.as_ref().unwrap_or(&self.white),
-            height: hv.as_ref().unwrap_or(&none),
+            height: hv.as_ref().or(none.as_ref()).unwrap(),
             dapple: &self.dapple,
             ao: &self.targets.ao_b,
             insts,
@@ -1092,8 +1092,10 @@ impl Renderer {
                 p.set_index_buffer(grid.1.slice(..), IndexFormat::Uint16);
                 p.draw_indexed(0..grid.2, 0, 0..land_count);
             }
-            p.set_pipeline(&pipes.pre_model);
-            self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Depth, &mut st);
+            if q.ssao {
+                p.set_pipeline(&pipes.pre_model);
+                self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Depth, &mut st);
+            }
         }
         if q.ssao {
             let bg = |ao: &TextureView| {
@@ -1467,13 +1469,13 @@ fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality) -> Targets {
     let resolved = g.texture("resolved", &Tex::target(size.0, size.1, 1, HDR));
     let ao = |l| view(&g.texture(l, &Tex::target(half.0, half.1, 1, TextureFormat::R8Unorm)));
     let mut bloom = vec![];
-    let mut s = half;
-    for _ in 0..6 {
+    let mut s = (half.0.div_ceil(2).max(16), half.1.div_ceil(2).max(16));
+    for _ in 0..4 {
         bloom.push((view(&g.texture("bloom", &Tex::target(s.0, s.1, 1, HDR))), s));
-        if s.0 < 16 || s.1 < 16 {
+        if s.0 <= 16 || s.1 <= 16 {
             break;
         }
-        s = (s.0 / 2, s.1 / 2);
+        s = ((s.0 / 2).max(16), (s.1 / 2).max(16));
     }
     Targets {
         size,

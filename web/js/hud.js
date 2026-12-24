@@ -215,6 +215,11 @@ export class Hud {
       if (!it) return;
       this.hooks.sound(it.ok ? 'click' : 'error');
       this.game.act(it.act, mods(e));
+      if (e.pointerType === 'touch' && (!it.ok || it.locked)) {
+        this.tipFor = t; this.show(t);
+        clearTimeout(this.tipHide);
+        this.tipHide = setTimeout(() => this.hide(), 2800);
+      }
       t.classList.add('hit');
       setTimeout(() => t.classList.remove('hit'), 90);
     } else if (t.dataset.act) {

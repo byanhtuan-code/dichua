@@ -173,8 +173,10 @@ fn serve(stream: TcpStream, site: &Site) -> std::io::Result<()> {
                     Some(d) if newer(&packed, &f) => (d, true),
                     _ => (fs::read(&f)?, false),
                 };
-                let extra: &[&str] = if enc { &["Content-Encoding: gzip"] } else { &[] };
-                reply(&stream, "200 OK", kind, if method == "HEAD" { b"" } else { &data }, extra)?;
+                let mut extra: Vec<&str> = Vec::new();
+                if enc { extra.push("Content-Encoding: gzip"); }
+                if path.starts_with("/assets/") { extra.push("Cache-Control: public, max-age=604800"); }
+                reply(&stream, "200 OK", kind, if method == "HEAD" { b"" } else { &data }, &extra)?;
             }
             None => reply(&stream, "404 Not Found", "text/plain", b"Nothing under this leaf.", &[])?,
         }
@@ -187,8 +189,9 @@ fn newer(a: &Path, b: &Path) -> bool {
 }
 
 fn reply(mut s: &TcpStream, status: &str, kind: &str, body: &[u8], extra: &[&str]) -> std::io::Result<()> {
+    let cache = if extra.iter().any(|e| e.starts_with("Cache-Control:")) { "" } else { "Cache-Control: no-cache\r\n" };
     let mut h = format!(
-        "HTTP/1.1 {status}\r\nContent-Type: {kind}\r\nContent-Length: {}\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\n",
+        "HTTP/1.1 {status}\r\nContent-Type: {kind}\r\nContent-Length: {}\r\n{cache}X-Content-Type-Options: nosniff\r\n",
         body.len()
     );
     for e in extra {

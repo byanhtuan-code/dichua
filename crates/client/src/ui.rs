@@ -111,7 +111,7 @@ fn voice(k: UnitKind, ack: bool) -> &'static str {
 pub fn unit_name(w: &World, u: &Unit) -> &'static str {
     let d = u.kind.def();
     let t = w.ustats(u).tier as usize;
-    if t == 0 { d.name } else { d.tiers.get(t - 1).copied().unwrap_or(d.name) }
+    if t == 0 { d.name } else { d.tiers.get(t).copied().unwrap_or(d.name) }
 }
 
 impl Default for Ui {
@@ -1053,7 +1053,7 @@ impl Ui {
                 let d = k.def();
                 let st = &w.mods(s.me).units[*k as usize];
                 let open = w.unit_unlocked(s.me, *k);
-                let name = if st.tier == 0 { d.name } else { d.tiers.get(st.tier as usize - 1).copied().unwrap_or(d.name) };
+                let name = if st.tier == 0 { d.name } else { d.tiers.get(st.tier as usize).copied().unwrap_or(d.name) };
                 out.push(json!({
                     "slot": slot, "act": format!("train:{}", *k as u8), "icon": format!("u{}", *k as u8), "name": name,
                     "desc": d.desc, "key": KEYS[slot], "cost": st.cost, "time": st.train / TICKS_PER_SEC, "ok": open && afford(&p.res, &st.cost),
