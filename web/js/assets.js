@@ -24,15 +24,19 @@ async function pool(jobs, width) {
 const GROUNDS = ['loam', 'moss', 'litter', 'sand', 'mud', 'shallow', 'deep', 'wood'];
 
 /**
- * Load everything. `progress(done, total)` is called as files arrive;
- * `ready` resolves when the shapes and the ground are in, textures may follow.
+ * Load everything. `progress(frac)` receives a strictly increasing 0..1 ratio:
+ * 0..0.9 for shapes/ground/leaves (`ready`), 0.9..1.0 for model skins (`all`).
  */
 export function loadAll(game, wanted, { maxTexture = 0, mobile = false, progress = () => {} } = {}) {
-  let done = 0;
+  let readyDone = 0, skinDone = 0;
   const missing = [];
-  const total = wanted.length * 2 + GROUNDS.length * 2 + 12;
-  const tick = (n = 1) => { done += n; progress(done, total); };
+  const readyTotal = Math.max(1, wanted.length + GROUNDS.length * 2 + 12);
+  const skinTotal = Math.max(1, wanted.length);
+  const report = () => progress(0.9 * (readyDone / readyTotal) + 0.1 * (skinDone / skinTotal));
+  const tickReady = () => { readyDone++; report(); };
+  const tickSkin = () => { skinDone++; report(); };
   const ids = new Map();
+
   const shapes = wanted.map((name) => async () => {
     try {
       const r = await fetch(`assets/models/${name}.imdl`);
@@ -40,7 +44,7 @@ export function loadAll(game, wanted, { maxTexture = 0, mobile = false, progress
       const flat = new Response(r.body.pipeThrough(new DecompressionStream('deflate')));
       ids.set(name, game.add_model(name, new Uint8Array(await flat.arrayBuffer())));
     } catch (e) { missing.push(name); }
-    tick();
+    tickReady();
   });
   const layer = (leaf, name, i, n, part, size) => async () => {
     try {
@@ -48,7 +52,7 @@ export function loadAll(game, wanted, { maxTexture = 0, mobile = false, progress
       game.layer(leaf, i, n, part, b);
       b.close();
     } catch (e) { missing.push(name); }
-    tick();
+    tickReady();
   };
   const grounds = [0, 1].flatMap((p) => GROUNDS.map((g, i) => layer(false, `ground_${g}`, i, GROUNDS.length, p, maxTexture ? maxTexture * 2 : 0)));
   const leaves = [0, 1].flatMap((p) => [0, 1, 2, 3, 4, 5].map((i) => layer(true, `decal_leaf${i}`, i, 6, p, maxTexture)));
@@ -62,7 +66,7 @@ export function loadAll(game, wanted, { maxTexture = 0, mobile = false, progress
         await new Promise((r) => setTimeout(r, mobile ? 24 : 12));
       } catch (e) { missing.push(name + ' textures'); }
     }
-    tick();
+    tickSkin();
   });
   const ready = pool([...shapes, ...grounds, ...leaves], 6);
   const all = ready.then(() => pool(skins, mobile ? 1 : 2)).then(() => missing);

@@ -122,7 +122,14 @@ let stage = 'khởi tạo';
 async function boot() {
   if (!navigator.gpu) return fail('Trình duyệt không hỗ trợ hiển thị trò chơi.', 'INSTAR sử dụng WebGPU. Hãy mở bằng Chrome, Edge, Firefox bản mới trên Windows/Mac hoặc Safari 26+.');
   const bar = $('.bar i', veil), sign = $('p', veil);
-  const progress = (f, t) => { bar.style.width = `${Math.min(100, Math.max(0, f * 100))}%`; if (t) sign.textContent = t; };
+  let maxProg = 0, veilDone = false;
+  const progress = (f, t) => {
+    if (veilDone) return;
+    const p = Math.max(maxProg, Math.min(1, Math.max(0, f)));
+    maxProg = p;
+    bar.style.width = `${p * 100}%`;
+    if (t) sign.textContent = t;
+  };
   progress(0.04, 'Đang tải…');
 
   stage = 'chuẩn bị tài nguyên';
@@ -163,7 +170,10 @@ async function boot() {
   const { ready, all } = loadAll(game, query.has('bare') ? [] : Game.wanted(), {
     maxTexture: maxTex,
     mobile: hw.mobile,
-    progress: (d, t) => progress(0.12 + 0.88 * d / t, `Đang tải… ${Math.min(99, Math.round(d * 100 / t))}%`),
+    progress: (frac) => {
+      const p = 0.12 + 0.86 * frac;
+      progress(p, `Đang tải… ${Math.min(99, Math.round(p * 100))}%`);
+    },
   });
 
   stage = 'tạo giao diện';
@@ -216,7 +226,8 @@ async function boot() {
 
   // ---------------------------------------------------------- settings
 
-  const fpsBadge = el('div', { id: 'fps-badge', hidden: !settings.get('fps') });
+  const fpsBadge = el('div', { id: 'fps-badge', hidden: !settings.get('fps') }, '… FPS');
+  document.body.classList.toggle('show-fps', !!settings.get('fps'));
   document.body.append(fpsBadge);
   let fpsUiAt = 0;
   const scale = () => document.documentElement.style.setProperty('--scale', settings.get('scale'));
@@ -227,7 +238,7 @@ async function boot() {
     if (k === 'quality') { resScale = 1.0; game.resize(...fit()); game.option('quality', auto()); }
     else if (['mood', 'spiders', 'bars'].includes(k)) game.option(k, +v);
     else if (k === 'scale') scale();
-    else if (k === 'fps') fpsBadge.hidden = !v;
+    else if (k === 'fps') { fpsBadge.hidden = !v; document.body.classList.toggle('show-fps', !!v); if (v) fpsUiAt = 0; }
   });
   let resizeT = 0;
   addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => game.resize(...fit()), 120); });
@@ -317,6 +328,11 @@ async function boot() {
       }
     }
     if (st.game) hud.frame(now);
+    if (!fpsBadge.hidden && now - fpsUiAt > 350) {
+      fpsUiAt = now;
+      const g = game.gpu_ms();
+      fpsBadge.textContent = `${Math.round(fpsNow)} FPS${g > 0 ? ` · ${g.toFixed(1)}ms` : ''} · ${QNAMES[auto()]}`;
+    }
     const q = game.cues();
     if (q && (st.game || menu.name === 'main')) for (const [k, g, p] of JSON.parse(q)) audio.play(k, st.game ? g : g * 0.35, p);
     if (beat++ % 20 === 0) tones();
@@ -378,8 +394,10 @@ async function boot() {
 
   stage = 'hoàn tất nạp dữ liệu';
   await Promise.all([ready, game.awake()]);
-  progress(0.99, 'Đang tải…');
-  await Promise.race([all, new Promise((r) => setTimeout(r, hw.mobile ? 1200 : 3500))]);
+  progress(0.92, 'Đang tải… 92%');
+  await Promise.race([all, new Promise((r) => setTimeout(r, hw.mobile ? 800 : 1800))]);
+  progress(1, 'Đang tải… 100%');
+  veilDone = true;
   stage = 'mở sảnh chính';
   if (!query.has('still')) await curtain();
   menu.show('main');
