@@ -1,0 +1,6 @@
+# Whoever plays: their keys, what the game keeps for them between visits, and their post to the others.
+you:
+  per: player
+  inkeys: {}
+  insave: { data: "" }
+  inpost: { who: 0, code: 0 }
