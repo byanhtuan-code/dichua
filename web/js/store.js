@@ -7,7 +7,7 @@ const LAST = ['Xanh', 'Đen', 'Vàng', 'Sắt', 'Gió', 'Bóng', 'Kim', 'Ngà', 
 
 const defaults = {
   name: '', quality: -1, textures: -1, mood: 0, spiders: true, bars: false, fps: false, scale: 1,
-  edge: true, pace: 1, sound: 0.8, music: 0.5, nature: 0.7, stun: true, ice: '', meet: '', first: true, chat: 'all',
+  edge: true, pace: 1, sound: 0.8, music: 0.5, nature: 0.7, stun: true, ice: '', meet: '', first: true, chat: 'all', pointer: 'amber', pointersize: 1,
 };
 
 let data;

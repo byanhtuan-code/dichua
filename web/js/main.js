@@ -179,7 +179,6 @@ async function boot() {
   stage = 'tạo giao diện';
   const codex = JSON.parse(Game.codex());
   setStudies(codex.techs);
-  document.head.append(el('style', {}, pointers()));
 
   const now0 = { game: false, online: false, over: false, winner: null, saved: 0, lesson: false };
   const st = { ...now0 };
@@ -209,7 +208,7 @@ async function boot() {
   const hud = new Hud($('#hud'), game, codex, hooks);
   hud.me = me;
   const menu = new Menu($('#menu'), game, codex, wire, hooks);
-  const steps = new Steps($('#hud'), sound);
+  const steps = new Steps(hud, game, sound);
   const steer = wireInput({ canvas, game, hud, menu, hooks });
   audio.load();
 
@@ -232,12 +231,15 @@ async function boot() {
   let fpsUiAt = 0;
   const scale = () => document.documentElement.style.setProperty('--scale', settings.get('scale'));
   scale();
+  const points = () => pointers(settings.get('pointer'), settings.get('pointersize')).forEach(([k, v]) => document.documentElement.style.setProperty(`--point-${k}`, v));
+  points();
   game.option('spiders', +settings.get('spiders'));
   game.option('bars', +settings.get('bars'));
   settings.watch((k, v) => {
     if (k === 'quality') { resScale = 1.0; game.resize(...fit()); game.option('quality', auto()); }
     else if (['mood', 'spiders', 'bars'].includes(k)) game.option(k, +v);
     else if (k === 'scale') scale();
+    else if (k === 'pointer' || k === 'pointersize') points();
     else if (k === 'fps') { fpsBadge.hidden = !v; document.body.classList.toggle('show-fps', !!v); if (v) fpsUiAt = 0; }
   });
   let resizeT = 0;
@@ -318,12 +320,13 @@ async function boot() {
     steer();
     game.frame(now);
     attend();
+    steps.look(game);
     const h = game.hud(now);
     if (h) {
       const d = JSON.parse(h);
       if (st.game) {
         hud.update(d);
-        steps.watch(hud.d, game.outline());
+        steps.watch(hud.d);
         if (d.state) outcome(d.state);
       }
     }

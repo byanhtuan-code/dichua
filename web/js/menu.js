@@ -2,7 +2,7 @@
 // the closing account.
 
 import { $, el, clock, pick, roman } from './util.js';
-import { glyph, pic, emblem } from './icons.js';
+import { glyph, pic, emblem, POINTERS } from './icons.js';
 import { settings, saves, lastMatch, secret } from './store.js';
 import { lonely, roomless } from './net.js';
 import { lines } from './chart.js';
@@ -314,6 +314,8 @@ export class Menu {
         row('Độ nét bề mặt', choice('textures', [[-1, 'Tự động'], [0, 'Đầy đủ (nặng VRAM)'], [1024, 'Nét vừa (1024px)'], [512, 'Nhẹ & nét (512px)'], [256, 'Rất nhẹ (256px)']]), 'Có hiệu lực sau khi tải lại trang'),
         row('Ánh sáng', choice('mood', this.codex.moods.map((m, i) => [i, m]))),
         row('Cỡ giao diện', slide('scale', 1.4, 0.7)),
+        row('Con trỏ chuột', choice('pointer', Object.entries(POINTERS).map(([k, [name]]) => [k, name]))),
+        row('Cỡ con trỏ', choice('pointersize', [[0.75, 'Nhỏ'], [1, 'Bình thường'], [1.5, 'Lớn'], [2, 'Rất lớn']]), 'Không áp dụng với con trỏ mặc định máy tính'),
         row('Luôn hiện thanh máu', tick('bars')),
         row('Hiện bộ đếm FPS & GPU', tick('fps')),
         row('Hiển thị nhện thật', tick('spiders'), 'Tắt: thay bằng mô hình bọ thân thiện hơn'), full),

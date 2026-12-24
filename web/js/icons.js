@@ -118,18 +118,26 @@ export const picEl = (id, cls) => el('span', { html: pic(id, cls) }).firstChild;
 
 // ---------------------------------------------------------------- pointers
 
-/** Style rules for the pointer over the battlefield, one per situation. */
-export function pointers() {
-  const mark = (name, color) => {
-    const p = `<path d="${G[name]}"`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="-1 -1 26 26" fill="none" stroke-linecap="round" stroke-linejoin="round">${p} stroke="#120a04" stroke-width="4.6"/>${p} stroke="${color}" stroke-width="2.2"/></svg>`;
-  };
-  const arrow = (fill) => `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="34" viewBox="0 0 30 34"><path d="M3 2.500C3.800 10 4 17 3.500 25.500L9.500 20l5 10.500 4.500-2.200-5-10.200 8.500-.8C15.500 12.500 9 8 3 2.500z" fill="${fill}" stroke="#160c04" stroke-width="1.800" stroke-linejoin="round"/></svg>`;
-  const rule = (k, svg, x, y, back) => `#view[data-cursor=${k}]{cursor:url("data:image/svg+xml,${encodeURIComponent(svg)}") ${x} ${y},${back}}`;
+/** Các kiểu con trỏ chuột: [tên, mặc định, khi rê lên mục tiêu]. */
+export const POINTERS = {
+  amber: ['Hổ phách', '#ecd9ae', '#ffd36e'],
+  white: ['Trắng', '#ffffff', '#fff3b0'],
+  green: ['Xanh lá', '#a8f07a', '#e2ffc4'],
+  blue: ['Xanh dương', '#86ccff', '#d8f0ff'],
+  pink: ['Hồng', '#ff9ad5', '#ffd9ef'],
+  system: ['Mặc định máy tính'],
+};
+/** Tạo giá trị CSS cursor theo từng tình huống, trả về cặp [tên, giá trị]. */
+export function pointers(look = 'amber', size = 1) {
+  const [, rest, over] = POINTERS[look] ?? POINTERS.amber, px = (n) => Math.round(n * (size || 1));
+  const svg = (w, h, box, inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="${px(w)}" height="${px(h)}" viewBox="${box}" fill="none" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+  const mark = (name, color) => svg(34, 34, '-1 -1 26 26', `<path d="${G[name]}" stroke="#120a04" stroke-width="4.6"/><path d="${G[name]}" stroke="${color}" stroke-width="2.2"/>`);
+  const arrow = (fill) => svg(30, 34, '0 0 30 34', `<path d="M3 2.500C3.800 10 4 17 3.500 25.500L9.500 20l5 10.500 4.500-2.200-5-10.200 8.500-.8C15.500 12.500 9 8 3 2.500z" fill="${fill}" stroke="#160c04" stroke-width="1.800"/>`);
+  const one = (k, image, x, y, back) => [k, rest ? `url("data:image/svg+xml,${encodeURIComponent(image)}") ${px(x)} ${px(y)}, ${back}` : back];
   return [
-    rule('default', arrow('#ecd9ae'), 3, 2, 'default'), rule('pick', arrow('#ffd36e'), 3, 2, 'pointer'),
-    rule('attack', mark('attack', '#ff5a38'), 17, 17, 'crosshair'), rule('target', mark('aground', '#ffe08a'), 17, 17, 'crosshair'),
-    rule('gather', mark('load', '#ffd36e'), 17, 17, 'pointer'), rule('build', mark('repair', '#ffd36e'), 5, 29, 'pointer'),
-    rule('enter', mark('enter', '#b8e07a'), 17, 17, 'pointer'), rule('glow', mark('glow', '#c8f3e6'), 17, 17, 'pointer'),
-  ].join('\n');
+    one('default', arrow(rest), 3, 2, 'default'), one('pick', arrow(over), 3, 2, 'pointer'),
+    one('attack', mark('attack', '#ff5a38'), 17, 17, 'crosshair'), one('target', mark('aground', '#ffe08a'), 17, 17, 'crosshair'),
+    one('gather', mark('load', '#ffd36e'), 17, 17, 'pointer'), one('build', mark('repair', '#ffd36e'), 5, 29, 'pointer'),
+    one('enter', mark('enter', '#b8e07a'), 17, 17, 'pointer'), one('glow', mark('glow', '#c8f3e6'), 17, 17, 'pointer'),
+  ];
 }
