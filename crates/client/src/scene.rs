@@ -223,6 +223,7 @@ pub struct Scene {
     elev_rev: u32,
     covered: Vec<bool>,
     walls: HashMap<(i32, i32), u8>,
+    walls_rev: u32,
     /// Where each shot in the air was seen to start, by shooter and tick.
     starts: HashMap<(Eid, u32), Vec3>,
     frame: u32,
@@ -296,6 +297,7 @@ impl Scene {
             elev_rev: 0,
             covered: vec![],
             walls: HashMap::new(),
+            walls_rev: 0,
             starts: HashMap::new(),
             frame: 0,
             fireflies: false,
@@ -660,11 +662,14 @@ impl Scene {
         self.lists.clear();
         self.lists.plain = o.plain;
         self.picks.clear();
-        self.walls.clear();
         self.blaze *= 1.0 - (c.dt * 2.0).min(1.0);
-        for b in c.w.blds.iter().filter(|b| b.kind.is_wall()) {
-            for t in b.tiles() {
-                self.walls.insert(t, b.owner);
+        if self.walls_rev != c.w.map.pass_rev || self.frame % 10 == 1 {
+            self.walls_rev = c.w.map.pass_rev;
+            self.walls.clear();
+            for b in c.w.blds.iter().filter(|b| b.kind.is_wall()) {
+                for t in b.tiles() {
+                    self.walls.insert(t, b.owner);
+                }
             }
         }
         self.sight(c);
@@ -698,8 +703,12 @@ impl Scene {
 
     /// Ease the fog towards what the simulation says and upload it.
     fn sight(&mut self, c: &Ctx) {
-        let k = 1.0 - (-c.dt.max(0.016) * 5.0).exp();
+        if self.frame > 2 && self.frame % 2 != 0 {
+            return;
+        }
+        let k = 1.0 - (-c.dt.max(0.016) * 10.0).exp();
         let (eyes, all) = (c.eyes() as u16, c.me == GAIA);
+        let mut dirty = self.frame <= 2;
         for (i, f) in self.fog.iter_mut().enumerate() {
             let bits = c.w.map.fog[i];
             let see = (all || bits & eyes != 0) as u8 as f32;
@@ -707,12 +716,20 @@ impl Scene {
             f[0] += (see - f[0]) * k;
             f[1] += (know - f[1]) * k;
             let o = i * 4;
-            self.fog_px[o] = (f[0] * 255.0 + 0.5) as u8;
-            self.fog_px[o + 1] = (f[1] * 255.0 + 0.5) as u8;
-            self.fog_px[o + 2] = c.w.map.trail[i];
-            self.fog_px[o + 3] = self.wet[i];
+            let r = (f[0] * 255.0 + 0.5) as u8;
+            let g = (f[1] * 255.0 + 0.5) as u8;
+            let b = c.w.map.trail[i];
+            if self.fog_px[o] != r || self.fog_px[o + 1] != g || self.fog_px[o + 2] != b {
+                self.fog_px[o] = r;
+                self.fog_px[o + 1] = g;
+                self.fog_px[o + 2] = b;
+                self.fog_px[o + 3] = self.wet[i];
+                dirty = true;
+            }
         }
-        c.r.update_sight(&self.fog_px);
+        if dirty {
+            c.r.update_sight(&self.fog_px);
+        }
     }
 
     /// True once per change of the ground's shape: the rectangle that moved.

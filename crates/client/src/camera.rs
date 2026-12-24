@@ -128,6 +128,7 @@ impl Camera {
 
     /// Zoom while the ground under the pointer stays put.
     pub fn zoom_at(&mut self, by: f32, ndc: Vec2) {
+        if !by.is_finite() || !ndc.x.is_finite() || !ndc.y.is_finite() { return; }
         let hit = |c: &Camera, z: f32| {
             let r = Self::rig(c.to, c.ground, z, c.to_yaw);
             let d = c.dir(&r, ndc);

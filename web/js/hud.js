@@ -87,6 +87,7 @@ export class Hud {
     this.draw_sel(null);
     this.race.replaceChildren();
     this.say.hidden = true;
+    this.tipNow = this.hintNow = this.raceNow = '';
   }
 
   /** New values for some sections. */
@@ -376,15 +377,16 @@ export class Hud {
     for (const t of ['pointerup', 'pointercancel']) c.addEventListener(t, () => { held = false; });
   }
   draw_map(now) {
-    const c = this.mini, g = this.g, n = this.game.map_size();
+    const c = this.mini, g = this.g;
+    const S = Math.round(c.clientWidth * Math.min(devicePixelRatio || 1, 2));
+    if (!S) return;
+    const n = this.game.map_size();
     if (now - this.mapAt > 200) {
       this.mapAt = now;
       if (this.low.width !== n) this.low.width = this.low.height = n;
       const px = this.game.minimap();
       this.lg.putImageData(new ImageData(new Uint8ClampedArray(px.buffer, px.byteOffset, px.length), n, n), 0, 0);
     }
-    const S = Math.round(c.clientWidth * devicePixelRatio);
-    if (!S) return;
     if (c.width !== S) c.width = c.height = S;
     const k = S / (2 * n);
     g.setTransform(1, 0, 0, 1, 0, 0);

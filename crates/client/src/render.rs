@@ -231,6 +231,12 @@ struct Targets {
     ao_a: TextureView,
     ao_b: TextureView,
     bloom: Vec<(TextureView, (u32, u32))>,
+    ssao_a: BindGroup,
+    ssao_b: BindGroup,
+    bright_bg: BindGroup,
+    down_bgs: Vec<BindGroup>,
+    up_bgs: Vec<BindGroup>,
+    final_bg: BindGroup,
 }
 
 /// A storage buffer that grows when needed.
@@ -405,6 +411,9 @@ pub struct Renderer {
     lit: BindGroup,
     lite: BindGroup,
     ground_bg: BindGroup,
+    mote_bg: BindGroup,
+    bar_bg: BindGroup,
+    decal_bgs: Option<[BindGroup; 3]>,
     pub land: Option<Land>,
     clutter: Option<Clutter>,
     pub models: Vec<Model>,
@@ -512,7 +521,9 @@ impl Renderer {
         let dt = gpu.texture("dapple", &Tex::data(512, 512, 1, TextureFormat::R8Unorm));
         gpu.write_texture(&dt, 0, 0, (512, 512), 1, &sky::dapple(512));
         let ground_id = gpu.texture("ground id", &Tex::data(1, 1, 1, TextureFormat::R8Uint));
-        let targets = make_targets(&gpu, canvas, &quality);
+        let (smp_a, smp_b) = (smp(AddressMode::ClampToEdge, 1, None), smp(AddressMode::Repeat, 8, None));
+        let smp_c = smp(AddressMode::ClampToEdge, 1, Some(CompareFunction::LessEqual));
+        let targets = make_targets(&gpu, canvas, &quality, &lay, &smp_a, &white);
         let shadow = make_shadow(&gpu, &quality);
         let grids = [64u32, 32, 16].iter().map(|n| (*n, grid(&gpu, *n), n * n * 6)).collect();
         let pool = |l, c| Pool::new(&gpu, l, c);
@@ -521,11 +532,11 @@ impl Renderer {
         let chunk_buf = pool("chunks", 1 << 14);
         let (mark_buf, wide_buf, leaf_buf) = (pool("marks", 1 << 14), pool("wides", 1 << 12), pool("leaves", 1 << 14));
         let (mote_buf, bar_buf) = (pool("motes", 1 << 18), pool("bars", 1 << 15));
+        let mote_bg = gpu.group(&lay.mote, &[(0, mote_buf.buf.as_entire_binding())]);
+        let bar_bg = gpu.group(&lay.bar, &[(0, bar_buf.buf.as_entire_binding())]);
         let frame = gpu.buffer("frame", std::mem::size_of::<FrameData>() as u64, BufferUsages::UNIFORM);
         let lite = gpu.group(&lay.lite, &[(0, frame.as_entire_binding())]);
         let empty_h = gpu.texture("no heights", &Tex::data(2, 2, 1, TextureFormat::R32Float));
-        let (smp_a, smp_b) = (smp(AddressMode::ClampToEdge, 1, None), smp(AddressMode::Repeat, 8, None));
-        let smp_c = smp(AddressMode::ClampToEdge, 1, Some(CompareFunction::LessEqual));
         let dapple = view(&dt);
         let (geo, lit) = scene_groups(&gpu, &lay, &SceneRes {
             frame: &frame,
@@ -587,6 +598,9 @@ impl Renderer {
             lit,
             lite,
             ground_bg,
+            mote_bg,
+            bar_bg,
+            decal_bgs: None,
             land: None,
             clutter: None,
             models: vec![],
@@ -606,7 +620,7 @@ impl Renderer {
         if canvas != self.canvas && canvas.0 > 0 && canvas.1 > 0 {
             self.canvas = canvas;
             self.gpu.resize(canvas);
-            self.targets = make_targets(&self.gpu, canvas, &self.quality);
+            self.targets = make_targets(&self.gpu, canvas, &self.quality, &self.lay, &self.smp, &self.white);
             self.rebind();
         }
     }
@@ -619,7 +633,7 @@ impl Renderer {
         if old.shadow != q.shadow {
             self.shadow = make_shadow(&self.gpu, &q);
         }
-        self.targets = make_targets(&self.gpu, self.canvas, &q);
+        self.targets = make_targets(&self.gpu, self.canvas, &q, &self.lay, &self.smp, &self.white);
         self.rebind();
     }
 
@@ -747,7 +761,21 @@ impl Renderer {
             *slot = Some(self.gpu.texture("layers", &Tex::image(bmp.width(), layers, f)));
         }
         self.gpu.copy_bitmap(bmp, slot.as_ref().unwrap(), layer);
-        self.bind_ground();
+        if leaf { self.bind_decals(); } else { self.bind_ground(); }
+    }
+
+    fn bind_decals(&mut self) {
+        let (Some(c), Some(n)) = (&self.leaf_c, &self.leaf_n) else { return };
+        let arr = |t: &Texture| t.create_view(&TextureViewDescriptor { dimension: Some(TextureViewDimension::D2Array), ..Default::default() });
+        let (cv, nv) = (arr(c), arr(n));
+        let mk = |b: &Pool| {
+            self.gpu.group(&self.lay.decal, &[
+                (0, b.buf.as_entire_binding()),
+                (1, BindingResource::TextureView(&cv)),
+                (2, BindingResource::TextureView(&nv)),
+            ])
+        };
+        self.decal_bgs = Some([mk(&self.leaf_buf), mk(&self.mark_buf), mk(&self.wide_buf)]);
     }
 
     fn bind_ground(&mut self) {
@@ -1004,11 +1032,18 @@ impl Renderer {
         if self.chunk_buf.put(&self.gpu, bytemuck::cast_slice(&chunks)) {
             self.bind_ground();
         }
-        self.mark_buf.put(&self.gpu, bytemuck::cast_slice(&lists.marks));
-        self.wide_buf.put(&self.gpu, bytemuck::cast_slice(&lists.wides));
-        self.leaf_buf.put(&self.gpu, bytemuck::cast_slice(&lists.leaves));
-        self.mote_buf.put(&self.gpu, bytemuck::cast_slice(&lists.motes));
-        self.bar_buf.put(&self.gpu, bytemuck::cast_slice(&lists.bars));
+        let mut decal_grown = self.mark_buf.put(&self.gpu, bytemuck::cast_slice(&lists.marks));
+        decal_grown |= self.wide_buf.put(&self.gpu, bytemuck::cast_slice(&lists.wides));
+        decal_grown |= self.leaf_buf.put(&self.gpu, bytemuck::cast_slice(&lists.leaves));
+        if decal_grown {
+            self.bind_decals();
+        }
+        if self.mote_buf.put(&self.gpu, bytemuck::cast_slice(&lists.motes)) {
+            self.mote_bg = self.gpu.group(&self.lay.mote, &[(0, self.mote_buf.buf.as_entire_binding())]);
+        }
+        if self.bar_buf.put(&self.gpu, bytemuck::cast_slice(&lists.bars)) {
+            self.bar_bg = self.gpu.group(&self.lay.bar, &[(0, self.bar_buf.buf.as_entire_binding())]);
+        }
 
         // --- uniforms
         let (light_vp, texel, range) = self.light_matrix(v);
@@ -1098,11 +1133,7 @@ impl Renderer {
             }
         }
         if q.ssao {
-            let bg = |ao: &TextureView| {
-                self.gpu.group(&self.lay.ssao, &[(0, BindingResource::TextureView(&self.targets.depth_only)), (1, BindingResource::TextureView(ao))])
-            };
-            let (a, b) = (bg(&self.white), bg(&self.targets.ao_a));
-            for (pipe, bg, out) in [(&pipes.ssao, &a, &self.targets.ao_a), (&pipes.blur, &b, &self.targets.ao_b)] {
+            for (pipe, bg, out) in [(&pipes.ssao, &self.targets.ssao_a, &self.targets.ao_a), (&pipes.blur, &self.targets.ssao_b, &self.targets.ao_b)] {
                 let mut p = full_pass(&mut enc, "ssao", out, LoadOp::Clear(Color::WHITE));
                 p.set_pipeline(pipe);
                 p.set_bind_group(0, &self.lite, &[]);
@@ -1147,24 +1178,12 @@ impl Renderer {
             p.set_pipeline(&pipes.cut);
             self.models_pass(&mut p, &draws[Pass::Cut as usize], 0, &mut st);
             // Fallen leaves lie under the loose litter.
-            let decal = |b: &Pool| {
-                let (c, n) = match (&self.leaf_c, &self.leaf_n) {
-                    (Some(c), Some(n)) => (c, n),
-                    _ => return None,
-                };
-                let arr = |t: &Texture| t.create_view(&TextureViewDescriptor { dimension: Some(TextureViewDimension::D2Array), ..Default::default() });
-                Some(self.gpu.group(&self.lay.decal, &[
-                    (0, b.buf.as_entire_binding()),
-                    (1, BindingResource::TextureView(&arr(c))),
-                    (2, BindingResource::TextureView(&arr(n))),
-                ]))
-            };
             if !lists.leaves.is_empty() {
-                if let Some(bg) = decal(&self.leaf_buf) {
+                if let Some(bgs) = &self.decal_bgs {
                     p.set_pipeline(&pipes.leaf);
                     p.set_bind_group(1, &self.ground_bg, &[]);
-                    p.set_bind_group(2, &bg, &[]);
-                    p.draw(0..24 * 24 * 6, 0..lists.leaves.len() as u32);
+                    p.set_bind_group(2, &bgs[0], &[]);
+                    p.draw(0..8 * 8 * 6, 0..lists.leaves.len() as u32);
                 }
             }
             p.set_pipeline(&pipes.model);
@@ -1176,14 +1195,14 @@ impl Renderer {
                 p.draw(0..6, land_count..land_count + water_count);
             }
             if land_count > 0 {
-                p.set_bind_group(1, &self.ground_bg, &[]);
-                for (list, buf, pipe, n) in [(&lists.marks, &self.mark_buf, &pipes.mark, 8u32), (&lists.wides, &self.wide_buf, &pipes.wide, 40)] {
-                    if list.is_empty() {
-                        continue;
-                    }
-                    if let Some(bg) = decal(buf) {
+                if let Some(bgs) = &self.decal_bgs {
+                    p.set_bind_group(1, &self.ground_bg, &[]);
+                    for (list, bg, pipe, n) in [(&lists.marks, &bgs[1], &pipes.mark, 8u32), (&lists.wides, &bgs[2], &pipes.wide, 24)] {
+                        if list.is_empty() {
+                            continue;
+                        }
                         p.set_pipeline(pipe);
-                        p.set_bind_group(2, &bg, &[]);
+                        p.set_bind_group(2, bg, &[]);
                         p.draw(0..n * n * 6, 0..list.len() as u32);
                     }
                 }
@@ -1196,9 +1215,8 @@ impl Renderer {
             p.set_pipeline(&pipes.ghost);
             self.models_pass(&mut p, &draws[Pass::Ghost as usize], 0, &mut st);
             if !lists.motes.is_empty() {
-                let bg = self.gpu.group(&self.lay.mote, &[(0, self.mote_buf.buf.as_entire_binding())]);
                 p.set_pipeline(&pipes.mote);
-                p.set_bind_group(1, &bg, &[]);
+                p.set_bind_group(1, &self.mote_bg, &[]);
                 p.draw(0..6, 0..lists.motes.len() as u32);
             }
             if self.mood.rain > 0.0 && land_count > 0 {
@@ -1249,23 +1267,14 @@ impl Renderer {
         let t = &self.targets;
         let mut p = full_pass(enc, "final", out, LoadOp::Clear(Color::BLACK));
         p.set_bind_group(0, &self.lite, &[]);
-        p.set_bind_group(1, &self.post_group(&t.resolved, &t.bloom[0].0), &[]);
+        p.set_bind_group(1, &t.final_bg, &[]);
         p.set_pipeline(&pipes.last);
         p.draw(0..3, 0..1);
         if bars > 0 {
             p.set_pipeline(&pipes.bar);
-            p.set_bind_group(2, &self.gpu.group(&self.lay.bar, &[(0, self.bar_buf.buf.as_entire_binding())]), &[]);
+            p.set_bind_group(2, &self.bar_bg, &[]);
             p.draw(0..6, 0..bars);
         }
-    }
-
-    fn post_group(&self, src: &TextureView, bloom: &TextureView) -> BindGroup {
-        self.gpu.group(&self.lay.post, &[
-            (0, BindingResource::TextureView(src)),
-            (1, BindingResource::Sampler(&self.smp)),
-            (2, BindingResource::TextureView(bloom)),
-            (3, BindingResource::TextureView(&self.targets.depth_only)),
-        ])
     }
 
     /// Bright spots spill over, in ever wider circles.
@@ -1279,12 +1288,12 @@ impl Renderer {
             p.draw(0..3, 0..1);
         };
         let n = t.bloom.len();
-        run("bright", &pipes.bright, &self.post_group(&t.resolved, &self.white), &t.bloom[0].0, LoadOp::Clear(Color::BLACK));
+        run("bright", &pipes.bright, &t.bright_bg, &t.bloom[0].0, LoadOp::Clear(Color::BLACK));
         for i in 1..n {
-            run("down", &pipes.down, &self.post_group(&t.bloom[i - 1].0, &self.white), &t.bloom[i].0, LoadOp::Clear(Color::BLACK));
+            run("down", &pipes.down, &t.down_bgs[i - 1], &t.bloom[i].0, LoadOp::Clear(Color::BLACK));
         }
         for i in (0..n - 1).rev() {
-            run("up", &pipes.up, &self.post_group(&t.bloom[i + 1].0, &self.white), &t.bloom[i].0, LoadOp::Load);
+            run("up", &pipes.up, &t.up_bgs[i], &t.bloom[i].0, LoadOp::Load);
         }
     }
 
@@ -1460,14 +1469,18 @@ fn make_shadow(g: &Gpu, q: &Quality) -> TextureView {
     view(&g.texture("shadow", &Tex::target(q.shadow, q.shadow, 1, SHADOW)))
 }
 
-fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality) -> Targets {
+fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &Sampler, white: &TextureView) -> Targets {
     let dim = |v: u32| ((v as f32 * q.scale) as u32).clamp(16, 8192);
     let size = (dim(canvas.0), dim(canvas.1));
     let half = (size.0.div_ceil(2), size.1.div_ceil(2));
-    let color = g.texture("colour", &Tex { usage: TextureUsages::RENDER_ATTACHMENT, ..Tex::target(size.0, size.1, SAMPLES, HDR) });
-    let depth = g.texture("depth", &Tex::target(size.0, size.1, SAMPLES, DEPTH));
-    let resolved = g.texture("resolved", &Tex::target(size.0, size.1, 1, HDR));
+    let color = view(&g.texture("colour", &Tex { usage: TextureUsages::RENDER_ATTACHMENT, ..Tex::target(size.0, size.1, SAMPLES, HDR) }));
+    let depth_tex = g.texture("depth", &Tex::target(size.0, size.1, SAMPLES, DEPTH));
+    let depth = view(&depth_tex);
+    let depth_only = depth_tex.create_view(&TextureViewDescriptor { aspect: TextureAspect::DepthOnly, ..Default::default() });
+    let resolved = view(&g.texture("resolved", &Tex::target(size.0, size.1, 1, HDR)));
     let ao = |l| view(&g.texture(l, &Tex::target(half.0, half.1, 1, TextureFormat::R8Unorm)));
+    let ao_a = ao("ao a");
+    let ao_b = ao("ao b");
     let mut bloom = vec![];
     let mut s = (half.0.div_ceil(2).max(16), half.1.div_ceil(2).max(16));
     for _ in 0..4 {
@@ -1477,16 +1490,22 @@ fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality) -> Targets {
         }
         s = ((s.0 / 2).max(16), (s.1 / 2).max(16));
     }
-    Targets {
-        size,
-        color: view(&color),
-        depth: view(&depth),
-        depth_only: depth.create_view(&TextureViewDescriptor { aspect: TextureAspect::DepthOnly, ..Default::default() }),
-        resolved: view(&resolved),
-        ao_a: ao("ao a"),
-        ao_b: ao("ao b"),
-        bloom,
-    }
+    let pbg = |src: &TextureView, bl: &TextureView| {
+        g.group(&lay.post, &[
+            (0, BindingResource::TextureView(src)),
+            (1, BindingResource::Sampler(smp)),
+            (2, BindingResource::TextureView(bl)),
+            (3, BindingResource::TextureView(&depth_only)),
+        ])
+    };
+    let n = bloom.len();
+    let bright_bg = pbg(&resolved, white);
+    let down_bgs = (1..n).map(|i| pbg(&bloom[i - 1].0, white)).collect();
+    let up_bgs = (0..n - 1).map(|i| pbg(&bloom[i + 1].0, white)).collect();
+    let final_bg = pbg(&resolved, &bloom[0].0);
+    let ssao_a = g.group(&lay.ssao, &[(0, BindingResource::TextureView(&depth_only)), (1, BindingResource::TextureView(white))]);
+    let ssao_b = g.group(&lay.ssao, &[(0, BindingResource::TextureView(&depth_only)), (1, BindingResource::TextureView(&ao_a))]);
+    Targets { size, color, depth, depth_only, resolved, ao_a, ao_b, bloom, ssao_a, ssao_b, bright_bg, down_bgs, up_bgs, final_bg }
 }
 
 fn make_env(g: &Gpu, m: &sky::Mood) -> (TextureView, [Vec4; 9]) {

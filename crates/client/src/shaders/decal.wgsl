@@ -42,11 +42,11 @@ fn vs_mark(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> 
 }
 @vertex
 fn vs_wide(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> COut {
-    return drape(vi, ii, 40u, 0.02);
+    return drape(vi, ii, 24u, 0.02);
 }
 @vertex
 fn vs_leaf(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> COut {
-    return drape(vi, ii, 24u, 0.022);
+    return drape(vi, ii, 8u, 0.022);
 }
 
 @fragment

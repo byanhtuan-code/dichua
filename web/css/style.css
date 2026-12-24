@@ -610,3 +610,70 @@ html, body { width: 100%; max-width: 100vw; overflow-x: hidden; -webkit-text-siz
     bottom: calc(11.0em + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* tutorial-pointer-instar */
+#steps .step-head { display: flex; align-items: center; justify-content: space-between; gap: .6em; margin-bottom: .2em; }
+#steps .step-bar { flex: 1; height: .34em; border-radius: .3em; background: rgb(0 0 0 / .45); overflow: hidden; box-shadow: inset 0 0 0 1px rgb(255 214 130 / .22); }
+#steps .step-bar i { display: block; height: 100%; background: linear-gradient(90deg, #dd9434, #ffe08c); transition: width .35s ease; }
+#steps .step-sub { margin-top: .45em; padding: .35em .55em; border-left: 2px solid var(--amber2); background: rgb(255 205 116 / .12); color: var(--honey); font-weight: 600; font-size: .92em; border-radius: 0 .35em .35em 0; }
+
+#tut-ring {
+  position: fixed;
+  z-index: 25;
+  pointer-events: none;
+  border-radius: .65em;
+  border: 2px solid var(--amber2);
+  box-shadow: 0 0 0 2px rgb(12 8 5 / .65), 0 0 16px 2px rgb(255 205 116 / .65), inset 0 0 10px rgb(255 220 130 / .35);
+  animation: tut-pulse 1.3s ease-in-out infinite;
+  transition: left .22s ease, top .22s ease, width .22s ease, height .22s ease;
+}
+#tut-ring.hex { border-radius: 50%; }
+
+#tut-arrow {
+  position: fixed;
+  z-index: 26;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25em;
+  transition: left .22s ease, top .22s ease;
+}
+#tut-arrow[data-dir=down] { transform: translate(-50%, -100%); }
+#tut-arrow[data-dir=up] { transform: translate(-50%, 0); flex-direction: column-reverse; }
+#tut-arrow[data-dir=right] { transform: translate(-100%, -50%); flex-direction: row-reverse; }
+#tut-arrow[data-dir=left] { transform: translate(0, -50%); flex-direction: row; }
+
+#tut-arrow .tut-svg {
+  width: 3.1em;
+  height: 3.1em;
+  display: block;
+  filter: drop-shadow(0 .25em .45em rgb(0 0 0 / .75)) drop-shadow(0 0 .55em rgb(255 205 116 / .8));
+}
+#tut-arrow[data-dir=up] .tut-svg { transform: rotate(180deg); }
+#tut-arrow[data-dir=right] .tut-svg { transform: rotate(-90deg); }
+#tut-arrow[data-dir=left] .tut-svg { transform: rotate(90deg); }
+
+#tut-arrow[data-dir=down] .tut-bob { animation: tut-bob-y .9s ease-in-out infinite alternate; }
+#tut-arrow[data-dir=up] .tut-bob { animation: tut-bob-y-up .9s ease-in-out infinite alternate; }
+#tut-arrow[data-dir=right] .tut-bob { animation: tut-bob-x .9s ease-in-out infinite alternate; }
+#tut-arrow[data-dir=left] .tut-bob { animation: tut-bob-x-left .9s ease-in-out infinite alternate; }
+
+#tut-arrow .tut-tag {
+  padding: .24em .68em;
+  font: 700 .88em/1.25 var(--sans);
+  color: #fff6db;
+  white-space: nowrap;
+  border-radius: .55em;
+  box-shadow: inset 0 0 0 1px rgb(255 210 120 / .65), 0 .3em 1em rgb(0 0 0 / .7);
+  text-shadow: 0 1px 2px #000;
+}
+
+@keyframes tut-pulse {
+  0%, 100% { transform: scale(1); opacity: .95; }
+  50% { transform: scale(1.06); opacity: .55; }
+}
+@keyframes tut-bob-y { from { transform: translateY(-7px); } to { transform: translateY(2px); } }
+@keyframes tut-bob-y-up { from { transform: translateY(7px); } to { transform: translateY(-2px); } }
+@keyframes tut-bob-x { from { transform: translateX(-7px); } to { transform: translateX(2px); } }
+@keyframes tut-bob-x-left { from { transform: translateX(7px); } to { transform: translateX(-2px); } }
