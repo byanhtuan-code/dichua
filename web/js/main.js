@@ -40,7 +40,7 @@ navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.u
     lastY = touch.clientY;
     if (!fast || !near) return;
     const t = e.target instanceof Element ? e.target : null;
-    if (t?.closest('#menu, #steps, #feed, dialog, input, textarea, select, a, summary')) return;
+    if (t?.closest('#menu, #steps, #feed, #say, dialog, input, textarea, select, a, summary')) return;
     e.preventDefault();
   }, { passive: false });
 
@@ -69,7 +69,7 @@ async function detectHardware() {
     const ua = navigator.userAgent || '';
     const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const isAndroid = /Android/i.test(ua);
-    const mobile = isIOS || isAndroid || matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 820 || /Mobi/i.test(ua);
+    const mobile = isIOS || isAndroid || matchMedia('(pointer: coarse)').matches || /Mobi/i.test(ua);
     const cores = navigator.hardwareConcurrency || 4;
     const ram = navigator.deviceMemory ?? null;
     let info = {}, isSoftware = false;
@@ -185,7 +185,7 @@ async function boot() {
     pause: () => game.pause(!hud.d.state.paused),
     chat: () => hud.talk(true),
     player: (i) => { const p = hud.d.score[i]; if (p && i !== me() && p.alive && hud.d.state.alive && !st.over) menu.tribute(i, p, hud.d.top.have[12] > 0); },
-    quit: async () => { wire.leave(); st.game = false; hud.root.hidden = true; steps.end(); await curtain(); menu.show('main'); },
+    quit: async () => { wire.leave(); st.game = false; hud.root.hidden = true; steps.end(); steer?.reset?.(); await curtain(); menu.show('main'); },
     save: () => save(`Trận tại ${codex.maps[mapNow()]?.name ?? 'sàn rừng'}`, `m${Date.now()}`),
     load: (m) => { game.load(m.data); game.option('speed', m.speed ?? 1.5); },
     sample: (kind) => Game.sample_map(kind),
@@ -223,7 +223,8 @@ async function boot() {
     else if (['mood', 'spiders', 'bars'].includes(k)) game.option(k, +v);
     else if (k === 'scale') scale();
   });
-  addEventListener('resize', () => { game.resize(...fit()); });
+  let resizeT = 0;
+  addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => game.resize(...fit()), 120); });
 
   // ---------------------------------------------------------- happenings
 
@@ -232,6 +233,7 @@ async function boot() {
     Object.assign(st, now0, { game: true, online, saved: performance.now(), lesson: held });
     if (watch && !online && !held && fresh) game.watch();
     hud.clear();
+    steer?.reset?.();
     hud.root.hidden = false;
     menu.show(null);
     if (online && wire.code) lastMatch.set(wire.code);

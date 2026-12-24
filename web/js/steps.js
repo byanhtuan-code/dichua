@@ -3,7 +3,12 @@
 import { $, el } from './util.js';
 import { glyph } from './icons.js';
 
-const touch = () => matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 820;
+const touch = () => matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isPlacing = (d) => Boolean(d.state?.hint) && d.state?.cursor === 'build';
+const isAttacking = (d) => Boolean(d.state?.hint) && d.state?.cursor === 'attack';
+const pickWorker = (d, label, stepTip) => (d.top?.idle ?? 0) > 0
+  ? { sel: '#mapbox [data-act="idle"]', label, tip: stepTip }
+  : { sel: null, tip: 'Không còn Kiến Thợ rảnh: hãy chạm trực tiếp vào 1 Kiến Thợ đang làm việc trên bản đồ.' };
 const hasForager = (d) => d.sel?.icon === 'u0' || d.sel?.many?.some((x) => x[1] === 0);
 const orderModeOn = (root) => $('#mob-pad', root)?.dataset.tool === 'order';
 const cardSlot = (d, act) => {
@@ -51,7 +56,7 @@ const STEPS = [
     done: (d) => (d.top?.crew?.[0] ?? 0) >= 3,
     guide: (d, root) => {
       const have = d.top?.crew?.[0] ?? 0;
-      if (!hasForager(d)) return { sel: '#mapbox [data-act="idle"]', label: `Chọn Kiến Thợ (${have}/3)`, tip: 'Bước 1/3: Chạm nút thợ rảnh để chọn Kiến Thợ.' };
+      if (!hasForager(d)) return pickWorker(d, `Chọn Kiến Thợ (${have}/3)`, 'Bước 1/3: Chạm nút thợ rảnh để chọn Kiến Thợ.');
       if (touch() && !orderModeOn(root)) return { sel: '#mob-pad [data-mob="order"]', label: 'Bật nút Lệnh', tip: 'Bước 2/3: Bật chế độ Lệnh để chạm không bị mất chọn quân.' };
       return { sel: null, tip: touch() ? `Bước 3/3: Chạm vào bông hoa rụng sáng màu gần ổ (${have}/3 thợ).` : `Chuột phải vào bông hoa rụng gần ổ (${have}/3 thợ).` };
     },
@@ -64,7 +69,7 @@ const STEPS = [
     done: (d) => (d.top?.crew?.[1] ?? 0) >= 2,
     guide: (d, root) => {
       const have = d.top?.crew?.[1] ?? 0;
-      if (!hasForager(d)) return { sel: '#mapbox [data-act="idle"]', label: `Chọn Kiến Thợ (${have}/2)`, tip: 'Bước 1/2: Chọn Kiến Thợ đang rảnh.' };
+      if (!hasForager(d)) return pickWorker(d, `Chọn Kiến Thợ (${have}/2)`, 'Bước 1/2: Chọn Kiến Thợ đang rảnh.');
       if (touch() && !orderModeOn(root)) return { sel: '#mob-pad [data-mob="order"]', label: 'Bật nút Lệnh', tip: 'Bật nút Lệnh để chạm vào bụi cỏ chính xác hơn.' };
       return { sel: null, tip: touch() ? `Chạm vào bụi cỏ cao gần ổ để cắt Sợi Cỏ (${have}/2 thợ).` : `Chuột phải vào bụi cỏ cao gần ổ (${have}/2 thợ).` };
     },
@@ -74,7 +79,7 @@ const STEPS = [
     text: () => 'Chọn Kiến Thợ → mở mục Xây: Kinh tế → chọn Buồng Ấp rồi đặt trên khoảng đất trống gần Đại Ổ Kiến.',
     done: (d, m) => (d.top?.have?.[1] ?? 0) > (m.start[1] ?? 0),
     guide: (d) => {
-      if (d.state?.cursor === 'build') {
+      if (isPlacing(d)) {
         return touch()
           ? { sel: '#mob-action [data-mobact="place"]', label: 'Căn xanh rồi bấm Đặt', tip: 'Bước 4/4: Kéo map cho bóng nhà sáng xanh rồi bấm Đặt tại đây (hoặc chạm đất).' }
           : { sel: null, tip: 'Bước 4/4: Nhấp vào khoảng đất sáng màu xanh gần ổ để đặt Buồng Ấp.' };
@@ -83,7 +88,7 @@ const STEPS = [
       if (b) return { sel: b, label: 'Chọn Buồng Ấp', tip: 'Bước 3/4: Chọn công trình Buồng Ấp.' };
       const p0 = cardSlot(d, 'page:0');
       if (p0) return { sel: p0, label: 'Mở Xây: Kinh tế', tip: 'Bước 2/4: Mở bảng công trình Kinh tế.' };
-      return { sel: '#mapbox [data-act="idle"]', label: 'Chọn Kiến Thợ', tip: 'Bước 1/4: Chọn một Kiến Thợ trước.' };
+      return pickWorker(d, 'Chọn Kiến Thợ', 'Bước 1/4: Chọn một Kiến Thợ trước.');
     },
   },
   {
@@ -91,7 +96,7 @@ const STEPS = [
     text: () => 'Xây Kho Mật ngay sát khóm hoa giúp Kiến Thợ nộp Mật Hoa nhanh hơn nhiều, đồng thời mở khóa Vườn Nấm.',
     done: (d) => (d.top?.have?.[2] ?? 0) > 0,
     guide: (d) => {
-      if (d.state?.cursor === 'build') {
+      if (isPlacing(d)) {
         return touch()
           ? { sel: '#mob-action [data-mobact="place"]', label: 'Đặt sát khóm hoa', tip: 'Bước 4/4: Căn bóng xanh sát khóm hoa rồi bấm Đặt tại đây.' }
           : { sel: null, tip: 'Bước 4/4: Đặt Kho Mật ngay sát khóm hoa để rút ngắn quãng đường.' };
@@ -108,7 +113,7 @@ const STEPS = [
     text: () => 'Mở mục Xây: Quân sự để dựng Hố Luyện Hàm. Xây xong bạn có thể huấn luyện Kiến Cắn bảo vệ đàn.',
     done: (d) => (d.top?.have?.[6] ?? 0) > 0,
     guide: (d) => {
-      if (d.state?.cursor === 'build') {
+      if (isPlacing(d)) {
         return touch()
           ? { sel: '#mob-action [data-mobact="place"]', label: 'Bấm Đặt tại đây', tip: 'Bước 4/4: Căn vị trí hướng ra ngoài căn cứ rồi bấm Đặt.' }
           : { sel: null, tip: 'Bước 4/4: Đặt Hố Luyện Hàm ở phía hướng ra ngoài căn cứ.' };
@@ -138,7 +143,7 @@ const STEPS = [
       : 'Chọn đội quân của bạn, bật lệnh Tiến công rồi chọn hướng căn cứ địch trên bản đồ để san phẳng toàn bộ công trình đối phương.',
     done: (d) => d.state?.winner != null,
     guide: (d) => {
-      if (d.state?.cursor === 'attack') return { sel: '#mapbox', label: 'Chọn hướng địch', tip: 'Chạm vào vùng tối trên bản đồ để điều quân tiến công.' };
+      if (isAttacking(d)) return { sel: '#mapbox', label: 'Chọn hướng địch', tip: 'Chạm vào vùng tối trên bản đồ để điều quân tiến công.' };
       const am = cardSlot(d, 'amove');
       if (am) return { sel: am, label: 'Lệnh Tiến công', tip: 'Bấm Tiến công để quân tự đánh mọi kẻ địch gặp trên đường.' };
       if ((d.top?.army ?? 0) > 0) {

@@ -304,7 +304,8 @@ export class Menu {
     const slide = (k, max = 1, min = 0) => el('input', { type: 'range', min, max, step: 0.05, value: settings.get(k), oninput: (e) => settings.set(k, +e.target.value) });
     const tick = (k) => el('input', { type: 'checkbox', checked: settings.get(k), onchange: (e) => settings.set(k, e.target.checked) });
     const name = el('input', { value: settings.get('name'), maxlength: 20, onchange: () => settings.set('name', name.value.trim() || settings.get('name')) });
-    const full = button(document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình', async () => { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); full.lastChild.textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình'; }, '', 'full');
+    const canFull = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+    const full = canFull ? button(document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình', async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); full.lastChild.textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình'; } catch {} }, '', 'full') : '';
     const meet = el('input', { spellcheck: false, value: settings.get('meet'), placeholder: 'example.org or 192.168.1.5:8790', onchange: () => settings.set('meet', meet.value.trim()) });
     const ice = el('textarea', { rows: 2, spellcheck: false, value: settings.get('ice'), placeholder: 'turn:example.org name password', onchange: () => settings.set('ice', ice.value) });
     return this.frame('Cài đặt', el('div.cols', {},
@@ -338,7 +339,7 @@ export class Menu {
 
   page_pause() {
     const on = this.hooks.online(), over = this.hooks.over();
-    const leave = () => this.ask(on ? 'Rời trận đấu? Máy sẽ tiếp quản đàn của bạn.' : 'Rời trận đấu? Hãy lưu trước nếu muốn chơi tiếp sau.', 'Leave', () => this.hooks.quit());
+    const leave = () => this.ask(on ? 'Rời trận đấu? Máy sẽ tiếp quản đàn của bạn.' : 'Rời trận đấu? Hãy lưu trước nếu muốn chơi tiếp sau.', 'Rời trận', () => this.hooks.quit());
     return el('section.sheet.plate.small', {}, el('h1', {}, 'INSTAR'), el('nav.stack', {},
       button(this.game.who() < 255 ? 'Quay lại trận' : 'Tiếp tục xem', () => this.hooks.resume(), '.gold'),
       !on && !over ? button('Lưu trận', async () => { await this.hooks.save(); this.trouble('Đã lưu.'); }) : '',

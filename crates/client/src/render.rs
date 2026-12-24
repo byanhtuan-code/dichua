@@ -399,6 +399,7 @@ pub struct Renderer {
     shadow: TextureView,
     white: TextureView,
     flat_n: TextureView,
+    blank_arr: TextureView,
     ground_c: Option<Texture>,
     ground_n: Option<Texture>,
     ground_id: Texture,
@@ -413,7 +414,7 @@ pub struct Renderer {
     ground_bg: BindGroup,
     mote_bg: BindGroup,
     bar_bg: BindGroup,
-    decal_bgs: Option<[BindGroup; 3]>,
+    decal_bgs: [BindGroup; 3],
     pub land: Option<Land>,
     clutter: Option<Clutter>,
     pub models: Vec<Model>,
@@ -554,12 +555,19 @@ impl Renderer {
         });
         let arr = |t: &Texture| t.create_view(&TextureViewDescriptor { dimension: Some(D::D2Array), ..Default::default() });
         let blank = one(TextureFormat::Rgba8Unorm, [90, 70, 50, 128], 2);
+        let blank_arr = arr(&blank);
         let ground_bg = gpu.group(&lay.ground, &[
-            (0, BindingResource::TextureView(&arr(&blank))),
-            (1, BindingResource::TextureView(&arr(&blank))),
+            (0, BindingResource::TextureView(&blank_arr)),
+            (1, BindingResource::TextureView(&blank_arr)),
             (2, BindingResource::TextureView(&view(&ground_id))),
             (3, chunk_buf.buf.as_entire_binding()),
         ]);
+        let mk_decal = |b: &Pool| gpu.group(&lay.decal, &[
+            (0, b.buf.as_entire_binding()),
+            (1, BindingResource::TextureView(&blank_arr)),
+            (2, BindingResource::TextureView(&blank_arr)),
+        ]);
+        let decal_bgs = [mk_decal(&leaf_buf), mk_decal(&mark_buf), mk_decal(&wide_buf)];
         let r = Renderer {
             load: Arc::default(),
             quality,
@@ -586,6 +594,7 @@ impl Renderer {
             shadow,
             white,
             flat_n,
+            blank_arr,
             ground_c: None,
             ground_n: None,
             ground_id,
@@ -600,7 +609,7 @@ impl Renderer {
             ground_bg,
             mote_bg,
             bar_bg,
-            decal_bgs: None,
+            decal_bgs,
             land: None,
             clutter: None,
             models: vec![],
@@ -765,17 +774,19 @@ impl Renderer {
     }
 
     fn bind_decals(&mut self) {
-        let (Some(c), Some(n)) = (&self.leaf_c, &self.leaf_n) else { return };
         let arr = |t: &Texture| t.create_view(&TextureViewDescriptor { dimension: Some(TextureViewDimension::D2Array), ..Default::default() });
-        let (cv, nv) = (arr(c), arr(n));
+        let cv = self.leaf_c.as_ref().map(arr);
+        let nv = self.leaf_n.as_ref().map(arr);
+        let c = cv.as_ref().unwrap_or(&self.blank_arr);
+        let n = nv.as_ref().unwrap_or(&self.blank_arr);
         let mk = |b: &Pool| {
             self.gpu.group(&self.lay.decal, &[
                 (0, b.buf.as_entire_binding()),
-                (1, BindingResource::TextureView(&cv)),
-                (2, BindingResource::TextureView(&nv)),
+                (1, BindingResource::TextureView(c)),
+                (2, BindingResource::TextureView(n)),
             ])
         };
-        self.decal_bgs = Some([mk(&self.leaf_buf), mk(&self.mark_buf), mk(&self.wide_buf)]);
+        self.decal_bgs = [mk(&self.leaf_buf), mk(&self.mark_buf), mk(&self.wide_buf)];
     }
 
     fn bind_ground(&mut self) {
@@ -1127,10 +1138,8 @@ impl Renderer {
                 p.set_index_buffer(grid.1.slice(..), IndexFormat::Uint16);
                 p.draw_indexed(0..grid.2, 0, 0..land_count);
             }
-            if q.ssao {
-                p.set_pipeline(&pipes.pre_model);
-                self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Depth, &mut st);
-            }
+            p.set_pipeline(&pipes.pre_model);
+            self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Depth, &mut st);
         }
         if q.ssao {
             for (pipe, bg, out) in [(&pipes.ssao, &self.targets.ssao_a, &self.targets.ao_a), (&pipes.blur, &self.targets.ssao_b, &self.targets.ao_b)] {
@@ -1163,13 +1172,6 @@ impl Renderer {
             if let Some(f) = &self.film {
                 f.backdrop(&mut p);
             }
-            if land_count > 0 {
-                p.set_pipeline(&pipes.ground);
-                p.set_bind_group(1, &self.ground_bg, &[]);
-                p.set_index_buffer(grid.1.slice(..), IndexFormat::Uint16);
-                p.draw_indexed(0..grid.2, 0, 0..land_count);
-                st.tris += grid.2 / 3 * land_count;
-            }
             p.set_pipeline(&pipes.model);
             self.models_pass(&mut p, &draws[Pass::Solid as usize], 0, &mut st);
             p.set_stencil_reference(1);
@@ -1177,14 +1179,19 @@ impl Renderer {
             p.set_stencil_reference(0);
             p.set_pipeline(&pipes.cut);
             self.models_pass(&mut p, &draws[Pass::Cut as usize], 0, &mut st);
+            if land_count > 0 {
+                p.set_pipeline(&pipes.ground);
+                p.set_bind_group(1, &self.ground_bg, &[]);
+                p.set_index_buffer(grid.1.slice(..), IndexFormat::Uint16);
+                p.draw_indexed(0..grid.2, 0, 0..land_count);
+                st.tris += grid.2 / 3 * land_count;
+            }
             // Fallen leaves lie under the loose litter.
-            if !lists.leaves.is_empty() {
-                if let Some(bgs) = &self.decal_bgs {
-                    p.set_pipeline(&pipes.leaf);
-                    p.set_bind_group(1, &self.ground_bg, &[]);
-                    p.set_bind_group(2, &bgs[0], &[]);
-                    p.draw(0..8 * 8 * 6, 0..lists.leaves.len() as u32);
-                }
+            if !lists.leaves.is_empty() && self.leaf_c.is_some() {
+                p.set_pipeline(&pipes.leaf);
+                p.set_bind_group(1, &self.ground_bg, &[]);
+                p.set_bind_group(2, &self.decal_bgs[0], &[]);
+                p.draw(0..8 * 8 * 6, 0..lists.leaves.len() as u32);
             }
             p.set_pipeline(&pipes.model);
             self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Lit, &mut st);
@@ -1195,16 +1202,14 @@ impl Renderer {
                 p.draw(0..6, land_count..land_count + water_count);
             }
             if land_count > 0 {
-                if let Some(bgs) = &self.decal_bgs {
-                    p.set_bind_group(1, &self.ground_bg, &[]);
-                    for (list, bg, pipe, n) in [(&lists.marks, &bgs[1], &pipes.mark, 8u32), (&lists.wides, &bgs[2], &pipes.wide, 24)] {
-                        if list.is_empty() {
-                            continue;
-                        }
-                        p.set_pipeline(pipe);
-                        p.set_bind_group(2, bg, &[]);
-                        p.draw(0..n * n * 6, 0..list.len() as u32);
+                p.set_bind_group(1, &self.ground_bg, &[]);
+                for (list, bg, pipe, n) in [(&lists.marks, &self.decal_bgs[1], &pipes.mark, 8u32), (&lists.wides, &self.decal_bgs[2], &pipes.wide, 24)] {
+                    if list.is_empty() {
+                        continue;
                     }
+                    p.set_pipeline(pipe);
+                    p.set_bind_group(2, bg, &[]);
+                    p.draw(0..n * n * 6, 0..list.len() as u32);
                 }
             }
             p.set_stencil_reference(0);
@@ -1478,7 +1483,8 @@ fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &S
     let depth = view(&depth_tex);
     let depth_only = depth_tex.create_view(&TextureViewDescriptor { aspect: TextureAspect::DepthOnly, ..Default::default() });
     let resolved = view(&g.texture("resolved", &Tex::target(size.0, size.1, 1, HDR)));
-    let ao = |l| view(&g.texture(l, &Tex::target(half.0, half.1, 1, TextureFormat::R8Unorm)));
+    let ao_sz = if q.ssao { half } else { (1, 1) };
+    let ao = |l| view(&g.texture(l, &Tex::target(ao_sz.0, ao_sz.1, 1, TextureFormat::R8Unorm)));
     let ao_a = ao("ao a");
     let ao_b = ao("ao b");
     let mut bloom = vec![];

@@ -331,6 +331,7 @@ impl Scene {
             ((1.0 - best / 3.6).max(0.0) * 255.0) as u8
         };
         self.wet = (0..w.map.h).flat_map(|y| (0..w.map.w).map(move |x| (x, y))).map(|(x, y)| wetness(x, y)).collect();
+        for (i, &wt) in self.wet.iter().enumerate() { self.fog_px[i * 4 + 3] = wt; }
     }
 
     // ------------------------------------------------------------ events

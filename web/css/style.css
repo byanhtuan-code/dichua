@@ -694,15 +694,15 @@ html, body { width: 100%; max-width: 100vw; overflow-x: hidden; -webkit-text-siz
     gap: .5em;
     position: fixed;
     right: calc(.5em + env(safe-area-inset-right, 0px));
-    top: 46%;
+    top: 41%;
     transform: translateY(-50%);
     z-index: 12;
     pointer-events: auto;
     touch-action: none;
   }
   #mob-pad button {
-    width: 4.1em;
-    height: 4.1em;
+    width: 3.75em;
+    height: 3.75em;
     border-radius: .9em;
     border: 1px solid rgb(255 210 125 / .38);
     background: linear-gradient(180deg, rgb(42 29 18 / .9), rgb(22 14 8 / .92));
@@ -743,7 +743,7 @@ html, body { width: 100%; max-width: 100vw; overflow-x: hidden; -webkit-text-siz
     gap: .55em;
     position: fixed;
     left: 50%;
-    top: calc(7.3em + env(safe-area-inset-top, 0px));
+    bottom: calc(21.6em + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
     z-index: 15;
     padding: .42em .7em;
@@ -770,7 +770,7 @@ html, body { width: 100%; max-width: 100vw; overflow-x: hidden; -webkit-text-siz
   }
   #mob-pad button { width: 3.85em; height: 3.55em; }
   #mob-action {
-    top: calc(3.75em + env(safe-area-inset-top, 0px));
+    bottom: calc(15.2em + env(safe-area-inset-bottom, 0px));
   }
 }
 

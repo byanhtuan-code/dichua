@@ -808,6 +808,41 @@ impl Ui {
             h.cam.look(self.center_of(&h.s.w, id));
         }
     }
+    pub fn screen_army(&mut self, h: &mut Hands) {
+        let me = h.s.me;
+        let mut ids: Vec<Eid> = h
+            .scene
+            .picks
+            .iter()
+            .filter(|p| self.on_screen(h, p.at))
+            .map(|p| p.id)
+            .filter(|i| h.s.w.units.get(*i).is_some_and(|u| u.owner == me && u.kind.is_military() && u.inside.is_none()))
+            .collect();
+        ids.sort_unstable();
+        ids.dedup();
+        if ids.is_empty() {
+            let has_any = h.s.w.owned(me).any(|u| u.kind.is_military() && u.inside.is_none());
+            self.note(
+                if has_any {
+                    "Không có quân chiến đấu trong khung hình. Bấm nút Quân rảnh trên bản đồ để nhảy tới."
+                } else {
+                    "Bạn chưa có quân chiến đấu. Hãy xây Hố Luyện Hàm để chiêu mộ."
+                },
+                "warn",
+                None,
+            );
+            Self::say(h, "error", 0.4);
+            return;
+        }
+        ids.sort_by_key(|i| h.s.w.units.get(*i).map_or(0, |u| rank(u.kind)));
+        self.set_sel(h, ids, true);
+    }
+    pub fn clear_sel(&mut self, h: &mut Hands) {
+        self.press = None;
+        self.mode = Mode::Normal;
+        self.page = None;
+        self.set_sel(h, vec![], false);
+    }
 
     // ------------------------------------------------------------ actions
 
@@ -1356,7 +1391,7 @@ impl Ui {
                 }
             }
             Event::PopCapped { owner } if ours(*owner) => self.note("Cần xây thêm Buồng Ấp để tăng chỗ trú.", "warn", None),
-            Event::BadPlace { owner } if ours(*owner) => self.note("Nothing can be built there.", "warn", None),
+            Event::BadPlace { owner } if ours(*owner) => self.note("Không thể xây ở vị trí đó.", "warn", None),
             Event::CannotAfford { owner, res } if ours(*owner) => self.note(format!("Không đủ {}.", res.name().to_lowercase()), "warn", None),
             Event::HeartTaken { owner, pos } => {
                 let t = if ours(*owner) { "Đom Đóm Pháp Sư phe ta đã nhặt Trái Tim Hổ Phách.".into() } else { format!("{} đã nhặt Trái Tim Hổ Phách.", name(*owner)) };

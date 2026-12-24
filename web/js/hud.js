@@ -382,7 +382,7 @@ export class Hud {
       if (e.button === 2) { this.game.map_order(x, y, false, mods(e)); return; }
       if (e.button || this.game.map_order(x, y, true, mods(e))) return;
       held = true;
-      c.setPointerCapture(e.pointerId);
+      try { c.setPointerCapture(e.pointerId); } catch {}
       this.game.look(x, y);
     });
     c.addEventListener('pointermove', (e) => { if (held) this.game.look(...at(e)); });
@@ -411,7 +411,7 @@ export class Hud {
     g.beginPath();
     for (let i = 0; i < 8; i += 2) g.lineTo(o[i], o[i + 1]);
     g.closePath();
-    g.lineWidth = (devicePixelRatio * 1.4) / (k * Math.SQRT2);
+    g.lineWidth = (Math.min(devicePixelRatio || 1, 2) * 1.4) / (k * Math.SQRT2);
     g.strokeStyle = 'rgb(255 244 214 / .85)';
     g.stroke();
     const real = performance.now();

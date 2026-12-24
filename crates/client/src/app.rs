@@ -682,6 +682,8 @@ impl Game {
             "army" => ui.next_army(h, mods),
             "home" => ui.home(h),
             "ping" => ui.mode = crate::ui::Mode::Ping,
+            "screen_army" => ui.screen_army(h),
+            "clear_sel" => ui.clear_sel(h),
             _ => ui.act(h, id, mods),
         });
     }

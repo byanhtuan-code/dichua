@@ -77,7 +77,7 @@ fn sun_shadow(p: vec3f, n: vec3f, px: vec2f) -> f32 {
         let r = sqrt((f32(i) + 0.5) / 6.0);
         let th = f32(i) * 2.39996;
         let o = rot * vec2f(cos(th), sin(th)) * r * search;
-        let d = textureLoad(shadow_map, vec2i((uv + o) * size), 0);
+        let d = textureLoad(shadow_map, clamp(vec2i((uv + o) * size), vec2i(0), vec2i(i32(size) - 1)), 0);
         if (d < c.z) { sum += d; hits += 1.0; }
     }
     if (hits < 0.5) { return 1.0; }

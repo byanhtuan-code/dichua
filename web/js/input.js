@@ -13,14 +13,16 @@ const MOB_ICONS = {
 export function wireInput({ canvas, game, hud, menu, hooks }) {
   const active = () => !menu.name && hooks.inGame();
   const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? '');
-  const isTouchDevice = () => matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 820;
+  const isTouchDevice = () => matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const specialMode = () => Boolean(hud.d?.state?.hint);
+  const isPlacing = () => specialMode() && hud.d?.state?.cursor === 'build';
   const held = new Set();
   let edge = [0, 0], grab = null;
 
   // ---------------------------------------------------------- mobile HUD controls
 
   let touchTool = null; // null (thong minh) | 'box' (quet chon) | 'order' (ra lenh chuot phai)
-  let lastCursor = '', lastSelFlag = false, lastMobSync = 0;
+  let lastKey = '', lastMobSync = 0;
 
   const ripple = (x, y, kind = 'tap') => {
     const r = el(`div.touch-ripple.${kind}`, { style: { left: `${x}px`, top: `${y}px` } });
@@ -41,53 +43,13 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
   const clearSelection = () => {
     setTouchTool(null);
     game.pointer(4, 0, 0, 0);
-    const cur = hud.d?.state?.cursor;
-    if (cur) {
-      game.pointer(3, 0, 0, 0);
-      game.key('Escape', 0);
-      return;
-    }
-    const handled = game.key('Escape', 0);
-    if (!handled && hud.d?.sel) {
-      // Fallback bo chon bang click vao goc mep ngoai
-      game.pointer(1, 2, 2, 0);
-      game.pointer(2, 2, 2, 0);
-    }
+    game.act('clear_sel', 0);
   };
 
   const selectScreenArmy = () => {
     setTouchTool(null);
     game.pointer(4, 0, 0, 0);
-    if (hud.d?.state?.cursor) {
-      game.pointer(3, 0, 0, 0);
-      game.key('Escape', 0);
-    }
-    const m = 8;
-    game.pointer(1, m, m, 0);
-    game.pointer(0, innerWidth - m, innerHeight - m, 0);
-    game.pointer(2, innerWidth - m, innerHeight - m, 0);
-
-    // Kiem tra sau 1 frame de dam bao chi giu quan chien dau (khong keo nham Kien Tho)
-    requestAnimationFrame(() => {
-      const sel = hud.d?.sel;
-      const onlyWorkers = sel && (sel.icon === 'u0' || (Array.isArray(sel.many) && sel.many.length > 0 && sel.many.every((x) => x[1] === 0)));
-      const isBuilding = sel && /^b\d+/.test(sel.icon ?? '');
-      if (!sel || onlyWorkers || isBuilding) {
-        if (onlyWorkers || isBuilding) {
-          if (!game.key('Escape', 0)) {
-            game.pointer(1, 2, 2, 0);
-            game.pointer(2, 2, 2, 0);
-          }
-        }
-        const totalArmy = hud.d?.top?.army ?? 0;
-        hud.note?.({
-          text: totalArmy > 0
-            ? 'Không có quân chiến đấu trong khung hình. Bấm nút Quân rảnh trên bản đồ để nhảy tới.'
-            : 'Bạn chưa có quân chiến đấu. Hãy xây Hố Luyện Hàm để chiêu mộ.',
-          kind: 'warn',
-        });
-      }
-    });
+    game.act('screen_army', 0);
   };
 
   const mobPad = el('div', { id: 'mob-pad', class: 'mob-only-ctrl' },
@@ -140,29 +102,33 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
   const syncMobileUi = (now) => {
     if (now - lastMobSync < 120) return;
     lastMobSync = now;
+    const hint = hud.d?.state?.hint || '';
     const cur = hud.d?.state?.cursor || '';
     const hasSel = !!hud.d?.sel;
-    if (cur !== lastCursor || hasSel !== lastSelFlag) {
-      lastCursor = cur;
-      lastSelFlag = hasSel;
-      const clearBtn = $('[data-mob="clear"]', mobPad);
-      if (clearBtn) clearBtn.classList.toggle('lit', hasSel || !!cur || !!touchTool);
-      const orderBtn = $('[data-mob="order"]', mobPad);
-      if (orderBtn) orderBtn.classList.toggle('ready', hasSel && !cur);
+    if (!hasSel && touchTool === 'order') setTouchTool(null);
 
-      if (isTouchDevice() && (cur === 'build' || cur === 'attack' || cur === 'ping')) {
-        mobAction.hidden = false;
-        mobActPlace.hidden = cur !== 'build';
-        mobActMsg.textContent = cur === 'build'
-          ? 'Kéo bản đồ căn vị trí xanh rồi bấm Đặt, hoặc chạm đất'
-          : cur === 'attack' ? 'Chạm điểm tiến công trên bản đồ' : 'Chạm vị trí muốn đánh dấu';
-        if (cur === 'build') {
-          const [cx, cy] = buildCenter();
-          game.pointer(0, cx, cy, 0);
-        }
-      } else {
-        mobAction.hidden = true;
+    const key = `${hint}|${cur}|${hasSel}|${touchTool ?? ''}`;
+    if (key === lastKey) return;
+    lastKey = key;
+
+    const clearBtn = $('[data-mob="clear"]', mobPad);
+    if (clearBtn) clearBtn.classList.toggle('lit', hasSel || !!hint || !!touchTool);
+    const orderBtn = $('[data-mob="order"]', mobPad);
+    if (orderBtn) orderBtn.classList.toggle('ready', hasSel && !hint);
+
+    if (isTouchDevice() && hint) {
+      const placing = cur === 'build';
+      mobAction.hidden = false;
+      mobActPlace.hidden = !placing;
+      mobActMsg.textContent = placing
+        ? 'Kéo bản đồ căn bóng xanh rồi bấm Đặt, hoặc chạm đất'
+        : hint;
+      if (placing) {
+        const [cx, cy] = buildCenter();
+        game.pointer(0, cx, cy, 0);
       }
+    } else {
+      mobAction.hidden = true;
     }
   };
 
@@ -260,7 +226,8 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
     fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
     clearTimeout(press);
     if (fingers.size === 1) {
-      if (touchTool === 'box') {
+      const armed = specialMode();
+      if (touchTool === 'box' && !armed) {
         mode = 'box';
         navigator.vibrate?.(10);
         ripple(e.clientX, e.clientY, 'box');
@@ -268,13 +235,15 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
         return;
       }
       mode = 'tap';
-      press = setTimeout(() => {
-        if (mode !== 'tap') return;
-        mode = 'box';
-        navigator.vibrate?.(12);
-        ripple(e.clientX, e.clientY, 'box');
-        game.pointer(1, e.clientX, e.clientY, 0);
-      }, 240);
+      if (!armed) {
+        press = setTimeout(() => {
+          if (mode !== 'tap') return;
+          mode = 'box';
+          navigator.vibrate?.(12);
+          ripple(e.clientX, e.clientY, 'box');
+          game.pointer(1, e.clientX, e.clientY, 0);
+        }, 280);
+      }
     } else {
       if (mode === 'box') game.pointer(4, 0, 0, 0);
       mode = 'pinch';
@@ -291,13 +260,13 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
     if (mode === 'box') { game.pointer(0, f.x, f.y, 0); return; }
     if (mode === 'pan' || mode === 'pinch') {
       const now = mid();
-      const base = Math.max(360, Math.min(innerWidth, innerHeight));
+      const base = Math.max(360, innerHeight);
       game.pan(-(now.x - before.x) / base, (now.y - before.y) / base);
       if (fingers.size > 1) {
         const g = gap();
         if (g > 10 && spread > 10) game.zoom(Math.log(g / spread) * 0.45, now.x, now.y);
         spread = Math.max(g, 10);
-      } else if (hud.d?.state?.cursor === 'build') {
+      } else if (isPlacing()) {
         const [cx, cy] = buildCenter();
         game.pointer(0, cx, cy, 0);
       }
@@ -310,13 +279,14 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
     clearTimeout(press);
     if (!f) return;
     if (!cancelled && mode === 'tap') {
-      const cur = hud.d?.state?.cursor;
+      const armed = specialMode();
       const nowT = performance.now();
-      const dbl = !cur && touchTool !== 'order' && (nowT - lastTap.t < 300) && Math.hypot(f.x - lastTap.x, f.y - lastTap.y) < 34;
+      const dbl = !armed && touchTool !== 'order' && (nowT - lastTap.t < 300) && Math.hypot(f.x - lastTap.x, f.y - lastTap.y) < 34;
 
-      if (cur === 'build' || cur === 'attack' || cur === 'ping') {
+      if (armed) {
         game.pointer(0, f.x, f.y, 0);
-        game.pointer(5, f.x, f.y, 0);
+        game.pointer(1, f.x, f.y, 0);
+        game.pointer(2, f.x, f.y, 0);
         ripple(f.x, f.y, 'order');
       } else if (touchTool === 'order') {
         game.pointer(0, f.x, f.y, 0);
@@ -341,8 +311,7 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
     mode = fingers.size === 1 ? 'pan' : fingers.size ? mode : null;
   }
 
-  /** Every picture: keep scrolling while a key or an edge is held, plus sync mobile controls. */
-  return () => {
+  const steer = () => {
     if (!active()) {
       game.scroll(0, 0);
       mobAction.hidden = true;
@@ -354,4 +323,6 @@ export function wireInput({ canvas, game, hud, menu, hooks }) {
     const v = 1.15 * settings.get('pace') * (x && y ? 0.75 : 1);
     game.scroll(x * v, y * v);
   };
+  steer.reset = () => { setTouchTool(null); lastKey = ''; mobAction.hidden = true; };
+  return steer;
 }
