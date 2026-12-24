@@ -350,12 +350,14 @@ export class Menu {
     const panes = [
       ['Đồ họa', () => [
         row('Chất lượng', choice('quality', [[-1, 'Tự động'], [0, 'Thấp'], [1, 'Trung bình'], [2, 'Cao'], [3, 'Tối đa']]), this.hooks.hw?.(), '.stack-mob'),
+        row('Độ phân giải', choice('res', [[0, 'Tự động (tối ưu theo máy)'], [1, 'Ưu tiên mượt'], [2, 'Cân bằng & nét'], [3, 'Siêu nét (Native)']]), 'Chỉnh độ nét hiển thị 3D trên màn hình', '.stack-mob'),
         row('Độ nét bề mặt', choice('textures', [[-1, 'Tự động'], [0, 'Đầy đủ (nặng VRAM)'], [1024, 'Nét vừa (1024px)'], [512, 'Nhẹ & nét (512px)'], [256, 'Rất nhẹ (256px)']]), 'Có hiệu lực sau khi tải lại trang', '.stack-mob'),
         row('Ánh sáng', choice('mood', this.codex.moods.map((m, i) => [i, m])), '', '.stack-mob'),
         row('Cỡ giao diện HUD', seg('scale', [[0.8, '80%'], [0.9, '90%'], [1, '100%'], [1.15, '115%'], [1.3, '130%']]), 'Chỉnh cỡ thanh tài nguyên, bản đồ và bảng lệnh trong trận', '.stack-mob'),
         row('Luôn hiện thanh máu', tick('bars'), 'Hiện thanh máu trên mọi đơn vị và công trình', '.tog', true),
         row('Hiện bộ đếm FPS & GPU', tick('fps'), 'Theo dõi độ mượt và thời gian xử lý GPU góc màn hình', '.tog', true),
         row('Hiển thị nhện thật', tick('spiders'), 'Tắt để thay bằng mô hình bọ thân thiện hơn', '.tog', true),
+        row('Hiệu chỉnh tự động', button('Đo lại cấu hình máy', () => { this.hooks.recalibrate?.(); this.show('settings'); this.trouble('Đang tự đo lại độ nét tối ưu cho thiết bị…'); }), 'Xóa hồ sơ tự động cũ để game tự đo lại từ đầu', '.act-row'),
         full ? row('Chế độ màn hình', full, '', '.act-row') : '',
       ]],
       ['Âm thanh', () => [
@@ -392,11 +394,12 @@ export class Menu {
       'Khôi phục',
       () => {
         const def = {
-          quality: -1, textures: -1, mood: 0, spiders: true, bars: false, fps: false,
+          quality: -1, res: 0, textures: -1, mood: 0, spiders: true, bars: false, fps: false,
           scale: 1, edge: true, pace: 1, sound: 0.8, music: 0.5, nature: 0.7,
           pointer: 'amber', pointersize: 1,
         };
         for (const [k, v] of Object.entries(def)) settings.set(k, v);
+        this.hooks.recalibrate?.();
         this.show('settings');
         this.trouble('Đã khôi phục cài đặt mặc định.');
       },

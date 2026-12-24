@@ -132,7 +132,7 @@ pub struct Quality {
 impl Quality {
     pub fn preset(i: usize) -> Quality {
         match i {
-            0 => Quality { scale: 0.85, shadow: 768, ssao: false, high: false, clutter: 0.20, dof: false },
+            0 => Quality { scale: 1.0, shadow: 768, ssao: false, high: false, clutter: 0.20, dof: false },
             1 => Quality { scale: 1.0, shadow: 1024, ssao: false, high: false, clutter: 0.35, dof: false },
             2 => Quality { scale: 1.0, shadow: 1280, ssao: false, high: true, clutter: 0.45, dof: false },
             _ => Quality { scale: 1.0, shadow: 2048, ssao: true, high: true, clutter: 0.85, dof: true },

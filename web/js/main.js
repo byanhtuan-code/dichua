@@ -53,6 +53,21 @@ navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.u
 })();
 // lock-mobile-zoom-end
 
+const PERF_KEY = 'instar.perf.v2';
+const readPerf = (sig) => {
+  try {
+    const v = JSON.parse(localStorage.getItem(PERF_KEY) || 'null');
+    if (v && v.sig === sig && Date.now() - (v.at || 0) < 30 * 864e5) return v;
+  } catch {}
+  return null;
+};
+const savePerf = (data) => {
+  try { localStorage.setItem(PERF_KEY, JSON.stringify({ ...data, at: Date.now() })); } catch {}
+};
+const clearPerf = () => {
+  try { localStorage.removeItem(PERF_KEY); } catch {}
+};
+
 const fail = (title, text) => {
   veil.hidden = false;
   veil.classList.remove('gone');
@@ -68,52 +83,77 @@ async function detectHardware() {
   try {
     const ua = navigator.userAgent || '';
     const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isIPad = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) >= 700);
     const isAndroid = /Android/i.test(ua);
+    const isMac = /Macintosh|Mac OS X/i.test(ua) && !isIOS;
     const mobile = isIOS || isAndroid || matchMedia('(pointer: coarse)').matches || /Mobi/i.test(ua);
     const cores = navigator.hardwareConcurrency || 4;
     const ram = navigator.deviceMemory ?? null;
-    let info = {}, isSoftware = false;
+    const screenDpr = Math.max(1, devicePixelRatio || 1);
+    const minSide = Math.min(screen.width || innerWidth, screen.height || innerHeight);
+    const maxSide = Math.max(screen.width || innerWidth, screen.height || innerHeight);
+
+    let info = {}, isSoftware = false, maxBuf = 0, hasF16 = false;
     try {
       const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
       isSoftware = !!adapter?.isFallbackAdapter;
       info = adapter?.info ?? (await adapter?.requestAdapterInfo?.().catch(() => null)) ?? {};
+      maxBuf = adapter?.limits?.maxBufferSize ?? 0;
+      hasF16 = !!adapter?.features?.has?.('shader-f16');
     } catch { /* fallback */ }
 
     const raw = [info.vendor, info.device, info.description, info.architecture].filter(Boolean).join(' ').trim();
     const s = raw.toLowerCase().replace(/\(tm\)|\(r\)|®|™/g, ' ').replace(/\s+/g, ' ');
-    isSoftware ||= /swiftshader|llvmpipe|basic render|software|lavapipe/.test(s);
+    isSoftware ||= /swiftshader|llvmpipe|basic render|microsoft basic|software|lavapipe/.test(s);
+    const maskedGpu = !s || /^(apple|qualcomm|arm|google|angle|vulkan|metal|d3d12|unknown)(\s+gpu)?$/.test(s);
 
-    const pcStrong = /rtx\s*(20|30|40|50|60)|rx\s*(6[6-9]|7[6-9]|8[0-9]|9[0-9])|radeon\s*pro|apple\s*m[1-9]|gtx\s*(10[78]|166)|arc\s*a7|b580/.test(s);
-    const pcMid = /gtx|rtx|rx\s*[4567]|radeon|geforce|arc\s*a[35]|iris\s*xe/.test(s);
-    const pcWeak = /uhd|hd\s*graphics|vega\s*[368]/.test(s);
+    const pcStrong = /rtx\s*(20|30|40|50|60|a\d)|rx\s*(6[6-9]|7[0-9]|8[0-9]|9[0-9])|radeon\s*pro|apple\s*m[1-9]|gtx\s*(10[78]|16[56])|arc\s*(a7|b5|b7)|quadro\s*rtx/.test(s);
+    const pcMid = /gtx|rtx|rx\s*[4567]|radeon\s*(680m|760m|780m|880m|890m)?|geforce|arc\s*a[35]|iris\s*xe|apple/.test(s);
+    const pcWeak = /uhd|hd\s*graphics|vega\s*[368]|mx\s*[123]\d\d/.test(s);
 
-    const androidHigh = /adreno\s*(7[4-9]\d|8\d\d|9\d\d)|immortalis|mali-g(72\d|9\d\d)|xclipse\s*(9[4-9]\d)/.test(s);
-    const androidMid = /adreno\s*(6[5-9]\d|7[1-3]\d)|mali-g(61[05]|62\d|71\d|7[7-9])|xclipse\s*(920|5[3-9]\d)/.test(s);
-    const androidWeak = /adreno\s*([345]\d\d|6[0-4]\d)|mali-g(5\d|68)|mali-t|powervr/.test(s);
+    const androidHigh = /adreno\s*(7[3-9]\d|8\d\d|9\d\d)|immortalis|mali-g(72\d|9\d\d)|xclipse\s*(9[4-9]\d)|maleoon\s*(9[1-9]\d)/.test(s);
+    const androidMid = /adreno\s*(6[4-9]\d|7[0-2]\d)|mali-g(61[05]|62\d|71[05]|7[6-9])|xclipse\s*(920|5[3-9]\d)|maleoon/.test(s);
+    const androidWeak = /adreno\s*([345]\d\d|6[0-3]\d)|mali-g(31|42|5\d|68)|mali-t|powervr/.test(s);
 
     let tier = 1;
     if (isSoftware) {
       tier = 0;
     } else if (isIOS) {
-      const highIOS = (devicePixelRatio || 1) >= 3 || Math.max(screen.width, screen.height) >= 840;
+      // Safari WebGPU chi chay tren Apple Silicon doi moi -> 1x MSAA chay muot muc Cao (tier 2)
+      const highIOS = isIPad || screenDpr >= 3 || maxSide >= 812 || hasF16;
       tier = highIOS ? 2 : 1;
     } else if (isAndroid) {
-      if (androidHigh && (ram === null || ram >= 8)) tier = 2;
-      else if (androidMid || (!androidWeak && ram !== null && ram >= 8 && cores >= 8)) tier = 1;
-      else tier = 0;
+      if (androidHigh && (ram === null || ram >= 6)) tier = 2;
+      else if (androidWeak || (ram !== null && ram <= 4)) tier = 0;
+      else if (androidMid) tier = (ram !== null && ram >= 8 && screenDpr >= 2.5 && hasF16) ? 2 : 1;
+      else if (maskedGpu) tier = (ram !== null && ram >= 8 && cores >= 8 && screenDpr >= 2.5) ? 2 : (cores >= 6 ? 1 : 0);
+      else tier = cores >= 8 && (ram === null || ram >= 6) ? 1 : 0;
     } else if (pcStrong && (ram === null || ram >= 8)) {
       tier = 2;
-    } else if ((ram !== null && ram <= 4) || cores <= 4 || (pcWeak && !pcMid)) {
+    } else if (isMac) {
+      tier = cores >= 8 ? 2 : 1;
+    } else if ((ram !== null && ram <= 4) || (pcWeak && !pcMid)) {
       tier = 0;
+    } else if (pcMid || (cores >= 8 && (ram === null || ram >= 8) && maxBuf >= 536870912)) {
+      tier = 2;
+    } else {
+      tier = cores <= 4 ? 0 : 1;
     }
 
-    const baseDpr = [mobile ? 1.0 : 1.05, mobile ? 1.15 : 1.25, mobile ? 1.35 : 1.45, mobile ? 1.5 : 1.75][tier];
-    const maxTexture = (mobile || tier <= 1) ? 512 : 1024;
+    // Texture tu dong: 1024px (dat 2048px, model 1024px) cho iPhone & may tam trung/manh -> sac net va an toan RAM
+    const maxTexture = isSoftware ? 256
+      : (!mobile && tier >= 2 && (ram === null || ram >= 8) && (pcStrong || isMac)) ? 0
+      : (tier >= 2 || isIOS || (tier === 1 && (ram === null || ram >= 6))) ? 1024
+      : 512;
+
     const maxTier = mobile ? 2 : 3;
-    const gpuName = raw ? raw.slice(0, 38) : (isIOS ? 'Apple GPU (iOS)' : isAndroid ? 'GPU Android' : 'GPU tích hợp');
-    return { tier, maxTier, baseDpr, maxTexture, mobile, isIOS, isAndroid, gpuName, cores, ram, isSoftware };
+    const gpuName = (!maskedGpu && raw)
+      ? raw.slice(0, 38)
+      : (isIPad ? 'Apple GPU (iPad)' : isIOS ? 'Apple GPU (iPhone)' : isAndroid ? `GPU Android (${cores} nhân${ram ? ` · ${ram}GB` : ''})` : isMac ? 'Apple Silicon / Mac' : 'GPU tích hợp');
+    const sig = `${isIOS ? 'ios' : isAndroid ? 'and' : 'pc'}|${s || 'masked'}|${Math.round(minSide)}x${Math.round(maxSide)}@${screenDpr.toFixed(1)}|c${cores}|r${ram ?? 0}`;
+    return { tier, maxTier, maxTexture, mobile, isIOS, isIPad, isAndroid, gpuName, cores, ram, isSoftware, maskedGpu, sig };
   } catch {
-    return { tier: 1, maxTier: 2, baseDpr: 1.3, maxTexture: 512, mobile: true, isIOS: false, isAndroid: false, gpuName: 'GPU mặc định', cores: 4, ram: null, isSoftware: false };
+    return { tier: 1, maxTier: 2, maxTexture: 1024, mobile: true, isIOS: false, isIPad: false, isAndroid: false, gpuName: 'GPU mặc định', cores: 4, ram: null, isSoftware: false, maskedGpu: true, sig: 'fallback' };
   }
 }
 
@@ -144,14 +184,47 @@ async function boot() {
   }
   progress(0.12, 'Đang tải…');
 
-  let guess = hw.tier, resScale = 1.0, fpsNow = 60;
+  const savedCal = readPerf(hw.sig);
+  let guess = savedCal ? Math.max(0, Math.min(hw.maxTier, savedCal.tier)) : hw.tier;
+  let resScale = savedCal ? Math.max(0.76, Math.min(1.15, savedCal.resScale)) : 1.0;
+  let calState = savedCal ? 'Đã tối ưu' : 'Đang đo tự động';
+  let fpsNow = 60, curDpr = 1, curPx = [0, 0];
+  let skinsDone = false;
+
   const QNAMES = ['Thấp', 'Trung bình', 'Cao', 'Tối đa'];
   const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
-  const dprCaps = hw.mobile ? [0.95, 1.1, 1.25, 1.4] : [1.0, 1.15, 1.3, 1.55];
+
+  // Tinh DPR sac net theo ngan sach diem anh (phu hop 1x MSAA tren iPhone, Android 3x & PC 4K)
+  const computeDpr = () => {
+    const q = auto();
+    const resPreset = Number(settings.get('res') ?? 0);
+    const nativeDpr = Math.min(Math.max(1, devicePixelRatio || 1), hw.mobile ? 3.0 : 2.25);
+    const cssArea = Math.max(1, innerWidth * innerHeight);
+
+    const mobCaps = [1.45, 1.85, 2.25, 1.65];
+    const mobPx = [1_100_000, 1_550_000, 2_150_000, 1_450_000];
+    const pcCaps = [1.15, 1.45, 1.85, 1.50];
+    const pcPx = [1_650_000, 2_300_000, 3_400_000, 2_600_000];
+
+    let maxDpr = (hw.mobile ? mobCaps : pcCaps)[q] ?? 1.5;
+    let maxPx = (hw.mobile ? mobPx : pcPx)[q] ?? 1_600_000;
+
+    if (resPreset === 1) { maxDpr *= 0.78; maxPx *= 0.65; }
+    else if (resPreset === 2) { maxDpr = hw.mobile ? 1.9 : 1.5; maxPx = hw.mobile ? 1_700_000 : 2_400_000; }
+    else if (resPreset === 3) { maxDpr = hw.mobile ? 2.65 : 2.25; maxPx = hw.mobile ? 2_900_000 : 4_800_000; }
+
+    const budgetDpr = Math.sqrt(maxPx / cssArea);
+    const baseDpr = Math.min(nativeDpr, maxDpr, budgetDpr);
+    const mult = (settings.get('quality') < 0 && resPreset === 0) ? resScale : 1.0;
+    return Math.max(0.85, Math.min(nativeDpr, baseDpr * mult));
+  };
+
   const size = () => {
-    const cap = dprCaps[auto()] ?? hw.baseDpr;
-    const dpr = Math.max(0.65, Math.min(devicePixelRatio || 1, cap) * resScale);
-    return [Math.max(1, Math.round(innerWidth * dpr)), Math.max(1, Math.round(innerHeight * dpr)), innerWidth, innerHeight];
+    curDpr = computeDpr();
+    const w = Math.max(1, Math.round(innerWidth * curDpr));
+    const h = Math.max(1, Math.round(innerHeight * curDpr));
+    curPx = [w, h];
+    return [w, h, innerWidth, innerHeight];
   };
   const fit = () => { const s = size(); canvas.width = s[0]; canvas.height = s[1]; return s; };
 
@@ -180,6 +253,21 @@ async function boot() {
   const codex = JSON.parse(Game.codex());
   setStudies(codex.techs);
 
+  let last = 0, frames = 0, warm = 0, downs = 0, upStreak = 0, upMoves = 0, coolUntil = 0, beat = 0, lastBeat = 0, broken = false;
+  const dtBuf = [];
+
+  const recalibrate = () => {
+    clearPerf();
+    guess = hw.tier;
+    resScale = 1.0;
+    downs = upStreak = upMoves = warm = frames = 0;
+    dtBuf.length = 0;
+    calState = 'Đang đo tự động';
+    coolUntil = performance.now() + 1800;
+    game.resize(...fit());
+    game.option('quality', auto());
+  };
+
   const now0 = { game: false, online: false, over: false, winner: null, saved: 0, lesson: false };
   const st = { ...now0 };
   const audio = new Audio();
@@ -187,9 +275,13 @@ async function boot() {
   const sound = (k) => audio.play(k, 0.7);
   const hooks = {
     sound,
-    hw: () => settings.get('quality') < 0
-      ? `Tự chọn (ưu tiên nét): ${QNAMES[auto()]} (${Math.round(resScale * 100)}% độ phân giải · ${Math.round(fpsNow)} FPS) — ${hw.gpuName}`
-      : `Thiết bị: ${hw.gpuName} (${Math.round(fpsNow)} FPS)`,
+    recalibrate,
+    hw: () => {
+      const dim = `${curPx[0]}×${curPx[1]} · ${curDpr.toFixed(2)}×`;
+      return settings.get('quality') < 0
+        ? `${calState}: ${QNAMES[auto()]} (${dim} · ${Math.round(fpsNow)} FPS) — ${hw.gpuName}`
+        : `Đang chạy: ${QNAMES[auto()]} (${dim} · ${Math.round(fpsNow)} FPS) — ${hw.gpuName}`;
+    },
     inGame: () => st.game, online: () => st.online, over: () => st.over,
     menu: () => { if (!st.online && !hud.d.state.paused) { game.pause(true); st.held = true; } menu.show('pause'); },
     resume: () => { menu.show(null); if (st.held) { game.pause(false); st.held = false; } canvas.focus({ preventScroll: true }); },
@@ -236,14 +328,25 @@ async function boot() {
   game.option('spiders', +settings.get('spiders'));
   game.option('bars', +settings.get('bars'));
   settings.watch((k, v) => {
-    if (k === 'quality') { resScale = 1.0; game.resize(...fit()); game.option('quality', auto()); }
-    else if (['mood', 'spiders', 'bars'].includes(k)) game.option(k, +v);
+    if (k === 'quality') {
+      resScale = 1.0;
+      downs = upStreak = upMoves = warm = 0;
+      dtBuf.length = 0;
+      coolUntil = performance.now() + 2500;
+      game.resize(...fit());
+      game.option('quality', auto());
+    } else if (k === 'res') {
+      resScale = 1.0;
+      game.resize(...fit());
+    } else if (['mood', 'spiders', 'bars'].includes(k)) game.option(k, +v);
     else if (k === 'scale') scale();
     else if (k === 'pointer' || k === 'pointersize') points();
     else if (k === 'fps') { fpsBadge.hidden = !v; document.body.classList.toggle('show-fps', !!v); if (v) fpsUiAt = 0; }
   });
   let resizeT = 0;
-  addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => game.resize(...fit()), 120); });
+  const onViewport = () => { clearTimeout(resizeT); resizeT = setTimeout(() => game.resize(...fit()), 140); };
+  addEventListener('resize', onViewport);
+  addEventListener('orientationchange', onViewport);
 
   // ---------------------------------------------------------- happenings
 
@@ -257,6 +360,8 @@ async function boot() {
     menu.show(null);
     if (online && wire.code) lastMatch.set(wire.code);
     if (held) { st.lesson = false; steps.begin(); } else steps.end();
+    coolUntil = Math.max(coolUntil, performance.now() + 2000);
+    dtBuf.length = 0;
     canvas.focus({ preventScroll: true });
   };
   const happen = {
@@ -289,33 +394,76 @@ async function boot() {
     wire.flush();
   };
 
-  // ---------------------------------------------------------- time & adaptive FPS
+  // ---------------------------------------------------------- time & adaptive FPS (two-way calibration)
 
-  let last = 0, slow = 0, frames = 0, warm = 0, downs = 0, upStreak = 0, coolUntil = 0, beat = 0, lastBeat = 0, broken = false;
+  const persistCal = () => {
+    calState = 'Đã tối ưu';
+    savePerf({ sig: hw.sig, tier: guess, resScale: +resScale.toFixed(2) });
+  };
   const judge = (dt, now) => {
-    if (dt > 0 && dt < 250) fpsNow = fpsNow * 0.92 + (1000 / dt) * 0.08;
-    if (settings.get('quality') >= 0 || dt > 250 || now < coolUntil || ++warm < 20) return;
-    slow += dt; frames++;
-    if (frames < 30) return;
-    const mean = slow / frames, card = game.gpu_ms();
-    slow = frames = 0;
-    const turn = (to) => { guess = to; warm = 0; game.resize(...fit()); game.option('quality', guess); };
+    if (dt > 1 && dt < 250) fpsNow = fpsNow * 0.9 + (1000 / dt) * 0.1;
+    if (settings.get('quality') >= 0 || Number(settings.get('res') ?? 0) !== 0) return;
+    if (!skinsDone || document.hidden || (menu.name && menu.name !== 'main')) return;
+    if (dt <= 1 || dt > 250 || now < coolUntil || ++warm < 24) return;
 
-    if (mean > 24 || (card > 14 && mean > 20)) {
-      upStreak = 0; downs++; coolUntil = now + 3000;
-      if (guess > 0) turn(guess - 1);
-      else if (resScale > 0.72) { resScale = Math.max(0.72, +(resScale - 0.08).toFixed(2)); game.resize(...fit()); warm = 0; }
-    } else if (mean < 17.5 && (card === 0 || card < 7.5)) {
+    dtBuf.push(dt);
+    if (dtBuf.length < 45) return;
+    const sorted = [...dtBuf].sort((a, b) => a - b);
+    const mean = dtBuf.reduce((a, b) => a + b, 0) / dtBuf.length;
+    const p90 = sorted[Math.floor(sorted.length * 0.9)];
+    dtBuf.length = 0;
+
+    const fps = 1000 / mean;
+    const card = game.gpu_ms();
+    const apply = (nextTier, nextScale) => {
+      const tierChanged = nextTier !== guess;
+      guess = nextTier;
+      resScale = Math.max(0.76, Math.min(1.15, +nextScale.toFixed(2)));
+      warm = 0;
+      game.resize(...fit());
+      if (tierChanged) game.option('quality', guess);
+      persistCal();
+    };
+
+    // Ha em theo thu tu: giam resScale nhe truoc -> chi ha tier khi that su nang (tranh mo dot ngot)
+    if (fps < 46 || (fps < 50 && p90 > 27)) {
+      upStreak = 0;
+      downs++;
+      coolUntil = now + 5500;
+      if (resScale > 0.80) {
+        apply(guess, Math.max(0.76, resScale - 0.10));
+      } else if (guess > 0) {
+        apply(guess - 1, 0.96);
+      }
+      return;
+    }
+
+    // Tu dong day len sac net hon neu may du 56-60 FPS on dinh (ho tro may bi an ten GPU)
+    const smooth = fps >= 56 && p90 < 21.5 && (card === 0 || card < 13.5);
+    if (smooth) {
       upStreak++;
-      if (resScale < 1.0 && upStreak >= 2) {
-        resScale = Math.min(1.0, +(resScale + 0.07).toFixed(2)); game.resize(...fit()); upStreak = 0; coolUntil = now + 5000;
-      } else if (guess < hw.maxTier && downs < 2 && upStreak >= 3) {
-        turn(guess + 1); upStreak = 0; coolUntil = now + 6000;
+      if (upStreak >= 3) {
+        const allowMore = upMoves < 4 && (downs === 0 || upMoves < 2);
+        const nativeDpr = Math.min(devicePixelRatio || 1, hw.mobile ? 3.0 : 2.25);
+        if (allowMore && resScale < 1.0) {
+          upMoves++; upStreak = 0; coolUntil = now + 8000;
+          apply(guess, Math.min(1.0, resScale + 0.08));
+        } else if (allowMore && guess < hw.maxTier) {
+          upMoves++; upStreak = 0; coolUntil = now + 9000;
+          apply(guess + 1, 0.92);
+        } else if (allowMore && curDpr < nativeDpr - 0.08 && resScale < 1.12) {
+          upMoves++; upStreak = 0; coolUntil = now + 9000;
+          apply(guess, Math.min(1.12, resScale + 0.06));
+        } else if (calState !== 'Đã tối ưu') {
+          persistCal();
+        }
       }
     } else {
       upStreak = 0;
+      if (fps >= 52 && calState !== 'Đã tối ưu') persistCal();
     }
   };
+
   const tick = (now) => {
     steer();
     game.frame(now);
@@ -334,7 +482,7 @@ async function boot() {
     if (!fpsBadge.hidden && now - fpsUiAt > 350) {
       fpsUiAt = now;
       const g = game.gpu_ms();
-      fpsBadge.textContent = `${Math.round(fpsNow)} FPS${g > 0 ? ` · ${g.toFixed(1)}ms` : ''} · ${QNAMES[auto()]}`;
+      fpsBadge.textContent = `${Math.round(fpsNow)} FPS${g > 0 ? ` · ${g.toFixed(1)}ms` : ''} · ${QNAMES[auto()]} ${curDpr.toFixed(2)}×`;
     }
     const q = game.cues();
     if (q && (st.game || menu.name === 'main')) for (const [k, g, p] of JSON.parse(q)) audio.play(k, st.game ? g : g * 0.35, p);
@@ -360,7 +508,8 @@ async function boot() {
   const loop = (now) => {
     if (broken) return;
     requestAnimationFrame(loop);
-    if (menu.name && menu.name !== 'main' && !st.game) {
+    // Giam tai GPU khi dang mo bang Cai dat / Cam nang / Tam dung (offline)
+    if (menu.name && menu.name !== 'main' && (!st.game || !st.online)) {
       if (now - last < 66) return;
       last = now;
       try { tick(now); } catch (e) { console.error(e); }
@@ -398,7 +547,7 @@ async function boot() {
   stage = 'hoàn tất nạp dữ liệu';
   await Promise.all([ready, game.awake()]);
   progress(0.92, 'Đang tải… 92%');
-  await Promise.race([all, new Promise((r) => setTimeout(r, hw.mobile ? 800 : 1800))]);
+  await Promise.race([all, new Promise((r) => setTimeout(r, hw.mobile ? 900 : 1800))]);
   progress(1, 'Đang tải… 100%');
   veilDone = true;
   stage = 'mở sảnh chính';
@@ -416,14 +565,22 @@ async function boot() {
   };
   invited();
   addEventListener('hashchange', invited);
-  all.then((missing) => { if (missing.length) console.info('Not there yet:', missing.join(', ')); window.loaded = true; window.missing = missing; });
+  all.then((missing) => {
+    if (missing.length) console.info('Not there yet:', missing.join(', '));
+    skinsDone = true;
+    coolUntil = Math.max(coolUntil, performance.now() + 2500);
+    warm = 0;
+    dtBuf.length = 0;
+    window.loaded = true;
+    window.missing = missing;
+  });
 
   if (query.has('dev')) {
     let clock = performance.now();
     const step = (n = 1, ms = 16.7) => { for (let i = 0; i < n; i++) { clock = Math.max(clock + ms, 0); last = clock; tick(clock); } return game.stats(); };
     const go = (x, y, z, n = 30) => { game.look_now(x, y, z); return step(n); };
     const parade = () => { game.parade(); step(2); hud.root.hidden = true; };
-    Object.assign(window, { game, hud, menu, wire, audio, st, hw, step, go, parade });
+    Object.assign(window, { game, hud, menu, wire, audio, st, hw, step, go, parade, recalibrate });
   }
 }
 boot().catch((e) => { console.error(e); fail('Lỗi khi khởi động trò chơi.', `[${stage}] ${String(e?.message ?? e)}`); });

@@ -63,7 +63,7 @@ export function loadAll(game, wanted, { maxTexture = 0, mobile = false, progress
         game.model_texture(ids.get(name), 0, c);
         game.model_texture(ids.get(name), 1, n);
         c.close(); n.close();
-        await new Promise((r) => setTimeout(r, mobile ? 24 : 12));
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, mobile ? 36 : 16)));
       } catch (e) { missing.push(name + ' textures'); }
     }
     tickSkin();
