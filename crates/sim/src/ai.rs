@@ -985,8 +985,8 @@ impl AiState {
         w.players.iter().filter(|p| p.alive && w.hostile(p.id, self.me)).map(|p| p.id).collect()
     }
 
-    /// How attractive each trainable unit is, given what the enemy fields.
-    fn taste(&self, w: &World, c: &Census, k: UnitKind) -> i32 {
+    /// Đếm phân loại quân địch 1 lần dùng chung cho cả lượt raise().
+    fn foe_mix(&self, w: &World) -> [i32; 4] {
         let (mut inf, mut rng, mut btl, mut sie) = (0, 0, 0, 0);
         for u in w.units.iter() {
             if u.owner != GAIA && w.hostile(u.owner, self.me) {
@@ -996,6 +996,12 @@ impl AiState {
                 sie += u.kind.is(class::SIEGE) as i32;
             }
         }
+        [inf, rng, btl, sie]
+    }
+
+    /// How attractive each trainable unit is, given what the enemy fields.
+    fn taste(&self, w: &World, c: &Census, k: UnitKind, foe_mix: [i32; 4]) -> i32 {
+        let [inf, rng, btl, sie] = foe_mix;
         let have = c.total(k);
         let age = self.age(w) as i32;
         let engines = c.total(UnitKind::Roller) + c.total(UnitKind::Cicada) + c.total(UnitKind::Bombardier);
@@ -1071,6 +1077,7 @@ impl AiState {
         // Engines are dear in fibre: the other nests leave enough for the next one.
         let engines = c.total(UnitKind::Roller) + c.total(UnitKind::Cicada);
         let short = age >= 2 && c.done[BuildingKind::SiegeHollow as usize] > 0 && engines < self.engines_wanted();
+        let mut foe_mix: Option<[i32; 4]> = None;
         for (id, kind, q) in shops {
             if q >= self.pick([1, 1, 2, 3]) {
                 continue;
@@ -1088,7 +1095,8 @@ impl AiState {
                 if !self.affords(w, &w.mods(me).units[k as usize].cost, &keep) {
                     continue;
                 }
-                let t = self.taste(w, c, k) + self.rng.range(0, 8);
+                let mix = *foe_mix.get_or_insert_with(|| self.foe_mix(w));
+                let t = self.taste(w, c, k, mix) + self.rng.range(0, 8);
                 if t > 8 && best.is_none_or(|b| t > b.0) {
                     best = Some((t, k));
                 }

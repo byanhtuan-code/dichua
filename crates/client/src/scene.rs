@@ -683,7 +683,11 @@ impl Scene {
         for n in c.w.nodes.iter() {
             self.node(c, n, o);
         }
-        self.starts.retain(|(from, born), _| c.w.shots.iter().any(|s| s.blow.from == *from && s.born == *born));
+        if c.w.shots.is_empty() {
+            self.starts.clear();
+        } else if !self.starts.is_empty() && (self.starts.len() > c.w.shots.len() + 8 || self.frame % 16 == 0) {
+            self.starts.retain(|(from, born), _| c.w.shots.iter().any(|s| s.blow.from == *from && s.born == *born));
+        }
         for s in &c.w.shots {
             self.shot(c, s);
         }

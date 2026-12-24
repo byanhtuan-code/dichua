@@ -172,15 +172,7 @@ impl Model {
     }
 }
 
-struct Pipes {
-    shadow_model: RenderPipeline,
-    shadow_cut: RenderPipeline,
-    shadow_ground: RenderPipeline,
-    pre_model: RenderPipeline,
-    pre_cut: RenderPipeline,
-    pre_ground: RenderPipeline,
-    ssao: RenderPipeline,
-    blur: RenderPipeline,
+struct ScenePipes {
     ground: RenderPipeline,
     model: RenderPipeline,
     cut: RenderPipeline,
@@ -193,6 +185,19 @@ struct Pipes {
     mote: RenderPipeline,
     rain: RenderPipeline,
     splash: RenderPipeline,
+}
+
+struct Pipes {
+    shadow_model: RenderPipeline,
+    shadow_cut: RenderPipeline,
+    shadow_ground: RenderPipeline,
+    pre_model: RenderPipeline,
+    pre_cut: RenderPipeline,
+    pre_ground: RenderPipeline,
+    ssao: RenderPipeline,
+    blur: RenderPipeline,
+    scene_1x: ScenePipes,
+    scene_ms: ScenePipes,
     bright: RenderPipeline,
     down: RenderPipeline,
     up: RenderPipeline,
@@ -224,7 +229,7 @@ enum Litter {
 /// Screen-sized targets.
 struct Targets {
     size: (u32, u32),
-    color: TextureView,
+    color: Option<TextureView>,
     depth: TextureView,
     depth_only: TextureView,
     resolved: TextureView,
@@ -400,6 +405,7 @@ pub struct Renderer {
     white: TextureView,
     flat_n: TextureView,
     blank_arr: TextureView,
+    dummy_depth_ms: TextureView,
     ground_c: Option<Texture>,
     ground_n: Option<Texture>,
     ground_id: Texture,
@@ -524,7 +530,9 @@ impl Renderer {
         let ground_id = gpu.texture("ground id", &Tex::data(1, 1, 1, TextureFormat::R8Uint));
         let (smp_a, smp_b) = (smp(AddressMode::ClampToEdge, 1, None), smp(AddressMode::Repeat, 4, None));
         let smp_c = smp(AddressMode::ClampToEdge, 1, Some(CompareFunction::LessEqual));
-        let targets = make_targets(&gpu, canvas, &quality, &lay, &smp_a, &white);
+        let dummy_depth_tex = gpu.texture("depth dummy", &Tex::target(1, 1, SAMPLES, DEPTH));
+        let dummy_depth_ms = dummy_depth_tex.create_view(&TextureViewDescriptor { aspect: TextureAspect::DepthOnly, ..Default::default() });
+        let targets = make_targets(&gpu, canvas, &quality, &lay, &smp_a, &white, &dummy_depth_ms);
         let shadow = make_shadow(&gpu, &quality);
         let grids = [64u32, 32, 16].iter().map(|n| (*n, grid(&gpu, *n), n * n * 6)).collect();
         let pool = |l, c| Pool::new(&gpu, l, c);
@@ -595,6 +603,7 @@ impl Renderer {
             white,
             flat_n,
             blank_arr,
+            dummy_depth_ms,
             ground_c: None,
             ground_n: None,
             ground_id,
@@ -629,7 +638,7 @@ impl Renderer {
         if canvas != self.canvas && canvas.0 > 0 && canvas.1 > 0 {
             self.canvas = canvas;
             self.gpu.resize(canvas);
-            self.targets = make_targets(&self.gpu, canvas, &self.quality, &self.lay, &self.smp, &self.white);
+            self.targets = make_targets(&self.gpu, canvas, &self.quality, &self.lay, &self.smp, &self.white, &self.dummy_depth_ms);
             self.rebind();
         }
     }
@@ -642,7 +651,7 @@ impl Renderer {
         if old.shadow != q.shadow {
             self.shadow = make_shadow(&self.gpu, &q);
         }
-        self.targets = make_targets(&self.gpu, self.canvas, &q, &self.lay, &self.smp, &self.white);
+        self.targets = make_targets(&self.gpu, self.canvas, &q, &self.lay, &self.smp, &self.white, &self.dummy_depth_ms);
         self.rebind();
     }
 
@@ -1153,14 +1162,24 @@ impl Renderer {
             }
         }
         {
-            let mut p = enc.begin_render_pass(&RenderPassDescriptor {
-                label: Some("scene"),
-                color_attachments: &[Some(RenderPassColorAttachment {
-                    view: &self.targets.color,
+            let sp = if q.ssao { &pipes.scene_ms } else { &pipes.scene_1x };
+            let color_att = match &self.targets.color {
+                Some(ms) => RenderPassColorAttachment {
+                    view: ms,
                     depth_slice: None,
                     resolve_target: Some(&self.targets.resolved),
                     ops: Operations { load: LoadOp::Clear(Color { r: 0.004, g: 0.005, b: 0.005, a: 1.0 }), store: StoreOp::Discard },
-                })],
+                },
+                None => RenderPassColorAttachment {
+                    view: &self.targets.resolved,
+                    depth_slice: None,
+                    resolve_target: None,
+                    ops: Operations { load: LoadOp::Clear(Color { r: 0.004, g: 0.005, b: 0.005, a: 1.0 }), store: StoreOp::Store },
+                },
+            };
+            let mut p = enc.begin_render_pass(&RenderPassDescriptor {
+                label: Some("scene"),
+                color_attachments: &[Some(color_att)],
                 depth_stencil_attachment: Some(RenderPassDepthStencilAttachment {
                     view: &self.targets.depth,
                     depth_ops: Some(Operations { load: if q.ssao { LoadOp::Load } else { LoadOp::Clear(1.0) }, store: if q.dof || filming { StoreOp::Store } else { StoreOp::Discard } }),
@@ -1174,15 +1193,15 @@ impl Renderer {
             if let Some(f) = &self.film {
                 f.backdrop(&mut p);
             }
-            p.set_pipeline(&pipes.model);
+            p.set_pipeline(&sp.model);
             self.models_pass(&mut p, &draws[Pass::Solid as usize], 0, &mut st);
             p.set_stencil_reference(1);
             self.models_pass(&mut p, &draws[Pass::Unit as usize], 0, &mut st);
             p.set_stencil_reference(0);
-            p.set_pipeline(&pipes.cut);
+            p.set_pipeline(&sp.cut);
             self.models_pass(&mut p, &draws[Pass::Cut as usize], 0, &mut st);
             if land_count > 0 {
-                p.set_pipeline(&pipes.ground);
+                p.set_pipeline(&sp.ground);
                 p.set_bind_group(1, &self.ground_bg, &[]);
                 p.set_index_buffer(grid.1.slice(..), IndexFormat::Uint16);
                 p.draw_indexed(0..grid.2, 0, 0..land_count);
@@ -1190,22 +1209,22 @@ impl Renderer {
             }
             // Fallen leaves lie under the loose litter.
             if !lists.leaves.is_empty() && self.leaf_c.is_some() {
-                p.set_pipeline(&pipes.leaf);
+                p.set_pipeline(&sp.leaf);
                 p.set_bind_group(1, &self.ground_bg, &[]);
                 p.set_bind_group(2, &self.decal_bgs[0], &[]);
                 p.draw(0..4 * 4 * 6, 0..lists.leaves.len() as u32);
             }
-            p.set_pipeline(&pipes.model);
+            p.set_pipeline(&sp.model);
             self.clutter_pass(&mut p, v, &seen_chunks, zoom_in, Litter::Lit, &mut st);
             p.set_bind_group(0, &self.lit, &[]);
             if water_count > 0 {
-                p.set_pipeline(&pipes.water);
+                p.set_pipeline(&sp.water);
                 p.set_bind_group(1, &self.ground_bg, &[]);
                 p.draw(0..6, land_count..land_count + water_count);
             }
             if land_count > 0 {
                 p.set_bind_group(1, &self.ground_bg, &[]);
-                for (list, bg, pipe, n) in [(&lists.marks, &self.decal_bgs[1], &pipes.mark, 8u32), (&lists.wides, &self.decal_bgs[2], &pipes.wide, 24)] {
+                for (list, bg, pipe, n) in [(&lists.marks, &self.decal_bgs[1], &sp.mark, 8u32), (&lists.wides, &self.decal_bgs[2], &sp.wide, 24)] {
                     if list.is_empty() {
                         continue;
                     }
@@ -1216,21 +1235,21 @@ impl Renderer {
             }
             p.set_stencil_reference(0);
             if !lists.plain && (q.high || q.clutter > 0.3) {
-                p.set_pipeline(&pipes.xray);
+                p.set_pipeline(&sp.xray);
                 self.models_pass(&mut p, &draws[Pass::Unit as usize], 0, &mut st);
             }
-            p.set_pipeline(&pipes.ghost);
+            p.set_pipeline(&sp.ghost);
             self.models_pass(&mut p, &draws[Pass::Ghost as usize], 0, &mut st);
             if !lists.motes.is_empty() {
-                p.set_pipeline(&pipes.mote);
+                p.set_pipeline(&sp.mote);
                 p.set_bind_group(1, &self.mote_bg, &[]);
                 p.draw(0..6, 0..lists.motes.len() as u32);
             }
             if self.mood.rain > 0.0 && land_count > 0 {
                 let (drops, crowns) = if q.high { (1000, 280) } else { (350, 100) };
-                p.set_pipeline(&pipes.splash);
+                p.set_pipeline(&sp.splash);
                 p.draw(0..6, 0..crowns);
-                p.set_pipeline(&pipes.rain);
+                p.set_pipeline(&sp.rain);
                 p.draw(0..6, 0..drops);
             }
         }
@@ -1477,14 +1496,16 @@ fn make_shadow(g: &Gpu, q: &Quality) -> TextureView {
     view(&g.texture("shadow", &Tex::target(q.shadow, q.shadow, 1, SHADOW)))
 }
 
-fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &Sampler, white: &TextureView) -> Targets {
+fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &Sampler, white: &TextureView, dummy_depth_ms: &TextureView) -> Targets {
     let dim = |v: u32| ((v as f32 * q.scale) as u32).clamp(16, 8192);
     let size = (dim(canvas.0), dim(canvas.1));
     let half = (size.0.div_ceil(2), size.1.div_ceil(2));
-    let color = view(&g.texture("colour", &Tex { usage: TextureUsages::RENDER_ATTACHMENT, ..Tex::target(size.0, size.1, SAMPLES, HDR) }));
-    let depth_tex = g.texture("depth", &Tex::target(size.0, size.1, SAMPLES, DEPTH));
+    let samples = if q.ssao { SAMPLES } else { 1 };
+    let color = q.ssao.then(|| view(&g.texture("colour", &Tex { usage: TextureUsages::RENDER_ATTACHMENT, ..Tex::target(size.0, size.1, SAMPLES, HDR) })));
+    let depth_tex = g.texture("depth", &Tex::target(size.0, size.1, samples, DEPTH));
     let depth = view(&depth_tex);
     let depth_only = depth_tex.create_view(&TextureViewDescriptor { aspect: TextureAspect::DepthOnly, ..Default::default() });
+    let depth_ms = if q.ssao { &depth_only } else { dummy_depth_ms };
     let resolved = view(&g.texture("resolved", &Tex::target(size.0, size.1, 1, HDR)));
     let ao_sz = if q.ssao { half } else { (1, 1) };
     let ao = |l| view(&g.texture(l, &Tex::target(ao_sz.0, ao_sz.1, 1, TextureFormat::R8Unorm)));
@@ -1505,7 +1526,7 @@ fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &S
             (0, BindingResource::TextureView(src)),
             (1, BindingResource::Sampler(smp)),
             (2, BindingResource::TextureView(bl)),
-            (3, BindingResource::TextureView(&depth_only)),
+            (3, BindingResource::TextureView(depth_ms)),
         ])
     };
     let n = bloom.len();
@@ -1513,8 +1534,8 @@ fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &S
     let down_bgs = (1..n).map(|i| pbg(&bloom[i - 1].0, white)).collect();
     let up_bgs = (0..n - 1).map(|i| pbg(&bloom[i + 1].0, white)).collect();
     let final_bg = pbg(&resolved, &bloom[0].0);
-    let ssao_a = g.group(&lay.ssao, &[(0, BindingResource::TextureView(&depth_only)), (1, BindingResource::TextureView(white))]);
-    let ssao_b = g.group(&lay.ssao, &[(0, BindingResource::TextureView(&depth_only)), (1, BindingResource::TextureView(&ao_a))]);
+    let ssao_a = g.group(&lay.ssao, &[(0, BindingResource::TextureView(depth_ms)), (1, BindingResource::TextureView(white))]);
+    let ssao_b = g.group(&lay.ssao, &[(0, BindingResource::TextureView(depth_ms)), (1, BindingResource::TextureView(&ao_a))]);
     Targets { size, color, depth, depth_only, resolved, ao_a, ao_b, bloom, ssao_a, ssao_b, bright_bg, down_bgs, up_bgs, final_bg }
 }
 
@@ -1639,6 +1660,43 @@ fn build_pipes(d: &Device, format: TextureFormat, lay: &Layouts, m: &Modules) ->
         make(Spec { name, module, vs, fs, groups, mesh: false, color, depth, samples, a2c: false })
     };
     let ao = Some((TextureFormat::R8Unorm, None));
+    let make_scene = |samples: u32| {
+        let a2c = samples > 1;
+        ScenePipes {
+            ground: flat("ground", &m.ground, "vs_ground", Some("fs_ground"), lg, lit, pre(), samples),
+            model: model(
+                "model",
+                &m.model,
+                "vs_main",
+                Some("fs_main"),
+                lm,
+                lit,
+                Some(depth(DEPTH, true, CompareFunction::LessEqual, stamp(StencilOperation::Replace, CompareFunction::Always))),
+                samples,
+                a2c,
+            ),
+            cut: model("model cut", &m.model, "vs_main", Some("fs_cut"), lm, lit, pre(), samples, a2c),
+            xray: model(
+                "x-ray",
+                &m.model,
+                "vs_main",
+                Some("fs_xray"),
+                lm,
+                over,
+                Some(depth(DEPTH, false, CompareFunction::Greater, stamp(StencilOperation::IncrementClamp, CompareFunction::Equal))),
+                samples,
+                false,
+            ),
+            ghost: model("ghost", &m.model, "vs_main", Some("fs_main"), lm, Some((HDR, Some(BlendState::ALPHA_BLENDING))), pre(), samples, false),
+            water: flat("water", &m.ground, "vs_water", Some("fs_water"), lg, over, read(), samples),
+            mark: flat("mark", &m.decal, "vs_mark", Some("fs_mark"), ld, over, read(), samples),
+            wide: flat("wide mark", &m.decal, "vs_wide", Some("fs_mark"), ld, over, read(), samples),
+            leaf: flat("fallen leaf", &m.decal, "vs_leaf", Some("fs_leaf"), ld, over, read(), samples),
+            mote: flat("mote", &m.fx, "vs_mote", Some("fs_mote"), lp, over, read(), samples),
+            rain: flat("rain", &m.rain, "vs_rain", Some("fs_rain"), lo, over, read(), samples),
+            splash: flat("splash", &m.rain, "vs_splash", Some("fs_splash"), lo, over, read(), samples),
+        }
+    };
     Pipes {
         shadow_model: model("shadow model", &m.model, "vs_shadow", None, gm, None, shade(), 1, false),
         shadow_cut: model("shadow cut", &m.model, "vs_shadow", Some("fs_depth_cut"), gm, None, shade(), 1, false),
@@ -1648,39 +1706,8 @@ fn build_pipes(d: &Device, format: TextureFormat, lay: &Layouts, m: &Modules) ->
         pre_ground: flat("depth ground", &m.ground, "vs_ground", None, gg, None, pre(), SAMPLES),
         ssao: flat("ssao", &m.ssao, "vs_full", Some("fs_ssao"), ss, ao, None, 1),
         blur: flat("ssao blur", &m.ssao, "vs_full", Some("fs_blur"), ss, ao, None, 1),
-        ground: flat("ground", &m.ground, "vs_ground", Some("fs_ground"), lg, lit, pre(), SAMPLES),
-        model: model(
-            "model",
-            &m.model,
-            "vs_main",
-            Some("fs_main"),
-            lm,
-            lit,
-            Some(depth(DEPTH, true, CompareFunction::LessEqual, stamp(StencilOperation::Replace, CompareFunction::Always))),
-            SAMPLES,
-            true,
-        ),
-        cut: model("model cut", &m.model, "vs_main", Some("fs_cut"), lm, lit, pre(), SAMPLES, true),
-        xray: model(
-            "x-ray",
-            &m.model,
-            "vs_main",
-            Some("fs_xray"),
-            lm,
-            over,
-            // Once per pixel, and never over a visible unit.
-            Some(depth(DEPTH, false, CompareFunction::Greater, stamp(StencilOperation::IncrementClamp, CompareFunction::Equal))),
-            SAMPLES,
-            false,
-        ),
-        ghost: model("ghost", &m.model, "vs_main", Some("fs_main"), lm, Some((HDR, Some(BlendState::ALPHA_BLENDING))), pre(), SAMPLES, false),
-        water: flat("water", &m.ground, "vs_water", Some("fs_water"), lg, over, read(), SAMPLES),
-        mark: flat("mark", &m.decal, "vs_mark", Some("fs_mark"), ld, over, read(), SAMPLES),
-        wide: flat("wide mark", &m.decal, "vs_wide", Some("fs_mark"), ld, over, read(), SAMPLES),
-        leaf: flat("fallen leaf", &m.decal, "vs_leaf", Some("fs_leaf"), ld, over, read(), SAMPLES),
-        mote: flat("mote", &m.fx, "vs_mote", Some("fs_mote"), lp, over, read(), SAMPLES),
-        rain: flat("rain", &m.rain, "vs_rain", Some("fs_rain"), lo, over, read(), SAMPLES),
-        splash: flat("splash", &m.rain, "vs_splash", Some("fs_splash"), lo, over, read(), SAMPLES),
+        scene_1x: make_scene(1),
+        scene_ms: make_scene(SAMPLES),
         bright: flat("bright", &m.post, "vs_full", Some("fs_bright"), po, lit, None, 1),
         down: flat("down", &m.post, "vs_full", Some("fs_down"), po, lit, None, 1),
         up: flat("up", &m.post, "vs_full", Some("fs_up"), po, Some((HDR, Some(add))), None, 1),

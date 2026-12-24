@@ -50,6 +50,7 @@ pub struct Game {
     time: f32,
     recast: bool,
     litter_due: bool,
+    cleared_sig: Option<u64>,
     menu: Option<Drift>,
     scroll: Vec2,
     events: Vec<Value>,
@@ -130,6 +131,7 @@ impl Game {
             time: 0.0,
             recast: false,
             litter_due: true,
+            cleared_sig: None,
             menu: None,
             scroll: Vec2::ZERO,
             events: vec![],
@@ -206,6 +208,7 @@ impl Game {
         self.scene.leaves = scatter::leaves(&w.map, 6, w.cfg.seed as u32);
         self.scene.reset(w);
         self.litter_due = true;
+        self.cleared_sig = None;
         self.ui = Ui::default();
         self.sent.clear();
         let limit = Vec2::new(w.map.w as f32, w.map.h as f32);
@@ -574,14 +577,28 @@ impl Game {
                 if !list.is_empty() {
                     self.r.set_clutter(list);
                     self.scene.uncover();
+                    self.cleared_sig = None;
                 }
             }
         }
         if let Some((x, y, w, h)) = self.scene.reshaped(&self.s.w) {
             self.r.update_heights(&self.s.w.map, x, y, w, h);
         }
-        for (t, on) in self.scene.cleared(&self.s.w) {
-            self.r.show_clutter(t, on);
+        let sig = {
+            let w = &self.s.w;
+            let mut h = (w.map.pass_rev as u64).rotate_left(32) ^ (w.blds.len() as u64);
+            for b in w.blds.iter() {
+                if b.started || b.built {
+                    h = h.wrapping_add((b.id.0 as u64).wrapping_mul(0x9E37_79B9) ^ ((b.built as u64) << 33));
+                }
+            }
+            h
+        };
+        if self.cleared_sig != Some(sig) {
+            self.cleared_sig = Some(sig);
+            for (t, on) in self.scene.cleared(&self.s.w) {
+                self.r.show_clutter(t, on);
+            }
         }
         self.drift(dt);
         if self.scroll != Vec2::ZERO {
