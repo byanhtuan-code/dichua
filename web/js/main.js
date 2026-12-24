@@ -13,6 +13,46 @@ import { wireInput } from './input.js';
 const canvas = $('#view'), veil = $('#veil'), query = new URLSearchParams(location.search);
 navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
 
+// lock-mobile-zoom-start
+(() => {
+  if (window.__instarNoZoom) return;
+  window.__instarNoZoom = true;
+
+  for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) {
+    document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+  }
+
+  document.addEventListener('dblclick', (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (!t?.closest('input, textarea')) e.preventDefault();
+  }, { passive: false });
+
+  let lastEnd = 0, lastX = 0, lastY = 0;
+  document.addEventListener('touchend', (e) => {
+    if (e.touches.length > 0) return;
+    const touch = e.changedTouches?.[0];
+    if (!touch) return;
+    const now = performance.now();
+    const near = Math.hypot(touch.clientX - lastX, touch.clientY - lastY) < 36;
+    const fast = now - lastEnd < 350;
+    lastEnd = now;
+    lastX = touch.clientX;
+    lastY = touch.clientY;
+    if (!fast || !near) return;
+    const t = e.target instanceof Element ? e.target : null;
+    if (t?.closest('#menu, #steps, #feed, dialog, input, textarea, select, a, summary')) return;
+    e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('touchstart', (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (e.touches.length > 1 && !t?.closest('#view')) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+})();
+// lock-mobile-zoom-end
+
 const fail = (title, text) => {
   veil.hidden = false;
   veil.classList.remove('gone');
