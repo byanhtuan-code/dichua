@@ -3,8 +3,8 @@
   --bark0: #0c0805; --bark1: #17100a; --bark2: #241a10; --bark3: #3b2b1a;
   --amber: #dd9434; --amber2: #ffcd74; --honey: #f6e2b8;
   --ink: #f1e6d1; --dim: #cdbd9f; --good: #a5c866; --bad: #f07350;
-  --serif: "Noto Serif", "Times New Roman", Georgia, serif;
-  --sans: "Be Vietnam Pro", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  --serif: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --sunlit: radial-gradient(circle at 40% 24%, #e3c582, #8c6a34 46%, #33220f 100%);
   --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   --scale: 1;
@@ -949,4 +949,31 @@ body.show-fps #steps {
 }
 @media (max-height: 540px) and (orientation: landscape) {
   .lesson #feed { left: calc(.6em + env(safe-area-inset-left, 0px)); }
+}
+
+/* font-sync-bevietnampro */
+html, body {
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea, kbd, .chart text {
+  font-family: var(--sans);
+}
+h1, h2, h3, .sheet header h1, #steps h3, #panel h2 {
+  font-family: var(--sans);
+  letter-spacing: -0.012em;
+}
+.logo span {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+input.code {
+  font-family: var(--sans);
+  font-weight: 800;
+}
+.res b, #time, .tally_, #fps-badge, .hpbar span, .cell .price, .stats b, .chart text {
+  font-variant-numeric: tabular-nums lining-nums;
 }
