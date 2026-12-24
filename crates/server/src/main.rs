@@ -189,7 +189,7 @@ fn newer(a: &Path, b: &Path) -> bool {
 }
 
 fn reply(mut s: &TcpStream, status: &str, kind: &str, body: &[u8], extra: &[&str]) -> std::io::Result<()> {
-    let cache = if extra.iter().any(|e| e.starts_with("Cache-Control:")) { "" } else { "Cache-Control: no-cache\r\n" };
+    let cache = if extra.iter().any(|e| e.starts_with("Cache-Control:")) { "" } else { "Cache-Control: no-store, no-cache, must-revalidate\r\n" };
     let mut h = format!(
         "HTTP/1.1 {status}\r\nContent-Type: {kind}\r\nContent-Length: {}\r\n{cache}X-Content-Type-Options: nosniff\r\n",
         body.len()

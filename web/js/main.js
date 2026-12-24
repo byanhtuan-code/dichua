@@ -14,75 +14,88 @@ const canvas = $('#view'), veil = $('#veil'), query = new URLSearchParams(locati
 navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
 
 const fail = (title, text) => {
+  veil.hidden = false;
+  veil.classList.remove('gone');
   veil.classList.add('failed');
-  $('p', veil).replaceChildren(el('b', {}, title), ' ', text);
+  const retry = el('button.btn.gold', {
+    style: { marginTop: '1em' },
+    onclick: () => location.replace(location.pathname + '?r=' + Date.now()),
+  }, 'Tải lại');
+  $('p', veil).replaceChildren(el('b', {}, title), ' ', text, el('br'), retry);
 };
 
 async function detectHardware() {
-  const ua = navigator.userAgent;
-  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isAndroid = /Android/i.test(ua);
-  const mobile = isIOS || isAndroid || matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 820 || /Mobi/i.test(ua);
-  const cores = navigator.hardwareConcurrency || 4;
-  const ram = navigator.deviceMemory ?? null;
-  let info = {}, isSoftware = false;
   try {
-    const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
-    isSoftware = !!adapter?.isFallbackAdapter;
-    info = adapter?.info ?? (await adapter?.requestAdapterInfo?.().catch(() => null)) ?? {};
-  } catch { /* fallback */ }
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    const mobile = isIOS || isAndroid || matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 820 || /Mobi/i.test(ua);
+    const cores = navigator.hardwareConcurrency || 4;
+    const ram = navigator.deviceMemory ?? null;
+    let info = {}, isSoftware = false;
+    try {
+      const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+      isSoftware = !!adapter?.isFallbackAdapter;
+      info = adapter?.info ?? (await adapter?.requestAdapterInfo?.().catch(() => null)) ?? {};
+    } catch { /* fallback */ }
 
-  const raw = [info.vendor, info.device, info.description, info.architecture].filter(Boolean).join(' ').trim();
-  // Chuan hoa chuoi GPU: bo (TM)/(R) de bat chuan "Adreno (TM) 750/830" tren Samsung/Xiaomi/Oppo
-  const s = raw.toLowerCase().replace(/\(tm\)|\(r\)|®|™/g, ' ').replace(/\s+/g, ' ');
-  isSoftware ||= /swiftshader|llvmpipe|basic render|software|lavapipe/.test(s);
+    const raw = [info.vendor, info.device, info.description, info.architecture].filter(Boolean).join(' ').trim();
+    const s = raw.toLowerCase().replace(/\(tm\)|\(r\)|®|™/g, ' ').replace(/\s+/g, ' ');
+    isSoftware ||= /swiftshader|llvmpipe|basic render|software|lavapipe/.test(s);
 
-  const pcStrong = /rtx\s*(20|30|40|50|60)|rx\s*(6[6-9]|7[6-9]|8[0-9]|9[0-9])|radeon\s*pro|apple\s*m[1-9]|gtx\s*(10[78]|166)|arc\s*a7|b580/.test(s);
-  const pcMid = /gtx|rtx|rx\s*[4567]|radeon|geforce|arc\s*a[35]|iris\s*xe/.test(s);
-  const pcWeak = /uhd|hd\s*graphics|vega\s*[368]/.test(s);
+    const pcStrong = /rtx\s*(20|30|40|50|60)|rx\s*(6[6-9]|7[6-9]|8[0-9]|9[0-9])|radeon\s*pro|apple\s*m[1-9]|gtx\s*(10[78]|166)|arc\s*a7|b580/.test(s);
+    const pcMid = /gtx|rtx|rx\s*[4567]|radeon|geforce|arc\s*a[35]|iris\s*xe/.test(s);
+    const pcWeak = /uhd|hd\s*graphics|vega\s*[368]/.test(s);
 
-  // Phan nhom GPU Android (Qualcomm Adreno, MediaTek Immortalis/Mali, Samsung Xclipse)
-  const androidHigh = /adreno\s*(7[4-9]\d|8\d\d|9\d\d)|immortalis|mali-g(72\d|9\d\d)|xclipse\s*(9[4-9]\d)/.test(s);
-  const androidMid = /adreno\s*(6[5-9]\d|7[1-3]\d)|mali-g(61[05]|62\d|71\d|7[7-9])|xclipse\s*(920|5[3-9]\d)/.test(s);
-  const androidWeak = /adreno\s*([345]\d\d|6[0-4]\d)|mali-g(5\d|68)|mali-t|powervr/.test(s);
+    const androidHigh = /adreno\s*(7[4-9]\d|8\d\d|9\d\d)|immortalis|mali-g(72\d|9\d\d)|xclipse\s*(9[4-9]\d)/.test(s);
+    const androidMid = /adreno\s*(6[5-9]\d|7[1-3]\d)|mali-g(61[05]|62\d|71\d|7[7-9])|xclipse\s*(920|5[3-9]\d)/.test(s);
+    const androidWeak = /adreno\s*([345]\d\d|6[0-4]\d)|mali-g(5\d|68)|mali-t|powervr/.test(s);
 
-  let tier = 1;
-  if (isSoftware) {
-    tier = 0;
-  } else if (isIOS) {
-    const highIOS = (devicePixelRatio || 1) >= 3 || Math.max(screen.width, screen.height) >= 840;
-    tier = highIOS ? 2 : 1;
-  } else if (isAndroid) {
-    if (androidHigh && (ram === null || ram >= 8)) {
+    let tier = 1;
+    if (isSoftware) {
+      tier = 0;
+    } else if (isIOS) {
+      const highIOS = (devicePixelRatio || 1) >= 3 || Math.max(screen.width, screen.height) >= 840;
+      tier = highIOS ? 2 : 1;
+    } else if (isAndroid) {
+      if (androidHigh && (ram === null || ram >= 8)) tier = 2;
+      else if (androidMid || (!androidWeak && ram !== null && ram >= 8 && cores >= 8)) tier = 1;
+      else tier = 0;
+    } else if (pcStrong && (ram === null || ram >= 8)) {
       tier = 2;
-    } else if (androidMid || (!androidWeak && ram !== null && ram >= 8 && cores >= 8)) {
-      tier = 1;
-    } else {
+    } else if ((ram !== null && ram <= 4) || cores <= 4 || (pcWeak && !pcMid)) {
       tier = 0;
     }
-  } else if (pcStrong && (ram === null || ram >= 8)) {
-    tier = 2;
-  } else if ((ram !== null && ram <= 4) || cores <= 4 || (pcWeak && !pcMid)) {
-    tier = 0;
-  }
 
-  const baseDpr = [mobile ? 1.1 : 1.25, mobile ? 1.3 : 1.5, mobile ? 1.55 : 1.75, mobile ? 1.7 : 2.0][tier];
-  const maxTexture = tier === 0 || (isAndroid && tier === 1 && ram !== null && ram <= 6) ? 512 : 0;
-  const maxTier = mobile ? 2 : 3;
-  const gpuName = raw ? raw.slice(0, 38) : (isIOS ? 'Apple GPU (iOS)' : isAndroid ? 'GPU Android' : 'GPU tích hợp');
-  return { tier, maxTier, baseDpr, maxTexture, mobile, isIOS, isAndroid, gpuName, cores, ram, isSoftware };
+    const baseDpr = [mobile ? 1.1 : 1.25, mobile ? 1.3 : 1.5, mobile ? 1.55 : 1.75, mobile ? 1.7 : 2.0][tier];
+    const maxTexture = tier === 0 || (isAndroid && tier === 1 && ram !== null && ram <= 6) ? 512 : 0;
+    const maxTier = mobile ? 2 : 3;
+    const gpuName = raw ? raw.slice(0, 38) : (isIOS ? 'Apple GPU (iOS)' : isAndroid ? 'GPU Android' : 'GPU tích hợp');
+    return { tier, maxTier, baseDpr, maxTexture, mobile, isIOS, isAndroid, gpuName, cores, ram, isSoftware };
+  } catch {
+    return { tier: 1, maxTier: 2, baseDpr: 1.3, maxTexture: 512, mobile: true, isIOS: false, isAndroid: false, gpuName: 'GPU mặc định', cores: 4, ram: null, isSoftware: false };
+  }
 }
 
-async function boot() {
-  if (!navigator.gpu) return fail('Trình duyệt không hỗ trợ hiển thị trò chơi.', 'INSTAR sử dụng công nghệ WebGPU. Hãy mở bằng Chrome, Edge, Firefox bản mới trên Windows/Mac hoặc Safari 26+.');
-  const bar = $('.bar i', veil), sign = $('p', veil);
-  const progress = (f, t) => { bar.style.width = `${f * 100}%`; if (t) sign.textContent = t; };
-  progress(0.03, 'Đang nhận diện cấu hình máy…');
+let stage = 'khởi tạo';
 
+async function boot() {
+  if (!navigator.gpu) return fail('Trình duyệt không hỗ trợ hiển thị trò chơi.', 'INSTAR sử dụng WebGPU. Hãy mở bằng Chrome, Edge, Firefox bản mới trên Windows/Mac hoặc Safari 26+.');
+  const bar = $('.bar i', veil), sign = $('p', veil);
+  const progress = (f, t) => { bar.style.width = `${Math.min(100, Math.max(0, f * 100))}%`; if (t) sign.textContent = t; };
+  progress(0.04, 'Đang tải…');
+
+  stage = 'chuẩn bị tài nguyên';
   const [hw, atlas, known] = await Promise.all([detectHardware(), loadAtlas(), identify()]);
-  progress(0.06, 'Đang nạp lõi WebAssembly…');
-  await init();
-  progress(0.1, 'Đang khởi tạo WebGPU…');
+
+  stage = 'tải mã trò chơi';
+  progress(0.08, 'Đang tải…');
+  try {
+    await init();
+  } catch {
+    await init({ module_or_path: new URL(`../pkg/instar_bg.wasm?v=${Date.now()}`, import.meta.url) });
+  }
+  progress(0.12, 'Đang tải…');
 
   let guess = hw.tier, resScale = 1.0, fpsNow = 60;
   const QNAMES = ['Thấp', 'Trung bình', 'Cao', 'Tối đa'];
@@ -94,24 +107,27 @@ async function boot() {
   };
   const fit = () => { const s = size(); canvas.width = s[0]; canvas.height = s[1]; return s; };
 
+  stage = 'khởi tạo đồ họa';
   let game;
   try {
     game = await Game.boot(canvas, ...fit(), auto(), settings.get('mood'), Math.floor(Math.random() * 2 ** 31));
   } catch (e) {
     console.error(e);
-    return fail('Không thể khởi động WebGPU.', 'Hãy cập nhật trình điều khiển card đồ họa hoặc khởi động lại trình duyệt.');
+    return fail('Không thể khởi động đồ họa WebGPU.', 'Hãy đóng mở lại trình duyệt hoặc kiểm tra hỗ trợ WebGPU trên thiết bị.');
   }
+
+  stage = 'tải mô hình và hình ảnh';
   const texChoice = settings.get('textures');
   const maxTex = texChoice < 0 ? hw.maxTexture : texChoice;
   const { ready, all } = loadAll(game, query.has('bare') ? [] : Game.wanted(), {
     maxTexture: maxTex,
-    progress: (d, t) => progress(0.1 + 0.9 * d / t, `Đang tải dữ liệu… ${Math.min(99, Math.round(d * 100 / t))}%`),
+    progress: (d, t) => progress(0.12 + 0.88 * d / t, `Đang tải… ${Math.min(99, Math.round(d * 100 / t))}%`),
   });
+
+  stage = 'tạo giao diện';
   const codex = JSON.parse(Game.codex());
   setStudies(codex.techs);
   document.head.append(el('style', {}, pointers()));
-
-  // ---------------------------------------------------------- pieces
 
   const now0 = { game: false, online: false, over: false, winner: null, saved: 0, lesson: false };
   const st = { ...now0 };
@@ -212,7 +228,7 @@ async function boot() {
     wire.flush();
   };
 
-  // ---------------------------------------------------------- time & adaptive FPS (uu tien sac net)
+  // ---------------------------------------------------------- time & adaptive FPS
 
   let last = 0, slow = 0, frames = 0, warm = 0, downs = 0, upStreak = 0, coolUntil = 0, beat = 0, lastBeat = 0, broken = false;
   const judge = (dt, now) => {
@@ -262,9 +278,9 @@ async function boot() {
     audio.mood(!st.game ? 'menu' : (s.war ?? 0) > 0.45 ? 'war' : (s.war ?? 0) < 0.15 || audio.tune?.mood !== 'war' ? 'peace' : 'war');
     const sky = settings.get('mood'), rain = sky === 5 ? 1 : 0;
     const night = sky < 2 ? 0 : sky === 3 ? 1 : 0.3;
-    const last = Math.min(...(st.over ? [] : s.races ?? []).map((r) => r.left));
-    if (st.game && last <= 10 && last !== lastBeat) sound('countdown');
-    lastBeat = last;
+    const lastRace = Math.min(...(st.over ? [] : s.races ?? []).map((r) => r.left));
+    if (st.game && lastRace <= 10 && lastRace !== lastBeat) sound('countdown');
+    lastBeat = lastRace;
     audio.nature({ amb_fire: st.game ? game.blaze() : 0, amb_rain: rain * 0.9, amb_day: (1 - night) * 0.9 * (1 - rain * 0.8), amb_dusk: (night * 0.9 + (sky === 1 ? 0.4 : 0)) * (1 - rain), amb_water: st.game ? game.near_water() : 0 });
   };
   const outcome = (s) => {
@@ -288,17 +304,18 @@ async function boot() {
     try { tick(now); } catch (e) {
       broken = true;
       console.error(e);
-      veil.hidden = false; veil.classList.remove('gone');
       fail('Đã xảy ra sự cố khi chạy trò chơi.', 'Hãy tải lại trang. Bản lưu gần nhất vẫn an toàn.');
     }
   };
-  const timer = new Worker(new URL('ticker.js', import.meta.url));
-  timer.onmessage = () => {
-    const now = performance.now();
-    if (broken || now - last < 200) return;
-    game.pump(now);
-    attend();
-  };
+  try {
+    const timer = new Worker(new URL('ticker.js', import.meta.url));
+    timer.onmessage = () => {
+      const now = performance.now();
+      if (broken || now - last < 200) return;
+      game.pump(now);
+      attend();
+    };
+  } catch { /* khong chan khoi dong neu trinh duyet han che Worker */ }
   setInterval(() => {
     if (st.game && !st.online && !st.over && !document.hidden && performance.now() - st.saved > 180_000 && !hud.d.state.paused) {
       st.saved = performance.now();
@@ -311,9 +328,11 @@ async function boot() {
 
   // ---------------------------------------------------------- go
 
+  stage = 'hoàn tất nạp dữ liệu';
   await Promise.all([ready, game.awake()]);
-  sign.textContent = 'Đang gieo cỏ…';
+  progress(0.99, 'Đang tải…');
   await Promise.race([all, new Promise((r) => setTimeout(r, hw.mobile ? 1200 : 3500))]);
+  stage = 'mở sảnh chính';
   if (!query.has('still')) await curtain();
   menu.show('main');
   requestAnimationFrame(loop);
@@ -338,4 +357,4 @@ async function boot() {
     Object.assign(window, { game, hud, menu, wire, audio, st, hw, step, go, parade });
   }
 }
-boot().catch((e) => { console.error(e); fail('Lỗi khi khởi động trò chơi.', String(e?.message ?? e)); });
+boot().catch((e) => { console.error(e); fail('Lỗi khi khởi động trò chơi.', `[${stage}] ${String(e?.message ?? e)}`); });
