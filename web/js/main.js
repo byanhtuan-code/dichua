@@ -40,7 +40,6 @@ async function detectHardware() {
   if (isSoftware) {
     tier = 0;
   } else if (isIOS) {
-    // iPhone/iPad ho tro WebGPU tren iOS 26+ deu co chip Apple GPU manh
     const highIOS = (devicePixelRatio || 1) >= 3 || Math.max(screen.width, screen.height) >= 840;
     tier = highIOS ? 2 : 1;
   } else if ((mobile && !mid) || (ram !== null && ram <= 4) || cores <= 4 || (weak && !mid)) {
