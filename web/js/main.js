@@ -13,6 +13,31 @@ import { wireInput } from './input.js';
 const canvas = $('#view'), veil = $('#veil'), query = new URLSearchParams(location.search);
 navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
 
+// Ghi nhan loi WebGPU/driver an tren dien thoai (khong anh huong hieu nang)
+const gpuErrors = [];
+try {
+  if (typeof GPUAdapter !== 'undefined' && GPUAdapter.prototype?.requestDevice && !GPUAdapter.prototype.__instarTap) {
+    const origReq = GPUAdapter.prototype.requestDevice;
+    GPUAdapter.prototype.__instarTap = true;
+    GPUAdapter.prototype.requestDevice = async function (...args) {
+      const dev = await origReq.apply(this, args);
+      try {
+        dev.addEventListener('uncapturederror', (ev) => {
+          const msg = String(ev?.error?.message ?? ev?.error ?? 'WebGPU error');
+          if (gpuErrors.length < 6 && !gpuErrors.includes(msg)) gpuErrors.push(msg);
+          console.error('[INSTAR WebGPU]', msg);
+        });
+        dev.lost?.then((info) => {
+          const msg = `Device lost: ${info?.reason ?? ''} ${info?.message ?? ''}`.trim();
+          if (gpuErrors.length < 6) gpuErrors.push(msg);
+          console.error('[INSTAR WebGPU]', msg);
+        });
+      } catch {}
+      return dev;
+    };
+  }
+} catch {}
+
 // lock-mobile-zoom-start
 (() => {
   if (window.__instarNoZoom) return;
@@ -53,7 +78,7 @@ navigator.serviceWorker?.getRegistrations?.().then((rs) => rs.forEach((r) => r.u
 })();
 // lock-mobile-zoom-end
 
-const PERF_KEY = 'instar.perf.v2';
+const PERF_KEY = 'instar.perf.v3';
 const readPerf = (sig) => {
   try {
     const v = JSON.parse(localStorage.getItem(PERF_KEY) || 'null');
@@ -116,18 +141,32 @@ async function detectHardware() {
     const androidWeak = /adreno\s*([345]\d\d|6[0-3]\d)|mali-g(31|42|5\d|68)|mali-t|powervr/.test(s);
 
     let tier = 1;
+    let profile = 'pc';
     if (isSoftware) {
       tier = 0;
+      profile = mobile ? 'mobLo' : 'pc';
     } else if (isIOS) {
-      // Safari WebGPU chi chay tren Apple Silicon doi moi -> 1x MSAA chay muot muc Cao (tier 2)
       const highIOS = isIPad || screenDpr >= 3 || maxSide >= 812 || hasF16;
       tier = highIOS ? 2 : 1;
+      profile = 'mobHi';
     } else if (isAndroid) {
-      if (androidHigh && (ram === null || ram >= 6)) tier = 2;
-      else if (androidWeak || (ram !== null && ram <= 4)) tier = 0;
-      else if (androidMid) tier = (ram !== null && ram >= 8 && screenDpr >= 2.5 && hasF16) ? 2 : 1;
-      else if (maskedGpu) tier = (ram !== null && ram >= 8 && cores >= 8 && screenDpr >= 2.5) ? 2 : (cores >= 6 ? 1 : 0);
-      else tier = cores >= 8 && (ram === null || ram >= 6) ? 1 : 0;
+      if (androidHigh && (ram === null || ram >= 8)) {
+        tier = 2;
+        profile = 'mobHi';
+      } else if (androidWeak || (ram !== null && ram <= 4)) {
+        tier = 0;
+        profile = 'mobLo';
+      } else if (androidMid) {
+        tier = 1;
+        profile = 'mobMid';
+      } else {
+        // Android bi an ten GPU: khoi diem an toan o Thap/Trung binh de vao nhanh + muot, tu do 2 chieu se nang len neu du FPS
+        tier = (ram !== null && ram >= 8 && cores >= 8) ? 1 : 0;
+        profile = tier >= 1 ? 'mobMid' : 'mobLo';
+      }
+    } else if (mobile) {
+      tier = 1;
+      profile = 'mobMid';
     } else if (pcStrong && (ram === null || ram >= 8)) {
       tier = 2;
     } else if (isMac) {
@@ -140,20 +179,27 @@ async function detectHardware() {
       tier = cores <= 4 ? 0 : 1;
     }
 
-    // Texture tu dong: 1024px (dat 2048px, model 1024px) cho iPhone & may tam trung/manh -> sac net va an toan RAM
+    const lowMem = isSoftware || profile === 'mobLo' || (ram !== null && ram <= 4);
     const maxTexture = isSoftware ? 256
       : (!mobile && tier >= 2 && (ram === null || ram >= 8) && (pcStrong || isMac)) ? 0
-      : (tier >= 2 || isIOS || (tier === 1 && (ram === null || ram >= 6))) ? 1024
-      : 512;
+      : profile === 'mobHi' ? 1024
+      : profile === 'mobMid' ? 512
+      : profile === 'mobLo' ? 512
+      : (tier >= 2 ? 1024 : 512);
+    const groundMax = isSoftware ? 512
+      : profile === 'mobLo' ? 512
+      : mobile ? 1024
+      : (tier >= 2 ? 2048 : 1024);
+    const leafMax = profile === 'mobLo' ? 256 : maxTexture;
 
-    const maxTier = mobile ? 2 : 3;
+    const maxTier = profile === 'mobLo' ? 1 : (mobile ? 2 : 3);
     const gpuName = (!maskedGpu && raw)
       ? raw.slice(0, 38)
       : (isIPad ? 'Apple GPU (iPad)' : isIOS ? 'Apple GPU (iPhone)' : isAndroid ? `GPU Android (${cores} nhân${ram ? ` · ${ram}GB` : ''})` : isMac ? 'Apple Silicon / Mac' : 'GPU tích hợp');
-    const sig = `${isIOS ? 'ios' : isAndroid ? 'and' : 'pc'}|${s || 'masked'}|${Math.round(minSide)}x${Math.round(maxSide)}@${screenDpr.toFixed(1)}|c${cores}|r${ram ?? 0}`;
-    return { tier, maxTier, maxTexture, mobile, isIOS, isIPad, isAndroid, gpuName, cores, ram, isSoftware, maskedGpu, sig };
+    const sig = `${profile}|${s || 'masked'}|${Math.round(minSide)}x${Math.round(maxSide)}@${screenDpr.toFixed(1)}|c${cores}|r${ram ?? 0}`;
+    return { tier, maxTier, profile, lowMem, maxTexture, groundMax, leafMax, mobile, isIOS, isIPad, isAndroid, gpuName, cores, ram, isSoftware, maskedGpu, sig };
   } catch {
-    return { tier: 1, maxTier: 2, maxTexture: 1024, mobile: true, isIOS: false, isIPad: false, isAndroid: false, gpuName: 'GPU mặc định', cores: 4, ram: null, isSoftware: false, maskedGpu: true, sig: 'fallback' };
+    return { tier: 0, maxTier: 2, profile: 'mobLo', lowMem: true, maxTexture: 512, groundMax: 512, leafMax: 256, mobile: true, isIOS: false, isIPad: false, isAndroid: true, gpuName: 'GPU mặc định', cores: 4, ram: null, isSoftware: false, maskedGpu: true, sig: 'fallback' };
   }
 }
 
@@ -186,7 +232,7 @@ async function boot() {
 
   const savedCal = readPerf(hw.sig);
   let guess = savedCal ? Math.max(0, Math.min(hw.maxTier, savedCal.tier)) : hw.tier;
-  let resScale = savedCal ? Math.max(0.76, Math.min(1.15, savedCal.resScale)) : 1.0;
+  let resScale = savedCal ? Math.max(0.75, Math.min(1.15, savedCal.resScale)) : 1.0;
   let calState = savedCal ? 'Đã tối ưu' : 'Đang đo tự động';
   let fpsNow = 60, curDpr = 1, curPx = [0, 0];
   let skinsDone = false;
@@ -194,29 +240,31 @@ async function boot() {
   const QNAMES = ['Thấp', 'Trung bình', 'Cao', 'Tối đa'];
   const auto = () => (settings.get('quality') < 0 ? guess : settings.get('quality'));
 
-  // Tinh DPR sac net theo ngan sach diem anh (phu hop 1x MSAA tren iPhone, Android 3x & PC 4K)
+  const PROFILES = {
+    mobLo:  { caps: [0.95, 1.15, 1.35, 1.15], px: [520_000,   760_000, 1_050_000,   760_000] },
+    mobMid: { caps: [1.10, 1.35, 1.65, 1.35], px: [700_000, 1_020_000, 1_400_000, 1_020_000] },
+    mobHi:  { caps: [1.45, 1.85, 2.25, 1.65], px: [1_100_000, 1_550_000, 2_150_000, 1_450_000] },
+    pc:     { caps: [1.15, 1.45, 1.85, 1.50], px: [1_650_000, 2_300_000, 3_400_000, 2_600_000] },
+  };
+
   const computeDpr = () => {
     const q = auto();
     const resPreset = Number(settings.get('res') ?? 0);
     const nativeDpr = Math.min(Math.max(1, devicePixelRatio || 1), hw.mobile ? 3.0 : 2.25);
     const cssArea = Math.max(1, innerWidth * innerHeight);
+    const prof = PROFILES[hw.profile] ?? PROFILES.mobMid;
 
-    const mobCaps = [1.45, 1.85, 2.25, 1.65];
-    const mobPx = [1_100_000, 1_550_000, 2_150_000, 1_450_000];
-    const pcCaps = [1.15, 1.45, 1.85, 1.50];
-    const pcPx = [1_650_000, 2_300_000, 3_400_000, 2_600_000];
+    let maxDpr = prof.caps[q] ?? 1.25;
+    let maxPx = prof.px[q] ?? 950_000;
 
-    let maxDpr = (hw.mobile ? mobCaps : pcCaps)[q] ?? 1.5;
-    let maxPx = (hw.mobile ? mobPx : pcPx)[q] ?? 1_600_000;
-
-    if (resPreset === 1) { maxDpr *= 0.78; maxPx *= 0.65; }
-    else if (resPreset === 2) { maxDpr = hw.mobile ? 1.9 : 1.5; maxPx = hw.mobile ? 1_700_000 : 2_400_000; }
-    else if (resPreset === 3) { maxDpr = hw.mobile ? 2.65 : 2.25; maxPx = hw.mobile ? 2_900_000 : 4_800_000; }
+    if (resPreset === 1) { maxDpr *= 0.80; maxPx *= 0.65; }
+    else if (resPreset === 2) { maxDpr = hw.mobile ? 1.65 : 1.5; maxPx = hw.mobile ? 1_400_000 : 2_400_000; }
+    else if (resPreset === 3) { maxDpr = hw.mobile ? 2.55 : 2.25; maxPx = hw.mobile ? 2_800_000 : 4_800_000; }
 
     const budgetDpr = Math.sqrt(maxPx / cssArea);
     const baseDpr = Math.min(nativeDpr, maxDpr, budgetDpr);
     const mult = (settings.get('quality') < 0 && resPreset === 0) ? resScale : 1.0;
-    return Math.max(0.85, Math.min(nativeDpr, baseDpr * mult));
+    return Math.max(0.75, Math.min(nativeDpr, baseDpr * mult));
   };
 
   const size = () => {
@@ -240,9 +288,15 @@ async function boot() {
   stage = 'tải mô hình và hình ảnh';
   const texChoice = settings.get('textures');
   const maxTex = texChoice < 0 ? hw.maxTexture : texChoice;
-  const { ready, all } = loadAll(game, query.has('bare') ? [] : Game.wanted(), {
+  const gMax = texChoice < 0 ? hw.groundMax : (texChoice ? Math.min(hw.mobile ? 1024 : 2048, texChoice * 2) : 0);
+  const lMax = texChoice < 0 ? hw.leafMax : texChoice;
+  const wantedList = query.has('bare') ? [] : Game.wanted();
+  const { ready, all, errors: loadErrors, loadedModels } = loadAll(game, wantedList, {
     maxTexture: maxTex,
+    groundMax: gMax,
+    leafMax: lMax,
     mobile: hw.mobile,
+    lowMem: hw.lowMem,
     progress: (frac) => {
       const p = 0.12 + 0.86 * frac;
       progress(p, `Đang tải… ${Math.min(99, Math.round(p * 100))}%`);
@@ -253,19 +307,27 @@ async function boot() {
   const codex = JSON.parse(Game.codex());
   setStudies(codex.techs);
 
-  let last = 0, frames = 0, warm = 0, downs = 0, upStreak = 0, upMoves = 0, coolUntil = 0, beat = 0, lastBeat = 0, broken = false;
+  let last = 0, warm = 0, downs = 0, upStreak = 0, upMoves = 0, coolUntil = 0, beat = 0, lastBeat = 0, broken = false;
   const dtBuf = [];
 
   const recalibrate = () => {
     clearPerf();
     guess = hw.tier;
     resScale = 1.0;
-    downs = upStreak = upMoves = warm = frames = 0;
+    downs = upStreak = upMoves = warm = 0;
     dtBuf.length = 0;
     calState = 'Đang đo tự động';
     coolUntil = performance.now() + 1800;
     game.resize(...fit());
     game.option('quality', auto());
+  };
+
+  const diagSummary = () => {
+    if (gpuErrors.length) return ` · Lỗi GPU: ${gpuErrors[0].slice(0, 110)}`;
+    if (wantedList.length && loadedModels() < wantedList.length) {
+      return ` · Mô hình ${loadedModels()}/${wantedList.length}${loadErrors[0] ? ` (${loadErrors[0].slice(0, 70)})` : ''}`;
+    }
+    return '';
   };
 
   const now0 = { game: false, online: false, over: false, winner: null, saved: 0, lesson: false };
@@ -278,9 +340,10 @@ async function boot() {
     recalibrate,
     hw: () => {
       const dim = `${curPx[0]}×${curPx[1]} · ${curDpr.toFixed(2)}×`;
-      return settings.get('quality') < 0
+      const base = settings.get('quality') < 0
         ? `${calState}: ${QNAMES[auto()]} (${dim} · ${Math.round(fpsNow)} FPS) — ${hw.gpuName}`
         : `Đang chạy: ${QNAMES[auto()]} (${dim} · ${Math.round(fpsNow)} FPS) — ${hw.gpuName}`;
+      return base + diagSummary();
     },
     inGame: () => st.game, online: () => st.online, over: () => st.over,
     menu: () => { if (!st.online && !hud.d.state.paused) { game.pause(true); st.held = true; } menu.show('pause'); },
@@ -362,6 +425,12 @@ async function boot() {
     if (held) { st.lesson = false; steps.begin(); } else steps.end();
     coolUntil = Math.max(coolUntil, performance.now() + 2000);
     dtBuf.length = 0;
+    if (gpuErrors.length || (wantedList.length && loadedModels() === 0)) {
+      const msg = gpuErrors.length
+        ? `Cảnh báo WebGPU: ${gpuErrors[0].slice(0, 140)}`
+        : `Thiếu mô hình 3D (${loadedModels()}/${wantedList.length}): ${loadErrors[0] ?? 'không tải được .imdl'}`;
+      hud.note({ text: msg, kind: 'alarm' });
+    }
     canvas.focus({ preventScroll: true });
   };
   const happen = {
@@ -394,7 +463,7 @@ async function boot() {
     wire.flush();
   };
 
-  // ---------------------------------------------------------- time & adaptive FPS (two-way calibration)
+  // ---------------------------------------------------------- time & adaptive FPS
 
   const persistCal = () => {
     calState = 'Đã tối ưu';
@@ -418,27 +487,25 @@ async function boot() {
     const apply = (nextTier, nextScale) => {
       const tierChanged = nextTier !== guess;
       guess = nextTier;
-      resScale = Math.max(0.76, Math.min(1.15, +nextScale.toFixed(2)));
+      resScale = Math.max(0.75, Math.min(1.15, +nextScale.toFixed(2)));
       warm = 0;
       game.resize(...fit());
       if (tierChanged) game.option('quality', guess);
       persistCal();
     };
 
-    // Ha em theo thu tu: giam resScale nhe truoc -> chi ha tier khi that su nang (tranh mo dot ngot)
     if (fps < 46 || (fps < 50 && p90 > 27)) {
       upStreak = 0;
       downs++;
-      coolUntil = now + 5500;
-      if (resScale > 0.80) {
-        apply(guess, Math.max(0.76, resScale - 0.10));
+      coolUntil = now + 5000;
+      if (resScale > 0.78) {
+        apply(guess, Math.max(0.75, resScale - 0.10));
       } else if (guess > 0) {
-        apply(guess - 1, 0.96);
+        apply(guess - 1, 0.94);
       }
       return;
     }
 
-    // Tu dong day len sac net hon neu may du 56-60 FPS on dinh (ho tro may bi an ten GPU)
     const smooth = fps >= 56 && p90 < 21.5 && (card === 0 || card < 13.5);
     if (smooth) {
       upStreak++;
@@ -482,7 +549,8 @@ async function boot() {
     if (!fpsBadge.hidden && now - fpsUiAt > 350) {
       fpsUiAt = now;
       const g = game.gpu_ms();
-      fpsBadge.textContent = `${Math.round(fpsNow)} FPS${g > 0 ? ` · ${g.toFixed(1)}ms` : ''} · ${QNAMES[auto()]} ${curDpr.toFixed(2)}×`;
+      const errTag = gpuErrors.length ? ' · !GPU' : (wantedList.length && loadedModels() === 0 ? ' · !MDL' : '');
+      fpsBadge.textContent = `${Math.round(fpsNow)} FPS${g > 0 ? ` · ${g.toFixed(1)}ms` : ''} · ${QNAMES[auto()]} ${curDpr.toFixed(2)}×${errTag}`;
     }
     const q = game.cues();
     if (q && (st.game || menu.name === 'main')) for (const [k, g, p] of JSON.parse(q)) audio.play(k, st.game ? g : g * 0.35, p);
@@ -508,7 +576,6 @@ async function boot() {
   const loop = (now) => {
     if (broken) return;
     requestAnimationFrame(loop);
-    // Giam tai GPU khi dang mo bang Cai dat / Cam nang / Tam dung (offline)
     if (menu.name && menu.name !== 'main' && (!st.game || !st.online)) {
       if (now - last < 66) return;
       last = now;
@@ -547,7 +614,7 @@ async function boot() {
   stage = 'hoàn tất nạp dữ liệu';
   await Promise.all([ready, game.awake()]);
   progress(0.92, 'Đang tải… 92%');
-  await Promise.race([all, new Promise((r) => setTimeout(r, hw.mobile ? 900 : 1800))]);
+  await Promise.race([all, new Promise((r) => setTimeout(r, hw.mobile ? 350 : 1400))]);
   progress(1, 'Đang tải… 100%');
   veilDone = true;
   stage = 'mở sảnh chính';
@@ -573,6 +640,8 @@ async function boot() {
     dtBuf.length = 0;
     window.loaded = true;
     window.missing = missing;
+    window.gpuErrors = gpuErrors;
+    window.loadErrors = loadErrors;
   });
 
   if (query.has('dev')) {
@@ -580,7 +649,7 @@ async function boot() {
     const step = (n = 1, ms = 16.7) => { for (let i = 0; i < n; i++) { clock = Math.max(clock + ms, 0); last = clock; tick(clock); } return game.stats(); };
     const go = (x, y, z, n = 30) => { game.look_now(x, y, z); return step(n); };
     const parade = () => { game.parade(); step(2); hud.root.hidden = true; };
-    Object.assign(window, { game, hud, menu, wire, audio, st, hw, step, go, parade, recalibrate });
+    Object.assign(window, { game, hud, menu, wire, audio, st, hw, step, go, parade, recalibrate, gpuErrors, loadErrors });
   }
 }
 boot().catch((e) => { console.error(e); fail('Lỗi khi khởi động trò chơi.', `[${stage}] ${String(e?.message ?? e)}`); });
