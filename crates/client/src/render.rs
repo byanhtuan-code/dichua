@@ -403,6 +403,7 @@ pub struct Renderer {
     sh: [Vec4; 9],
     shadow: TextureView,
     white: TextureView,
+    black: TextureView,
     flat_n: TextureView,
     blank_arr: TextureView,
     dummy_depth_ms: TextureView,
@@ -428,6 +429,10 @@ pub struct Renderer {
     /// Triangles drawn per model in the last frame.
     tally: std::cell::RefCell<Vec<u32>>,
     frame_no: u32,
+    flat_scratch: Vec<Inst>,
+    chunks_scratch: Vec<[f32; 4]>,
+    waters_scratch: Vec<[f32; 4]>,
+    seen_scratch: Vec<usize>,
     /// Takes the place of the screen while a film is made.
     #[cfg(feature = "film")]
     pub film: Option<crate::film::Reel>,
@@ -522,6 +527,7 @@ impl Renderer {
             t
         };
         let white = view(&one(TextureFormat::Rgba8Unorm, [255; 4], 1));
+        let black = view(&one(TextureFormat::Rgba8Unorm, [0, 0, 0, 255], 1));
         let flat_n = view(&one(TextureFormat::Rgba8Unorm, [128, 128, 150, 255], 1));
         let mood = sky::mood(mood_ix);
         let (env, sh) = make_env(&gpu, &mood);
@@ -532,7 +538,7 @@ impl Renderer {
         let smp_c = smp(AddressMode::ClampToEdge, 1, Some(CompareFunction::LessEqual));
         let dummy_depth_tex = gpu.texture("depth dummy", &Tex::target(1, 1, SAMPLES, DEPTH));
         let dummy_depth_ms = dummy_depth_tex.create_view(&TextureViewDescriptor { aspect: TextureAspect::DepthOnly, ..Default::default() });
-        let targets = make_targets(&gpu, canvas, &quality, &lay, &smp_a, &white, &dummy_depth_ms);
+        let targets = make_targets(&gpu, canvas, &quality, &lay, &smp_a, &white, &black, &dummy_depth_ms);
         let shadow = make_shadow(&gpu, &quality);
         let grids = [64u32, 32, 16].iter().map(|n| (*n, grid(&gpu, *n), n * n * 6)).collect();
         let pool = |l, c| Pool::new(&gpu, l, c);
@@ -601,6 +607,7 @@ impl Renderer {
             sh,
             shadow,
             white,
+            black,
             flat_n,
             blank_arr,
             dummy_depth_ms,
@@ -625,6 +632,10 @@ impl Renderer {
             stats: Stats::default(),
             tally: Default::default(),
             frame_no: 0,
+            flat_scratch: Vec::with_capacity(2048),
+            chunks_scratch: Vec::with_capacity(256),
+            waters_scratch: Vec::with_capacity(64),
+            seen_scratch: Vec::with_capacity(256),
             #[cfg(feature = "film")]
             film: None,
             gpu,
@@ -638,7 +649,7 @@ impl Renderer {
         if canvas != self.canvas && canvas.0 > 0 && canvas.1 > 0 {
             self.canvas = canvas;
             self.gpu.resize(canvas);
-            self.targets = make_targets(&self.gpu, canvas, &self.quality, &self.lay, &self.smp, &self.white, &self.dummy_depth_ms);
+            self.targets = make_targets(&self.gpu, canvas, &self.quality, &self.lay, &self.smp, &self.white, &self.black, &self.dummy_depth_ms);
             self.rebind();
         }
     }
@@ -651,7 +662,7 @@ impl Renderer {
         if old.shadow != q.shadow {
             self.shadow = make_shadow(&self.gpu, &q);
         }
-        self.targets = make_targets(&self.gpu, self.canvas, &q, &self.lay, &self.smp, &self.white, &self.dummy_depth_ms);
+        self.targets = make_targets(&self.gpu, self.canvas, &q, &self.lay, &self.smp, &self.white, &self.black, &self.dummy_depth_ms);
         self.rebind();
     }
 
@@ -1008,7 +1019,8 @@ impl Renderer {
             self.bone_data = data;
         }
         // --- gather instances
-        let mut flat: Vec<Inst> = Vec::with_capacity(4096);
+        let mut flat = std::mem::take(&mut self.flat_scratch);
+        flat.clear();
         let mut draws: [Vec<Draw>; PASSES] = Default::default();
         for (k, b) in lists.buckets.iter().enumerate() {
             if b.is_empty() {
@@ -1022,7 +1034,10 @@ impl Renderer {
             self.rebind();
         }
         // --- terrain chunks on screen
-        let (mut chunks, mut waters, mut seen_chunks) = (vec![], vec![], vec![]);
+        let (mut chunks, mut waters, mut seen_chunks) = (std::mem::take(&mut self.chunks_scratch), std::mem::take(&mut self.waters_scratch), std::mem::take(&mut self.seen_scratch));
+        chunks.clear();
+        waters.clear();
+        seen_chunks.clear();
         let quads = if !self.quality.high || zoom_in <= 0.68 { 16 } else { 32 };
         if let Some(l) = &self.land {
             let (cw, ch) = (chunks_in(l.w as i32), chunks_in(l.h as i32));
@@ -1071,15 +1086,24 @@ impl Renderer {
         let size = self.targets.size;
         let (mw, mh) = self.land.as_ref().map_or((1, 1), |l| (l.w, l.h));
         let mut lights = [Lamp::default(); 12];
-        let mut near: Vec<&Lamp> = lists.lamps.iter().collect();
-        near.sort_by(|a, b| {
-            let d = |l: &Lamp| (Vec3::new(l.pos[0], l.pos[1], l.pos[2]) - v.eye).length_squared();
-            d(a).total_cmp(&d(b))
-        });
-        let n_lights = near.len().min(12);
-        for (o, l) in lights.iter_mut().zip(&near) {
-            *o = **l;
-        }
+        let n_lights = if lists.lamps.is_empty() {
+            0
+        } else if lists.lamps.len() <= 12 {
+            for (o, l) in lights.iter_mut().zip(&lists.lamps) {
+                *o = *l;
+            }
+            lists.lamps.len()
+        } else {
+            let mut near: Vec<&Lamp> = lists.lamps.iter().collect();
+            near.sort_by(|a, b| {
+                let d = |l: &Lamp| (Vec3::new(l.pos[0], l.pos[1], l.pos[2]) - v.eye).length_squared();
+                d(a).total_cmp(&d(b))
+            });
+            for (o, l) in lights.iter_mut().zip(&near) {
+                *o = **l;
+            }
+            12
+        };
         let blur = if q.dof && !filming { (zoom_in - 0.45).max(0.0) * 26.0 * size.1 as f32 / 1080.0 } else { 0.0 };
         let wd = glam::Vec2::new(0.83, 0.55).normalize();
         let data = FrameData {
@@ -1254,6 +1278,10 @@ impl Renderer {
             }
         }
         self.stats = st;
+        self.flat_scratch = flat;
+        self.chunks_scratch = chunks;
+        self.waters_scratch = waters;
+        self.seen_scratch = seen_chunks;
         let Some(frame) = frame else {
             #[cfg(feature = "film")]
             if let Some(f) = &mut self.film {
@@ -1283,7 +1311,7 @@ impl Renderer {
         let mut enc = self.gpu.device.create_command_encoder(&Default::default());
         f.mean(&self.gpu, &mut enc, &self.lit, &t.depth_only, &self.white, &t.resolved);
         self.glow(pipes, &mut enc);
-        let out = f.develop(&self.gpu, &mut enc, &self.lit, &t.depth_only, &t.resolved, &t.bloom[0].0);
+        let out = f.develop(&self.gpu, &mut enc, &self.lit, &t.depth_only, &t.resolved, t.bloom.first().map_or(&self.black, |b| &b.0));
         self.gpu.queue.submit([enc.finish()]);
         Some(out)
     }
@@ -1314,6 +1342,9 @@ impl Renderer {
             p.draw(0..3, 0..1);
         };
         let n = t.bloom.len();
+        if n == 0 {
+            return;
+        }
         run("bright", &pipes.bright, &t.bright_bg, &t.bloom[0].0, LoadOp::Clear(Color::BLACK));
         for i in 1..n {
             run("down", &pipes.down, &t.down_bgs[i - 1], &t.bloom[i].0, LoadOp::Clear(Color::BLACK));
@@ -1496,7 +1527,7 @@ fn make_shadow(g: &Gpu, q: &Quality) -> TextureView {
     view(&g.texture("shadow", &Tex::target(q.shadow, q.shadow, 1, SHADOW)))
 }
 
-fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &Sampler, white: &TextureView, dummy_depth_ms: &TextureView) -> Targets {
+fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &Sampler, white: &TextureView, black: &TextureView, dummy_depth_ms: &TextureView) -> Targets {
     let dim = |v: u32| ((v as f32 * q.scale) as u32).clamp(16, 8192);
     let size = (dim(canvas.0), dim(canvas.1));
     let half = (size.0.div_ceil(2), size.1.div_ceil(2));
@@ -1513,7 +1544,7 @@ fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &S
     let ao_b = ao("ao b");
     let mut bloom = vec![];
     let mut s = (half.0.div_ceil(2).max(16), half.1.div_ceil(2).max(16));
-    let bloom_n = if q.ssao { 4 } else { 2 };
+    let bloom_n = if q.ssao { 4 } else if q.high || q.clutter > 0.25 { 2 } else { 0 };
     for _ in 0..bloom_n {
         bloom.push((view(&g.texture("bloom", &Tex::target(s.0, s.1, 1, HDR))), s));
         if s.0 <= 16 || s.1 <= 16 {
@@ -1532,8 +1563,8 @@ fn make_targets(g: &Gpu, canvas: (u32, u32), q: &Quality, lay: &Layouts, smp: &S
     let n = bloom.len();
     let bright_bg = pbg(&resolved, white);
     let down_bgs = (1..n).map(|i| pbg(&bloom[i - 1].0, white)).collect();
-    let up_bgs = (0..n - 1).map(|i| pbg(&bloom[i + 1].0, white)).collect();
-    let final_bg = pbg(&resolved, &bloom[0].0);
+    let up_bgs = (0..n.saturating_sub(1)).map(|i| pbg(&bloom[i + 1].0, white)).collect();
+    let final_bg = pbg(&resolved, bloom.first().map_or(black, |b| &b.0));
     let ssao_a = g.group(&lay.ssao, &[(0, BindingResource::TextureView(depth_ms)), (1, BindingResource::TextureView(white))]);
     let ssao_b = g.group(&lay.ssao, &[(0, BindingResource::TextureView(depth_ms)), (1, BindingResource::TextureView(&ao_a))]);
     Targets { size, color, depth, depth_only, resolved, ao_a, ao_b, bloom, ssao_a, ssao_b, bright_bg, down_bgs, up_bgs, final_bg }

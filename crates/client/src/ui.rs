@@ -67,6 +67,8 @@ pub struct Ui {
     pub form: Formation,
     press: Option<Press>,
     pub ptr: Vec2,
+    hover_ptr: Vec2,
+    hover_tick: u32,
     last_click: (f64, Eid),
     last_group: (f64, usize),
     pub notes: Vec<Note>,
@@ -125,6 +127,8 @@ impl Default for Ui {
             form: Formation::Line,
             press: None,
             ptr: Vec2::ZERO,
+            hover_ptr: Vec2::splat(-1.0),
+            hover_tick: 0,
             last_click: (0.0, Eid::NONE),
             last_group: (0.0, 99),
             notes: vec![],
@@ -598,7 +602,13 @@ impl Ui {
     pub fn update(&mut self, h: &mut Hands) {
         self.prune(h.s);
         let busy = self.press.as_ref().is_some_and(|p| p.dragged);
-        self.hover = if busy { Eid::NONE } else { self.under(h, self.ptr).unwrap_or(Eid::NONE) };
+        self.hover_tick = self.hover_tick.wrapping_add(1);
+        if busy {
+            self.hover = Eid::NONE;
+        } else if self.ptr != self.hover_ptr || self.hover_tick % 4 == 0 {
+            self.hover_ptr = self.ptr;
+            self.hover = self.under(h, self.ptr).unwrap_or(Eid::NONE);
+        }
         self.ghosts.clear();
         if let Mode::Place { kind, rot } = self.mode {
             self.hover = Eid::NONE;

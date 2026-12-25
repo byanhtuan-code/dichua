@@ -52,7 +52,9 @@ fn cover_at(p: vec2f) -> Cover {
 }
 // Two copies at different scale and offset, swapped by slow noise, hide the repeat.
 fn swap_at(p: vec2f) -> f32 {
-    return smoothstep(0.47, 0.53, vnoise(p * 0.23 + 7.0) * 0.7 + vnoise(p * 0.9) * 0.3);
+    let n = vnoise(p * 0.23 + 7.0) * 0.7 + vnoise(p * 0.9) * 0.3;
+    let e = select(0.012, 0.03, frame.opts.w > 0.5);
+    return smoothstep(0.5 - e, 0.5 + e, n);
 }
 fn second(p: vec2f) -> vec2f {
     return p.yx * vec2f(0.87, -0.87) * TILE + vec2f(0.37, 0.61);

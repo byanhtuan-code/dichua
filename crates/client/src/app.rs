@@ -522,7 +522,7 @@ impl Game {
 
     /// Network and simulation. Also called by a worker while the tab is hidden.
     pub fn pump(&mut self, now: f64) {
-        let dt = ((now - self.last_run) / 1000.0).clamp(0.0, 1.0) as f32;
+        let dt = if self.last_run == 0.0 { 0.0 } else { ((now - self.last_run) / 1000.0).clamp(0.0, 1.0) as f32 };
         self.last_run = now;
         if let Some(n) = &mut self.net {
             n.tick(now);
@@ -561,7 +561,7 @@ impl Game {
 
     pub fn frame(&mut self, now: f64) -> Result<(), JsValue> {
         self.pump(now);
-        let dt = ((now - self.last_frame) / 1000.0).clamp(0.0, 0.1) as f32;
+        let dt = if self.last_frame == 0.0 { 0.0 } else { ((now - self.last_frame) / 1000.0).clamp(0.0, 0.1) as f32 };
         self.last_frame = now;
         self.time += dt;
         if self.recast {

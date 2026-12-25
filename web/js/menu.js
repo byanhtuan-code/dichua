@@ -137,8 +137,8 @@ export class Menu {
   page_busy() {
     return el('section.sheet.plate.small', {}, el('div.spin', { html: emblem(0) }), el('p', {}, this.waiting.text), button('Hủy', this.waiting.cancel));
   }
-  trouble(text) {
-    this.hooks.sound('error');
+  trouble(text, sound = 'error') {
+    if (sound) this.hooks.sound(sound);
     const p = el('div.toast.plate', { role: 'alert' }, text);
     this.toast?.remove();
     this.toast = p;
@@ -357,7 +357,7 @@ export class Menu {
         row('Luôn hiện thanh máu', tick('bars'), 'Hiện thanh máu trên mọi đơn vị và công trình', '.tog', true),
         row('Hiện bộ đếm FPS & GPU', tick('fps'), 'Theo dõi độ mượt và thời gian xử lý GPU góc màn hình', '.tog', true),
         row('Hiển thị nhện thật', tick('spiders'), 'Tắt để thay bằng mô hình bọ thân thiện hơn', '.tog', true),
-        row('Hiệu chỉnh tự động', button('Đo lại cấu hình máy', () => { this.hooks.recalibrate?.(); this.show('settings'); this.trouble('Đang tự đo lại độ nét tối ưu cho thiết bị…'); }), 'Xóa hồ sơ tự động cũ để game tự đo lại từ đầu', '.act-row'),
+        row('Hiệu chỉnh tự động', button('Đo lại cấu hình máy', () => { this.hooks.recalibrate?.(); this.show('settings'); this.trouble('Đang tự đo lại độ nét tối ưu cho thiết bị…', 'click'); }), 'Xóa hồ sơ tự động cũ để game tự đo lại từ đầu', '.act-row'),
         full ? row('Chế độ màn hình', full, '', '.act-row') : '',
       ]],
       ['Âm thanh', () => [
@@ -401,7 +401,7 @@ export class Menu {
         for (const [k, v] of Object.entries(def)) settings.set(k, v);
         this.hooks.recalibrate?.();
         this.show('settings');
-        this.trouble('Đã khôi phục cài đặt mặc định.');
+        this.trouble('Đã khôi phục cài đặt mặc định.', 'click');
       },
     );
 
@@ -430,7 +430,7 @@ export class Menu {
     const leave = () => this.ask(on ? 'Rời trận đấu? Máy sẽ tiếp quản đàn của bạn.' : 'Rời trận đấu? Hãy lưu trước nếu muốn chơi tiếp sau.', 'Rời trận', () => this.hooks.quit());
     return el('section.sheet.plate.small', {}, el('h1', {}, 'INSTAR'), el('nav.stack', {},
       button(this.game.who() < 255 ? 'Quay lại trận' : 'Tiếp tục xem', () => this.hooks.resume(), '.gold'),
-      !on && !over ? button('Lưu trận', async () => { await this.hooks.save(); this.trouble('Đã lưu.'); }) : '',
+      !on && !over ? button('Lưu trận', async () => { await this.hooks.save(); this.trouble('Đã lưu.', 'click'); }) : '',
       button('Cẩm nang', () => this.show('guide')), button('Cài đặt', () => this.show('settings')),
       !over && this.game.who() < 255 ? button('Đầu hàng', () => this.ask('Đầu hàng trận này?', 'Đầu hàng', () => { this.hooks.resume(); this.game.resign(); })) : over ? button('Xem tổng kết', () => this.show('end')) : '',
       button('Rời trận', leave)));

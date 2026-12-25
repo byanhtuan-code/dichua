@@ -43,7 +43,7 @@ export class Audio {
     this.ready = true;
     // The common ones first, so that nothing is late.
     const early = ['click', 'hover', 'sel_worker', 'ack_worker', 'bite', 'clash', 'place', 'error'];
-    for (const k of [...early, ...Object.keys(this.manifest.sfx)]) for (const f of this.manifest.sfx[k]?.files ?? []) this.fetch(f);
+    for (const k of early) for (const f of this.manifest.sfx[k]?.files ?? []) this.fetch(f);
   }
   fetch(file) {
     let b = this.buf.get(file);

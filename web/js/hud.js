@@ -61,6 +61,9 @@ export class Hud {
       <div id="tip" class="plate" hidden></div>`;
     for (const k of ['top', 'scores', 'feed', 'panel', 'card', 'tip', 'hint', 'state', 'race', 'mini', 'say', 'tools', 'mapbox']) this[k] = $(`#${k}`, this.root);
     this.resEls = [...this.top.querySelectorAll('.res')].slice(0, 4).map((e) => ({ e, n: $('b', e), c: $('.crew', e) }));
+    this.btnSpeed = $('[data-do=speed]', this.tools);
+    this.btnPause = $('[data-do=pause]', this.tools);
+    this.btnChat = $('[data-do=chat]', this.tools);
     this.slots = Array.from({ length: 15 }, (_, i) => {
       const row = Math.floor(i / 5);
       const b = el('button.cell', { data: { slot: i }, style: { '--c': (i % 5) + row * 0.5, '--r': row }, tabIndex: -1 });
@@ -102,6 +105,11 @@ export class Hud {
     this.scoreKey = this.stateBarKey = '';
     this.tipNow = this.hintNow = this.raceNow = this.selKey = '';
     this.mapDrawAt = -1e9;
+    this.miniCssW = 0;
+    this.miniSizeAt = -1e9;
+    this.bandOn = false;
+    this.pauseShown = this.onlineShown = null;
+    this.speedShown = "";
   }
 
   /** New values for some sections. */
@@ -150,11 +158,15 @@ export class Hud {
   draw_state(s) {
     this.root.dataset.cursor = s.cursor;
     document.getElementById('view').dataset.cursor = s.cursor;
-    $('[data-do=speed]', this.tools).hidden = $('[data-do=pause]', this.tools).hidden = false;
-    $('[data-do=speed]', this.tools).textContent = `${+s.speed.toFixed(2)}×`;
-    $('[data-do=speed]', this.tools).hidden = s.online;
-    $('[data-do=pause]', this.tools).innerHTML = glyph(s.paused ? 'play' : 'pause');
-    $('[data-do=chat]', this.tools).hidden = !s.online;
+    const spd = `${+s.speed.toFixed(2)}×`;
+    if (s.online !== this.onlineShown) {
+      this.onlineShown = s.online;
+      this.btnPause.hidden = false;
+      this.btnSpeed.hidden = s.online;
+      this.btnChat.hidden = !s.online;
+    }
+    if (spd !== this.speedShown) { this.speedShown = spd; this.btnSpeed.textContent = spd; }
+    if (s.paused !== this.pauseShown) { this.pauseShown = s.paused; this.btnPause.innerHTML = glyph(s.paused ? 'play' : 'pause'); }
     const hint = s.hint || (s.hover ? `<b style="color:${this.color(s.hover[2])}">${esc(s.hover[0])}</b> ${esc(s.hover[1])}` : '');
     if (hint !== this.hintNow) { this.hintNow = hint; this.hint.innerHTML = hint; this.hint.classList.toggle('soft', !s.hint); }
     const words = s.settling ? 'Chủ phòng đã rời đi. Đang bầu người tiếp quản…'
@@ -398,11 +410,19 @@ export class Hud {
     for (const t of ['pointerup', 'pointercancel']) c.addEventListener(t, () => { held = false; });
   }
   draw_map(now) {
+    if (this.root.classList.contains('hide-map')) return;
+    const step = this.pings.length ? 50 : 85;
+    if (now - this.mapDrawAt < step && now - this.mapAt < 200) return;
+    this.mapDrawAt = now;
     const c = this.mini, g = this.g;
-    const S = Math.round(c.clientWidth * Math.min(devicePixelRatio || 1, 2));
+    if (!this.miniCssW || now - this.miniSizeAt > 800) {
+      this.miniCssW = c.clientWidth;
+      this.miniSizeAt = now;
+    }
+    const S = Math.round(this.miniCssW * Math.min(devicePixelRatio || 1, 2));
     if (!S) return;
     const n = this.game.map_size();
-    if (now - this.mapAt > 200) {
+    if (now - this.mapAt > 220) {
       this.mapAt = now;
       if (this.low.width !== n) this.low.width = this.low.height = n;
       const px = this.game.minimap();

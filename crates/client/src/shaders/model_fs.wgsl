@@ -9,7 +9,10 @@ fn surface(o: VOut, front: bool, px: vec2f) -> Looked {
     var ng = normalize(o.normal);
     let two = o.kind == LEAF || o.kind == WING || o.kind == HAIR || o.kind == FIBRE;
     if (two && !front) { ng = -ng; }
-    let tx = normalize(o.tangent.xyz - ng * dot(ng, o.tangent.xyz));
+    let t_raw = o.tangent.xyz - ng * dot(ng, o.tangent.xyz);
+    let t_len2 = dot(t_raw, t_raw);
+    let fallback_axis = select(vec3f(1.0, 0.0, 0.0), vec3f(0.0, 0.0, 1.0), abs(ng.x) > 0.9);
+    let tx = select(normalize(fallback_axis - ng * dot(ng, fallback_axis)), t_raw * inverseSqrt(max(t_len2, 1e-6)), t_len2 > 1e-6);
     let bx = cross(ng, tx) * o.tangent.w;
     var tn = vec3f(m.xy * 2.0 - 1.0, 0.0);
     tn.z = sqrt(max(1.0 - dot(tn.xy, tn.xy), 0.04));
