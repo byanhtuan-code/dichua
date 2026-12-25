@@ -53,29 +53,38 @@ fn blend(a: Bone, b: Bone, k: f32) -> Bone {
     let s = select(-1.0, 1.0, dot(a.q, b.q) >= 0.0);
     return Bone(mix(a.q, b.q * s, k), mix(a.t, b.t, k), mix(a.s, b.s, k));
 }
-fn pose(i: Inst, b: u32) -> Bone {
-    var r = blend(fetch(i.anim.x, b), fetch(i.anim.y, b), i.mixv.x);
-    if (i.mixv.z > 0.001) {
-        r = blend(r, blend(fetch(i.anim.z, b), fetch(i.anim.w, b), i.mixv.y), i.mixv.z);
+fn pose_at(idx: u32, b: u32) -> Bone {
+    let anim = insts[idx].anim;
+    let mixv = insts[idx].mixv;
+    var r = blend(fetch(anim.x, b), fetch(anim.y, b), mixv.x);
+    if (mixv.z > 0.001) {
+        r = blend(r, blend(fetch(anim.z, b), fetch(anim.w, b), mixv.y), mixv.z);
     }
-    r.q = normalize(r.q);
+    let q2 = dot(r.q, r.q);
+    r.q = select(vec4f(0.0, 0.0, 0.0, 1.0), r.q * inverseSqrt(max(q2, 1e-8)), q2 > 1e-8);
     return r;
 }
 
 struct Placed { world: vec3f, n: vec3f, t: vec3f, hide: bool }
 
-fn place(v: VIn, i: Inst) -> Placed {
-    var p = info.lo.xyz + v.pos_aux.xyz * info.size.xyz;
-    var n = oct_decode(v.nrm_tan.xy);
-    var t = oct_decode(v.nrm_tan.zw);
-    if ((i.mask.y & 256u) != 0u) {
-        let w = f32(v.skin.z) / 255.0;
-        let a = pose(i, v.skin.x);
+fn place_at(pos_aux: vec4f, nrm_tan: vec4f, skin: vec4u, extra_x: u32, idx: u32) -> Placed {
+    let ipos = insts[idx].pos;
+    let iscale = insts[idx].scale;
+    let irot = insts[idx].rot;
+    let imask = insts[idx].mask;
+    let sway_k = insts[idx].mixv.w;
+
+    var p = info.lo.xyz + pos_aux.xyz * info.size.xyz;
+    var n = oct_decode(nrm_tan.xy);
+    var t = oct_decode(nrm_tan.zw);
+    if ((imask.y & 256u) != 0u) {
+        let w = f32(skin.z) / 255.0;
+        let a = pose_at(idx, skin.x);
         var q = quat_rot(a.q, p) * a.s + a.t;
         var nn = quat_rot(a.q, n);
         var tt = quat_rot(a.q, t);
         if (w < 0.996) {
-            let b = pose(i, v.skin.y);
+            let b = pose_at(idx, skin.y);
             q = mix(quat_rot(b.q, p) * b.s + b.t, q, w);
             nn = mix(quat_rot(b.q, n), nn, w);
             tt = mix(quat_rot(b.q, t), tt, w);
@@ -83,22 +92,22 @@ fn place(v: VIn, i: Inst) -> Placed {
         p = q; n = nn; t = tt;
     }
     var o: Placed;
-    o.world = quat_rot(i.rot, p * i.scale) + i.pos;
-    o.n = normalize(quat_rot(i.rot, n));
-    o.t = quat_rot(i.rot, t);
-    let kind = v.skin.w & 127u;
+    o.world = quat_rot(irot, p * iscale) + ipos;
+    let rn = quat_rot(irot, n);
+    let rn2 = dot(rn, rn);
+    o.n = select(vec3f(0.0, 1.0, 0.0), rn * inverseSqrt(max(rn2, 1e-8)), rn2 > 1e-8);
+    o.t = quat_rot(irot, t);
+    let kind = skin.w & 127u;
     if (kind == 6u || kind == 4u || kind == 8u) {
-        o.world += sway(i.pos.xz, o.world - vec3f(0.0, i.pos.y, 0.0), v.pos_aux.w) * i.mixv.w;
+        o.world += sway(ipos.xz, o.world - vec3f(0.0, ipos.y, 0.0), pos_aux.w) * sway_k;
     }
-    let m = v.extra.x;
-    o.hide = m != 0u && (m & i.mask.x) == 0u;
+    o.hide = extra_x != 0u && (extra_x & imask.x) == 0u;
     return o;
 }
 
 @vertex
 fn vs_main(v: VIn, @builtin(instance_index) idx: u32) -> VOut {
-    let i = insts[idx];
-    let p = place(v, i);
+    let p = place_at(v.pos_aux, v.nrm_tan, v.skin, v.extra.x, idx);
     var o: VOut;
     o.world = p.world;
     o.clip = frame.view_proj * vec4f(p.world, 1.0);
@@ -117,24 +126,23 @@ struct DOut {
     @location(0) h: vec3f,       // height over origin, cut-off, noise seed
     @location(1) xz: vec2f,
 }
-fn depth_out(v: VIn, idx: u32, m: mat4x4f) -> DOut {
-    let i = insts[idx];
-    let p = place(v, i);
+fn depth_out(pos_aux: vec4f, nrm_tan: vec4f, skin: vec4u, extra_x: u32, idx: u32, m: mat4x4f) -> DOut {
+    let p = place_at(pos_aux, nrm_tan, skin, extra_x, idx);
     var o: DOut;
     o.clip = m * vec4f(p.world, 1.0);
     // Wings are see-through and stay out of the depth prepass.
-    if (p.hide || (v.skin.w & 127u) == 3u) { o.clip = vec4f(0.0, 0.0, -2.0, 1.0); }
-    o.h = vec3f(p.world.y - i.pos.y, i.look.x, 0.0);
+    if (p.hide || (skin.w & 127u) == 3u) { o.clip = vec4f(0.0, 0.0, -2.0, 1.0); }
+    o.h = vec3f(p.world.y - insts[idx].pos.y, insts[idx].look.x, 0.0);
     o.xz = p.world.xz;
     return o;
 }
 @vertex
 fn vs_depth(v: VIn, @builtin(instance_index) idx: u32) -> DOut {
-    return depth_out(v, idx, frame.view_proj);
+    return depth_out(v.pos_aux, v.nrm_tan, v.skin, v.extra.x, idx, frame.view_proj);
 }
 @vertex
 fn vs_shadow(v: VIn, @builtin(instance_index) idx: u32) -> DOut {
-    return depth_out(v, idx, frame.light_vp);
+    return depth_out(v.pos_aux, v.nrm_tan, v.skin, v.extra.x, idx, frame.light_vp);
 }
 fn dissolved(h: f32, cut: f32, xz: vec2f) -> bool {
     return h > cut + (vnoise(xz * 9.0) - 0.5) * 0.30 + (vnoise(xz * 31.0) - 0.5) * 0.08;

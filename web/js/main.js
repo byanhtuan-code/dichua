@@ -323,11 +323,10 @@ async function boot() {
   };
 
   const diagSummary = () => {
-    if (gpuErrors.length) return ` · Lỗi GPU: ${gpuErrors[0].slice(0, 110)}`;
-    if (wantedList.length && loadedModels() < wantedList.length) {
-      return ` · Mô hình ${loadedModels()}/${wantedList.length}${loadErrors[0] ? ` (${loadErrors[0].slice(0, 70)})` : ''}`;
-    }
-    return '';
+    const stat = `v25.12 · ${loadedModels()}/${wantedList.length} mdl · ${game.stats()}`;
+    if (gpuErrors.length) return ` · [${stat}] · Lỗi GPU: ${gpuErrors[0].slice(0, 120)}`;
+    if (loadErrors.length) return ` · [${stat}] · Lỗi tải: ${loadErrors[0].slice(0, 80)}`;
+    return ` · [${stat}]`;
   };
 
   const now0 = { game: false, online: false, over: false, winner: null, saved: 0, lesson: false };
